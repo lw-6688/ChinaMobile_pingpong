@@ -1,0 +1,78 @@
+{
+  "output_dir": "/participant/codex_bb/runs/reid_v1-gpu-hSrPYnKT",
+  "variant": "reid_v1",
+  "decoder": "gpu",
+  "performance": {
+    "total_frames": 1500,
+    "infer_sec": 18.0,
+    "infer_fps": 83.3,
+    "avg_video_fps": 84.5,
+    "p50_video_fps": 94.8,
+    "p90_video_fps": 94.8
+  },
+  "speed_score_25": 25,
+  "default": {
+    "total_gt": 10296,
+    "total_pred": 13260,
+    "tp": 8475,
+    "fn": 1821,
+    "fp": 2059,
+    "cap_fp": 0,
+    "idsw": 152,
+    "idtp": 3983,
+    "idfp": 9277,
+    "idfn": 6313,
+    "idf1": 0.3382,
+    "mota": 0.6084,
+    "effect_score_75": 33.47,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7882,
+        "tp": 6075,
+        "fn": 1077,
+        "fp": 0
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 5378,
+        "tp": 2400,
+        "fn": 744,
+        "fp": 2059
+      }
+    },
+    "estimated_total_100": 58.47
+  },
+  "strict": {
+    "total_gt": 10296,
+    "total_pred": 13260,
+    "tp": 8475,
+    "fn": 1821,
+    "fp": 4785,
+    "cap_fp": 0,
+    "idsw": 152,
+    "idtp": 3983,
+    "idfp": 9277,
+    "idfn": 6313,
+    "idf1": 0.3382,
+    "mota": 0.3436,
+    "effect_score_75": 25.527,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7882,
+        "tp": 6075,
+        "fn": 1077,
+        "fp": 1807
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 5378,
+        "tp": 2400,
+        "fn": 744,
+        "fp": 2978
+      }
+    },
+    "estimated_total_100": 50.527
+  }
+}

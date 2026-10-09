@@ -1,0 +1,9 @@
+{
+  "temporal_gap_frames": 25,
+  "queries": 7223,
+  "rank1": 0.43209192856153955,
+  "cosine_threshold_at_1pct_false_match": 0.8215063083171845,
+  "positive_accept_at_1pct_false_match": 0.040391803959573584,
+  "negative_pairs": 115568,
+  "positive_pairs": 57784
+}

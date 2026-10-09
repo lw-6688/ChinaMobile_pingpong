@@ -1,0 +1,21 @@
+{
+  "source": "6 held-out official training games; public unused",
+  "pairs_negative": 115568,
+  "pairs_positive": 57784,
+  "calibration": {
+    "0.01": {
+      "threshold": 0.5186741948127747,
+      "positive_accept": 0.34071715353731136
+    },
+    "0.001": {
+      "threshold": 0.6520459161996853,
+      "positive_accept": 0.1159836632977987
+    },
+    "0.0001": {
+      "threshold": 0.7471865048348765,
+      "positive_accept": 0.029973695140523327
+    }
+  },
+  "seconds": 5.254415121860802,
+  "gpu_used": false
+}

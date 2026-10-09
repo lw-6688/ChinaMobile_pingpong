@@ -1,0 +1,15 @@
+{
+  "source": "official training videos only",
+  "pretrained": "TorchVision MobileNetV3_small ImageNet1K_V1",
+  "train_images": 33223,
+  "val_images": 7230,
+  "training_identities": 600,
+  "public_used_for_training": false,
+  "negative_scope": "same video only; train/val games disjoint",
+  "input": [
+    3,
+    128,
+    64
+  ],
+  "embedding_dimensions": 576
+}
