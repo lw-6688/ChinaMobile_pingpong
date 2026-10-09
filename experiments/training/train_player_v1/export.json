@@ -1,0 +1,9 @@
+{
+  "onnx": "/participant/codex_bb/train_player_v1/player_v1.onnx",
+  "shape": [
+    1,
+    300,
+    6
+  ],
+  "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287"
+}

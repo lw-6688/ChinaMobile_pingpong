@@ -1,0 +1,9 @@
+{
+  "official_training_only": true,
+  "public_used_for_training": false,
+  "pretrained_family": "COCO YOLO26n, same family as supplied reference",
+  "pretrained_file": "/participant/codex_bb/train_player_v1/yolo26n.pt",
+  "pretrained_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "training_tool_version": "8.4.131",
+  "base_environment_unchanged": true
+}

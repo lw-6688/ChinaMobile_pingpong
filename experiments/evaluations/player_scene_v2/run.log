@@ -1,0 +1,6 @@
+2026-10-09T09:54:17 [INFO] manifest=/participant/basketball/public_data/manifest.json videos=2 decoder=gpu solution=codex_bb.player_scene_v2.solution:Solution
+2026-10-09T09:54:18 [INFO] prepare 完成（1.7s）
+2026-10-09T09:54:25 [INFO] 魔术vs凯尔特人_seg1_main [魔术vs凯尔特人/main] ok: 750 帧 / 7037 框 / 7.0s
+2026-10-09T09:54:31 [INFO] 魔术vs凯尔特人_seg2_switch [魔术vs凯尔特人/switch] ok: 750 帧 / 5304 框 / 5.3s
+2026-10-09T09:54:31 [INFO] validate: 12341 行, 0 非法, 0 超每帧上限警告
+2026-10-09T09:54:31 [INFO] 完成 status=ok -> /participant/codex_bb/runs/player_scene_v2-gpu-6qgvlhDE

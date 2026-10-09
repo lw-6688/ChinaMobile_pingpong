@@ -59,9 +59,9 @@ class Solution(BaseSolution):
 
         DetectorClass = buffered_detector(PlayerDetector)
         self.det = DetectorClass(infer, input_size=(IN_H, IN_W), classes=CLASSES,
-                                 layout="e2e", input_buffer=buffered.input_array if buffered else None)
+                                 layout="e2e", conf_th=0.1, input_buffer=buffered.input_array if buffered else None)
         self.det.detect(np.zeros((720, 1280, 3), np.uint8))
-        self.tracker = IoUTracker()
+        self.tracker = IoUTracker(high_th=0.1)
 
         self._clf = None
         try:
@@ -95,7 +95,7 @@ class Solution(BaseSolution):
         return inp.name, tuple(dims)
 
     def reset(self, video_meta: VideoMeta) -> None:
-        self.tracker = IoUTracker()
+        self.tracker = IoUTracker(high_th=0.1)
         self._non_game = False
         self._ng_cnt = 0
         self._gm_cnt = 0

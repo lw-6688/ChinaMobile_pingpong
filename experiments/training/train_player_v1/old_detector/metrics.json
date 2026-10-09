@@ -1,0 +1,44 @@
+{
+  "model": "/participant/basketball/participant/weights/player.onnx",
+  "validation_source": "6 held-out official training games; public unused",
+  "frames": 360,
+  "gt_boxes": 2896,
+  "ap50": 0.6118104115993447,
+  "ap50_95": 0.40590918667623893,
+  "ap_iou_thresholds": [
+    0.5,
+    0.55,
+    0.6000000000000001,
+    0.6500000000000001,
+    0.7000000000000002,
+    0.7500000000000002,
+    0.8000000000000003,
+    0.8500000000000003,
+    0.9000000000000004,
+    0.9500000000000004
+  ],
+  "ap_by_iou": [
+    0.6118104115993447,
+    0.5927639279327426,
+    0.5650212690988464,
+    0.5256927586836689,
+    0.48353284767604937,
+    0.42292066091092184,
+    0.36544259393002815,
+    0.27581247738348375,
+    0.1709213637452216,
+    0.04517355580208156
+  ],
+  "operating_point": {
+    "confidence": 0.35,
+    "top_k": 12,
+    "tp": 2140,
+    "fp": 1543,
+    "fn": 756,
+    "precision": 0.5810480586478415,
+    "recall": 0.738950276243094
+  },
+  "seconds": 9.736220648512244,
+  "trt_backend": "cached",
+  "note": "Single-class 101-point interpolated AP; not competition tracking score"
+}
