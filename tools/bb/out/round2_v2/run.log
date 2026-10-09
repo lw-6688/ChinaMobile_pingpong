@@ -1,0 +1,6 @@
+2026-10-09T07:09:41 [INFO] manifest=/participant/basketball/public_data/manifest.json videos=2 decoder=cpu solution=participant.solution:Solution
+2026-10-09T07:16:12 [INFO] prepare 完成（390.5s）
+2026-10-09T07:17:36 [INFO] 魔术vs凯尔特人_seg1_main [魔术vs凯尔特人/main] ok: 750 帧 / 7862 框 / 84.1s
+2026-10-09T07:18:54 [INFO] 魔术vs凯尔特人_seg2_switch [魔术vs凯尔特人/switch] ok: 750 帧 / 5418 框 / 78.4s
+2026-10-09T07:18:54 [INFO] validate: 13280 行, 0 非法, 0 超每帧上限警告
+2026-10-09T07:18:54 [INFO] 完成 status=ok -> /participant/tools/bb/out/round2_v2

@@ -1,16 +1,17 @@
-"""官方示例方案：球员检测 + IoU 两段关联跟踪（接入样例，非精度基线）。
+"""参赛者篮球方案 v2（替换 basketball/participant/solution.py）。
 
-**参赛者直接改 participant/ 后提交即可**——本文件实现 run.py 调用的
-四个生命周期方法（prepare/reset/process_frame/finish_video），TRT 转换在 prepare
-里直接写明，跟踪逻辑由 tracker.py 提供。
+改进：
+  1) 跟踪器换成 Kalman + 两段关联（见 tracker.py）
+  2) 画面类型分类器门控：回放/特写等非比赛帧直接输出空，避免大片 FP；
+     非比赛帧冻结跟踪状态（不更新、不老化），保住 id 连续性。
+  3) 分类器带迟滞（连续 2 帧才切换状态），抗单帧误判。
 
-后端选择：优先 TensorRT（engine 现场构建，首跑约 5 分钟，之后缓存秒级加载）；
-环境无 TRT（如本地 CPU 调试）时回退 onnxruntime（CUDA EP 优先）。backend 回填
-run_status 的 solution_info，便于排查"评测跑的是哪个后端"。
+模型：weights/player.onnx（检测，赛事方提供）+ tools/bb/clf.onnx（分类器，自训）。
 """
 
 from __future__ import annotations
 
+import cv2
 import numpy as np
 
 from core.types import RunContext, Track, VideoMeta
@@ -19,16 +20,20 @@ from .base_solution import BaseSolution
 from .player_detector import IN_H, IN_W, PlayerDetector, weights_path
 from .tracker import IoUTracker
 
-CLASSES = [0]         # player.onnx（YOLO26n COCO80 预训练导出）为 80 类 → 只留 person（自训单类模型改 None）
+CLASSES = [0]
+CLF_PATH = "/participant/tools/bb/clf.onnx"
+CLF_W, CLF_H = 224, 126
+CLF_MEAN = np.array([0.485, 0.456, 0.406], np.float32)
+CLF_STD = np.array([0.229, 0.224, 0.225], np.float32)
+NG_TH = 0.5          # 非比赛概率阈值（1 - P(game)）
+HYST = 2             # 连续多少帧才切换 比赛/非比赛 状态
+CLF_STRIDE = 5       # 每 K 帧才真正跑一次分类器（回放段很长，抽样足够）
 
 
 class Solution(BaseSolution):
-    """YOLO 检测 + ByteTrack 式两段 IoU 关联。"""
-
     def prepare(self, context: RunContext) -> None:
-        onnx_path = weights_path()          # 缺权重时这里给出可操作报错
+        onnx_path = weights_path()
 
-        # 1) 首选 TensorRT：engine 缓存 <output>/trt_cache（core.trt 按版本/GPU/哈希分目录）
         model, backend = None, None
         try:
             from core.trt import load_or_build
@@ -39,28 +44,33 @@ class Solution(BaseSolution):
                 onnx_path, trt_cache, input_name=input_name, shape=shape, log=print)
             backend = f"tensorrt_{how}"
             infer = model.infer
-        except Exception as e:              # TRT 不可用（本地调试机无 TRT/GPU 等）
-            print(f"[demo] TRT 不可用（{type(e).__name__}: {e}），回退 onnxruntime")
+        except Exception as e:  # noqa: BLE001
+            print(f"[bb] TRT 不可用（{type(e).__name__}: {e}），回退 onnxruntime")
             import onnxruntime as ort
-            prov = ["CUDAExecutionProvider", "CPUExecutionProvider"]
-            sess = ort.InferenceSession(str(onnx_path), providers=prov)
+            sess = ort.InferenceSession(
+                str(onnx_path), providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
             iname = sess.get_inputs()[0].name
             infer = lambda x: sess.run(None, {iname: x})[0]
-            backend = "onnxruntime_" + (sess.get_providers()[0]
-                                        .removesuffix("ExecutionProvider").lower())
+            backend = "onnxruntime"
 
-        # 2) 检测器 + 跟踪器；warmup 把首帧 kernel JIT 成本挡在计时外
-        #    layout="e2e"：player.onnx 是 YOLO26 端到端导出（输出 [1,300,6] 图内已 NMS）
         self.det = PlayerDetector(infer, input_size=(IN_H, IN_W), classes=CLASSES,
                                   layout="e2e")
         self.det.detect(np.zeros((720, 1280, 3), np.uint8))
         self.tracker = IoUTracker()
 
+        self._clf = None
+        try:
+            import onnxruntime as ort
+            self._clf = ort.InferenceSession(CLF_PATH, providers=["CPUExecutionProvider"])
+            self._clf_in = self._clf.get_inputs()[0].name
+        except Exception as e:  # noqa: BLE001
+            print(f"[bb] 分类器不可用（{e}），不做非比赛帧过滤")
+
         context.info["backend"] = backend
+        context.info["classifier"] = bool(self._clf)
 
     @staticmethod
     def _onnx_input_meta(onnx_path) -> tuple[str, tuple[int, ...]]:
-        """读 ONNX 图的输入名与 shape（动态维度落到 letterbox 目标尺寸）。"""
         import onnx
         m = onnx.load(str(onnx_path))
         inp = m.graph.input[0]
@@ -74,9 +84,38 @@ class Solution(BaseSolution):
         return inp.name, tuple(dims)
 
     def reset(self, video_meta: VideoMeta) -> None:
-        self.tracker = IoUTracker()         # track_id 每视频局部：这里清零
+        self.tracker = IoUTracker()
+        self._non_game = False
+        self._ng_cnt = 0
+        self._gm_cnt = 0
+        self._frame_i = 0
+
+    def _is_non_game(self, frame_rgb: np.ndarray) -> bool:
+        if self._clf is None:
+            return False
+        if (self._frame_i % CLF_STRIDE) != 0:      # 抽帧：复用上次状态
+            self._frame_i += 1
+            return self._non_game
+        self._frame_i += 1
+        img = cv2.resize(frame_rgb, (CLF_W, CLF_H))
+        x = img.astype(np.float32) / 255.0
+        x = ((x - CLF_MEAN) / CLF_STD).transpose(2, 0, 1)[None]
+        prob = self._clf.run(None, {self._clf_in: np.ascontiguousarray(x)})[0][0]
+        ng = float(prob[0])          # 类别 0 = 非比赛（label=0 无球员框）
+        vote = ng > NG_TH
+        if vote:
+            self._ng_cnt += 1; self._gm_cnt = 0
+        else:
+            self._gm_cnt += 1; self._ng_cnt = 0
+        if self._non_game and self._gm_cnt >= HYST:
+            self._non_game = False
+        elif not self._non_game and self._ng_cnt >= HYST:
+            self._non_game = True
+        return self._non_game
 
     def process_frame(self, frame_rgb, frame_meta) -> list[Track]:
+        if self._is_non_game(frame_rgb):
+            return []            # 非比赛帧：输出空，冻结跟踪状态保住 id
         fid = frame_meta["frame_id"]
         dets = self.det.detect(frame_rgb)
         return [Track(frame_id=fid, track_id=tid,
@@ -84,5 +123,4 @@ class Solution(BaseSolution):
                 for tid, b in self.tracker.update(dets)]
 
     def finish_video(self, video_meta: VideoMeta) -> list[Track]:
-        # demo 是逐帧即时输出，无延迟缓冲；延迟输出型算法在这里 flush
         return []

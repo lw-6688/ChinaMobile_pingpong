@@ -1,0 +1,75 @@
+2026-10-09T07:07:39 [INFO] manifest=/participant/basketball/public_data/manifest.json videos=2 decoder=cpu solution=participant.solution:Solution
+2026-10-09T07:07:41 [ERROR] prepare 阶段失败
+Traceback (most recent call last):
+  File "/participant/basketball/participant/solution.py", line 42, in prepare
+    model, how = load_or_build(
+  File "/participant/basketball/core/trt.py", line 152, in load_or_build
+    build_engine(onnx_path, ep, input_name, shape, fp16=fp16)
+  File "/participant/basketball/core/trt.py", line 62, in build_engine
+    builder = trt.Builder(logger)
+TypeError: pybind11::init(): factory function returned nullptr
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 419, in __init__
+    self._create_inference_session(providers, provider_options, disabled_optimizers)
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 483, in _create_inference_session
+    sess.initialize_session(providers, provider_options, disabled_optimizers)
+RuntimeError: /onnxruntime_src/onnxruntime/core/providers/cuda/cuda_call.cc:123 std::conditional_t<THRW, void, onnxruntime::common::Status> onnxruntime::CudaCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*, const char*, int) [with ERRTYPE = cudaError; bool THRW = true; std::conditional_t<THRW, void, onnxruntime::common::Status> = void] /onnxruntime_src/onnxruntime/core/providers/cuda/cuda_call.cc:116 std::conditional_t<THRW, void, onnxruntime::common::Status> onnxruntime::CudaCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*, const char*, int) [with ERRTYPE = cudaError; bool THRW = true; std::conditional_t<THRW, void, onnxruntime::common::Status> = void] CUDA failure 100: no CUDA-capable device is detected ; GPU=32532 ; hostname=ai-traininfer-cb780855-367dde60-74d8787559-r47jp ; file=/onnxruntime_src/onnxruntime/core/providers/cuda/cuda_execution_provider.cc ; line=280 ; expr=cudaSetDevice(info_.device_id); 
+
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/participant/basketball/core/runner.py", line 43, in _prepare
+    self.solution.prepare(ctx)
+  File "/participant/basketball/participant/solution.py", line 49, in prepare
+    sess = ort.InferenceSession(
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 432, in __init__
+    raise fallback_error from e
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 427, in __init__
+    self._create_inference_session(self._fallback_providers, None)
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 483, in _create_inference_session
+    sess.initialize_session(providers, provider_options, disabled_optimizers)
+RuntimeError: /onnxruntime_src/onnxruntime/core/providers/cuda/cuda_call.cc:123 std::conditional_t<THRW, void, onnxruntime::common::Status> onnxruntime::CudaCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*, const char*, int) [with ERRTYPE = cudaError; bool THRW = true; std::conditional_t<THRW, void, onnxruntime::common::Status> = void] /onnxruntime_src/onnxruntime/core/providers/cuda/cuda_call.cc:116 std::conditional_t<THRW, void, onnxruntime::common::Status> onnxruntime::CudaCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*, const char*, int) [with ERRTYPE = cudaError; bool THRW = true; std::conditional_t<THRW, void, onnxruntime::common::Status> = void] CUDA failure 100: no CUDA-capable device is detected ; GPU=32532 ; hostname=ai-traininfer-cb780855-367dde60-74d8787559-r47jp ; file=/onnxruntime_src/onnxruntime/core/providers/cuda/cuda_execution_provider.cc ; line=280 ; expr=cudaSetDevice(info_.device_id); 
+
+
+
+Traceback (most recent call last):
+  File "/participant/basketball/participant/solution.py", line 42, in prepare
+    model, how = load_or_build(
+  File "/participant/basketball/core/trt.py", line 152, in load_or_build
+    build_engine(onnx_path, ep, input_name, shape, fp16=fp16)
+  File "/participant/basketball/core/trt.py", line 62, in build_engine
+    builder = trt.Builder(logger)
+TypeError: pybind11::init(): factory function returned nullptr
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 419, in __init__
+    self._create_inference_session(providers, provider_options, disabled_optimizers)
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 483, in _create_inference_session
+    sess.initialize_session(providers, provider_options, disabled_optimizers)
+RuntimeError: /onnxruntime_src/onnxruntime/core/providers/cuda/cuda_call.cc:123 std::conditional_t<THRW, void, onnxruntime::common::Status> onnxruntime::CudaCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*, const char*, int) [with ERRTYPE = cudaError; bool THRW = true; std::conditional_t<THRW, void, onnxruntime::common::Status> = void] /onnxruntime_src/onnxruntime/core/providers/cuda/cuda_call.cc:116 std::conditional_t<THRW, void, onnxruntime::common::Status> onnxruntime::CudaCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*, const char*, int) [with ERRTYPE = cudaError; bool THRW = true; std::conditional_t<THRW, void, onnxruntime::common::Status> = void] CUDA failure 100: no CUDA-capable device is detected ; GPU=32532 ; hostname=ai-traininfer-cb780855-367dde60-74d8787559-r47jp ; file=/onnxruntime_src/onnxruntime/core/providers/cuda/cuda_execution_provider.cc ; line=280 ; expr=cudaSetDevice(info_.device_id); 
+
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/participant/basketball/core/runner.py", line 43, in _prepare
+    self.solution.prepare(ctx)
+  File "/participant/basketball/participant/solution.py", line 49, in prepare
+    sess = ort.InferenceSession(
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 432, in __init__
+    raise fallback_error from e
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 427, in __init__
+    self._create_inference_session(self._fallback_providers, None)
+  File "/opt/conda/envs/conda_env/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 483, in _create_inference_session
+    sess.initialize_session(providers, provider_options, disabled_optimizers)
+RuntimeError: /onnxruntime_src/onnxruntime/core/providers/cuda/cuda_call.cc:123 std::conditional_t<THRW, void, onnxruntime::common::Status> onnxruntime::CudaCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*, const char*, int) [with ERRTYPE = cudaError; bool THRW = true; std::conditional_t<THRW, void, onnxruntime::common::Status> = void] /onnxruntime_src/onnxruntime/core/providers/cuda/cuda_call.cc:116 std::conditional_t<THRW, void, onnxruntime::common::Status> onnxruntime::CudaCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*, const char*, int) [with ERRTYPE = cudaError; bool THRW = true; std::conditional_t<THRW, void, onnxruntime::common::Status> = void] CUDA failure 100: no CUDA-capable device is detected ; GPU=32532 ; hostname=ai-traininfer-cb780855-367dde60-74d8787559-r47jp ; file=/onnxruntime_src/onnxruntime/core/providers/cuda/cuda_execution_provider.cc ; line=280 ; expr=cudaSetDevice(info_.device_id); 
+
+
