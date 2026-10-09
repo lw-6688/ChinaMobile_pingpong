@@ -1,0 +1,4 @@
+{
+  "normalized_edge_margin": 0.0351285009384155,
+  "source": "99th percentile edge error on held-out training sources; at least 50 pixel padding at inference"
+}

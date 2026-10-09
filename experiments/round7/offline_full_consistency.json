@@ -1,0 +1,14 @@
+{
+  "rescue4": {
+    "offline_matches_full_gpu_event_counts": true,
+    "effect_score_75": 66.38
+  },
+  "rescue5": {
+    "offline_matches_full_gpu_event_counts": true,
+    "effect_score_75": 66.167
+  },
+  "axis_rescue4": {
+    "offline_matches_full_gpu_event_counts": true,
+    "effect_score_75": 66.272
+  }
+}

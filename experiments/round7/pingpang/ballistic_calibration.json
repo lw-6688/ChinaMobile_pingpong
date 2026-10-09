@@ -1,0 +1,21 @@
+{
+  "source": "28 source-disjoint official training validation clips; public unused",
+  "ball_radius_1920": 4.890000000000029,
+  "quadratic_residuals": {
+    "4": {
+      "windows": 2357,
+      "quantiles": {
+        "0.95": 6.012259262698507,
+        "0.99": 11.857103402589837
+      }
+    },
+    "5": {
+      "windows": 2213,
+      "quantiles": {
+        "0.95": 11.208394413261662,
+        "0.99": 21.511045220254864
+      }
+    }
+  },
+  "method": "local quadratic two-dimensional flight fit; no supervised contact labels"
+}

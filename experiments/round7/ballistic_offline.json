@@ -1,0 +1,1286 @@
+{
+  "rescue4": {
+    "parameters": "source-validation 95% quadratic residual; frozen flight length and method",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 17,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.85,
+          "recall": 0.8095,
+          "f1": 0.8293
+        },
+        "45": {
+          "tp": 33,
+          "fp": 6,
+          "fn": 5,
+          "precision": 0.8462,
+          "recall": 0.8684,
+          "f1": 0.8571
+        },
+        "90": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9394,
+          "f1": 0.9688
+        }
+      },
+      "overall": {
+        "tp": 81,
+        "fp": 9,
+        "fn": 11,
+        "precision": 0.9,
+        "recall": 0.8804,
+        "f1": 0.8901
+      },
+      "f1_by_angle": {
+        "0": 0.8293,
+        "45": 0.8571,
+        "90": 0.9688
+      },
+      "effect_score_75": 66.38,
+      "per_video": [
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 5,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 5,
+          "fp": 3,
+          "fn": 1,
+          "n_pred": 8,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 15,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 9,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 8,
+          "n_gt": 7,
+          "n_ignored": 1,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 91,
+    "measurement": "offline only; no FPS estimate"
+  },
+  "rescue5": {
+    "parameters": "source-validation 95% quadratic residual; frozen flight length and method",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 17,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.8095,
+          "recall": 0.8095,
+          "f1": 0.8095
+        },
+        "45": {
+          "tp": 33,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.8684,
+          "recall": 0.8684,
+          "f1": 0.8684
+        },
+        "90": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9394,
+          "f1": 0.9688
+        }
+      },
+      "overall": {
+        "tp": 81,
+        "fp": 9,
+        "fn": 11,
+        "precision": 0.9,
+        "recall": 0.8804,
+        "f1": 0.8901
+      },
+      "f1_by_angle": {
+        "0": 0.8095,
+        "45": 0.8684,
+        "90": 0.9688
+      },
+      "effect_score_75": 66.167,
+      "per_video": [
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 5,
+          "fp": 2,
+          "fn": 1,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 15,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 9,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 9,
+          "n_gt": 7,
+          "n_ignored": 2,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 92,
+    "measurement": "offline only; no FPS estimate"
+  },
+  "strict4": {
+    "parameters": "source-validation 95% quadratic residual; frozen flight length and method",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 13,
+          "fp": 4,
+          "fn": 8,
+          "precision": 0.7647,
+          "recall": 0.619,
+          "f1": 0.6842
+        },
+        "45": {
+          "tp": 24,
+          "fp": 5,
+          "fn": 14,
+          "precision": 0.8276,
+          "recall": 0.6316,
+          "f1": 0.7164
+        },
+        "90": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.8788,
+          "f1": 0.9355
+        }
+      },
+      "overall": {
+        "tp": 66,
+        "fp": 9,
+        "fn": 26,
+        "precision": 0.88,
+        "recall": 0.7174,
+        "f1": 0.7904
+      },
+      "f1_by_angle": {
+        "0": 0.6842,
+        "45": 0.7164,
+        "90": 0.9355
+      },
+      "effect_score_75": 58.403,
+      "per_video": [
+        {
+          "tp": 2,
+          "fp": 2,
+          "fn": 4,
+          "n_pred": 4,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 3,
+          "n_pred": 4,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 3,
+          "n_pred": 4,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 2,
+          "fn": 3,
+          "n_pred": 5,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "n_pred": 3,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 14,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 14,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 8,
+          "fp": 0,
+          "fn": 3,
+          "n_pred": 8,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 8,
+          "n_gt": 7,
+          "n_ignored": 1,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 76,
+    "measurement": "offline only; no FPS estimate"
+  },
+  "strict5": {
+    "parameters": "source-validation 95% quadratic residual; frozen flight length and method",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 11,
+          "fp": 4,
+          "fn": 10,
+          "precision": 0.7333,
+          "recall": 0.5238,
+          "f1": 0.6111
+        },
+        "45": {
+          "tp": 21,
+          "fp": 3,
+          "fn": 17,
+          "precision": 0.875,
+          "recall": 0.5526,
+          "f1": 0.6774
+        },
+        "90": {
+          "tp": 25,
+          "fp": 1,
+          "fn": 8,
+          "precision": 0.9615,
+          "recall": 0.7576,
+          "f1": 0.8475
+        }
+      },
+      "overall": {
+        "tp": 57,
+        "fp": 8,
+        "fn": 35,
+        "precision": 0.8769,
+        "recall": 0.6196,
+        "f1": 0.7261
+      },
+      "f1_by_angle": {
+        "0": 0.6111,
+        "45": 0.6774,
+        "90": 0.8475
+      },
+      "effect_score_75": 53.4,
+      "per_video": [
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 4,
+          "n_pred": 3,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 3,
+          "n_pred": 4,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 5,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 1,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 3,
+          "n_pred": 4,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 2,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 4,
+          "n_pred": 3,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "n_pred": 3,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 11,
+          "fp": 1,
+          "fn": 4,
+          "n_pred": 12,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 4,
+          "n_pred": 7,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 9,
+          "n_gt": 7,
+          "n_ignored": 2,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 67,
+    "measurement": "offline only; no FPS estimate"
+  },
+  "axis_rescue4": {
+    "parameters": "source-validation 95% quadratic residual; frozen flight length and method",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 18,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.8571,
+          "recall": 0.8571,
+          "f1": 0.8571
+        },
+        "45": {
+          "tp": 33,
+          "fp": 9,
+          "fn": 5,
+          "precision": 0.7857,
+          "recall": 0.8684,
+          "f1": 0.825
+        },
+        "90": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9394,
+          "f1": 0.9688
+        }
+      },
+      "overall": {
+        "tp": 82,
+        "fp": 12,
+        "fn": 10,
+        "precision": 0.8723,
+        "recall": 0.8913,
+        "f1": 0.8817
+      },
+      "f1_by_angle": {
+        "0": 0.8571,
+        "45": 0.825,
+        "90": 0.9688
+      },
+      "effect_score_75": 66.272,
+      "per_video": [
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 4,
+          "fn": 0,
+          "n_pred": 10,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 15,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 9,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 9,
+          "n_gt": 7,
+          "n_ignored": 2,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 96,
+    "measurement": "offline only; no FPS estimate"
+  },
+  "axis_noise": {
+    "parameters": "source-validation 95% quadratic residual; frozen flight length and method",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 18,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.8571,
+          "recall": 0.8571,
+          "f1": 0.8571
+        },
+        "45": {
+          "tp": 31,
+          "fp": 8,
+          "fn": 7,
+          "precision": 0.7949,
+          "recall": 0.8158,
+          "f1": 0.8052
+        },
+        "90": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9394,
+          "f1": 0.9688
+        }
+      },
+      "overall": {
+        "tp": 80,
+        "fp": 11,
+        "fn": 12,
+        "precision": 0.8791,
+        "recall": 0.8696,
+        "f1": 0.8743
+      },
+      "f1_by_angle": {
+        "0": 0.8571,
+        "45": 0.8052,
+        "90": 0.9688
+      },
+      "effect_score_75": 65.778,
+      "per_video": [
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 4,
+          "fp": 3,
+          "fn": 2,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 15,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 9,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 8,
+          "n_gt": 7,
+          "n_ignored": 1,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 92,
+    "measurement": "offline only; no FPS estimate"
+  }
+}

@@ -8,7 +8,7 @@ from core.types import Landing
 from .base_solution import BaseSolution
 from .ball_detector import IN_H, IN_W
 from .flip_ball_vote_detector import FlipBallDetector as VotingBallDetector
-from .contact_motion_events import detect_events
+from .ballistic_contact_events import detect_events
 from .runtime import BufferedTrtInfer
 from .table_locator import TableLocator
 import json
@@ -28,7 +28,7 @@ class Solution(BaseSolution):
         self.table_boxes = []
         self.motion_params = json.loads((Path(__file__).resolve().parent / "configs" / "contact.json").read_text(encoding="utf-8"))
         context.info["backend"] = "tensorrt_" + how
-        context.info["landing_method"] = "source_calibrated_continuous_flight_contact"
+        context.info["landing_method"] = "source_calibrated_quadratic_flight_rescue"
         context.info["runtime"] = "persistent_buffers"
         self.table = TableLocator(Path(__file__).resolve().parent / "weights" / "table.onnx")
         self.table_margin = float(json.loads((Path(__file__).resolve().parent / "configs" / "table.json").read_text())["normalized_edge_margin"])
@@ -57,6 +57,7 @@ class Solution(BaseSolution):
         scale = video_meta.width / 1920
         params["minimum_side_speed"] *= scale
         params["motion_noise"] *= scale
+        params["flight_residual"] *= scale
         events = detect_events(self.trajectory, params)
         result = []
         for f, x, y in events:
