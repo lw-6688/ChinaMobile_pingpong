@@ -1,0 +1,9 @@
+{
+  "source": "6 held-out official training games only; public unused",
+  "frames": 1800,
+  "threshold": 0.0030323621293063927,
+  "game_recall": 0.9949653870358716,
+  "non_game_recall": 0.9383886255924171,
+  "ensemble": "arithmetic mean of original and reflected scene probabilities",
+  "seconds": 8.525887567549944
+}

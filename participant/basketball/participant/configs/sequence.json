@@ -1,6 +1,9 @@
 {
-  "scene_threshold": 0.0023231698013841872,
+  "scene_threshold": 0.0030323621293063927,
   "scene_mode": "median",
   "rescue": true,
-  "appearance_threshold": 0.636419627666473
+  "appearance_threshold": 0.636419627666473,
+  "online_weight": 0.75,
+  "pair_threshold": 0.5186741948127747,
+  "scene_ensemble": "horizontal_flip_mean"
 }

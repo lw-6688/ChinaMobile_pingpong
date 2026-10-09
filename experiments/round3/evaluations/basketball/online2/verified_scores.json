@@ -1,0 +1,76 @@
+{
+  "output_dir": "/participant/codex_bb/runs/round3-JoK1rqaa",
+  "performance": {
+    "total_frames": 1500,
+    "infer_sec": 24.1,
+    "infer_fps": 62.2,
+    "avg_video_fps": 62.7,
+    "p50_video_fps": 68.4,
+    "p90_video_fps": 68.4
+  },
+  "speed_score_25": 25,
+  "default": {
+    "total_gt": 10296,
+    "total_pred": 11431,
+    "tp": 9778,
+    "fn": 518,
+    "fp": 1393,
+    "cap_fp": 0,
+    "idsw": 141,
+    "idtp": 7621,
+    "idfp": 3810,
+    "idfn": 2675,
+    "idf1": 0.7015,
+    "mota": 0.8007,
+    "effect_score_75": 55.59,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7011,
+        "tp": 6894,
+        "fn": 258,
+        "fp": 0
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 4420,
+        "tp": 2884,
+        "fn": 260,
+        "fp": 1393
+      }
+    },
+    "estimated_total_100": 80.59
+  },
+  "strict": {
+    "total_gt": 10296,
+    "total_pred": 11431,
+    "tp": 9778,
+    "fn": 518,
+    "fp": 1653,
+    "cap_fp": 0,
+    "idsw": 141,
+    "idtp": 7621,
+    "idfp": 3810,
+    "idfn": 2675,
+    "idf1": 0.7015,
+    "mota": 0.7754,
+    "effect_score_75": 54.832,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7011,
+        "tp": 6894,
+        "fn": 258,
+        "fp": 117
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 4420,
+        "tp": 2884,
+        "fn": 260,
+        "fp": 1536
+      }
+    },
+    "estimated_total_100": 79.832
+  }
+}

@@ -15,6 +15,9 @@ class Solution(Baseline):
         _,_,self.clf_height,self.clf_width=self._clf.get_inputs()[0].shape
         context.info['association']='video_level_geometry_and_appearance'
         context.info['scene_threshold_source']='held_out_training_games'
+        context.info['scene_inference']='every_frame_original_and_horizontal_flip_mean'
+        context.info['online_appearance_weight']=self.options['online_weight']
+        context.info['appearance_stride']=2
 
     def reset(self,meta):
         super().reset(meta)
@@ -24,7 +27,9 @@ class Solution(Baseline):
         fid=meta['frame_id']
         image=cv2.resize(frame,(self.clf_width,self.clf_height)).astype(np.float32)/255.
         image=np.ascontiguousarray(((image-CLF_MEAN)/CLF_STD).transpose(2,0,1)[None])
-        self.probability.append(float(self._clf.run(None,{self._clf_in:image})[0][0,0]))
+        probability=float(self._clf.run(None,{self._clf_in:image})[0][0,0])
+        reflected=float(self._clf.run(None,{self._clf_in:np.ascontiguousarray(image[...,::-1])})[0][0,0])
+        self.probability.append((probability+reflected)/2)
         boxes=self.det.detect(frame)
         appearance=self.encoder.encode(frame,boxes) if fid%2==0 else np.zeros((len(boxes),576),np.float32)
         self.frames.append(np.full(len(boxes),fid,np.int32));self.boxes.append(boxes.copy());self.appearance.append(appearance)

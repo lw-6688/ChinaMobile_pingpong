@@ -1,0 +1,120 @@
+{
+  "options": {
+    "scene_threshold": 0.0030323621293063927,
+    "scene_mode": "median",
+    "rescue": true,
+    "appearance_threshold": 0.636419627666473,
+    "online_weight": 0.75,
+    "pair_threshold": 0.5186741948127747,
+    "scene_ensemble": "horizontal_flip_mean"
+  },
+  "strict": {
+    "total_gt": 10296,
+    "total_pred": 11425,
+    "tp": 9815,
+    "fn": 481,
+    "fp": 1610,
+    "cap_fp": 0,
+    "idsw": 145,
+    "idtp": 7664,
+    "idfp": 3761,
+    "idfn": 2632,
+    "idf1": 0.7057,
+    "mota": 0.7828,
+    "effect_score_75": 55.24,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7061,
+        "tp": 6944,
+        "fn": 208,
+        "fp": 117
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 4364,
+        "tp": 2871,
+        "fn": 273,
+        "fp": 1493
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "video_id": "魔术vs凯尔特人_seg1_main",
+      "links": [
+        {
+          "from": 3,
+          "to": 39,
+          "similarity": 0.8655341863632202,
+          "gap": 115
+        },
+        {
+          "from": 8,
+          "to": 42,
+          "similarity": 0.8105080127716064,
+          "gap": 1
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "similarity": 0.8391987681388855,
+          "gap": 34
+        }
+      ],
+      "non_game_frames": 0,
+      "unique_tracks": 33
+    },
+    {
+      "video_id": "魔术vs凯尔特人_seg2_switch",
+      "links": [
+        {
+          "from": 8,
+          "to": 26,
+          "similarity": 0.6456242799758911,
+          "gap": 98
+        },
+        {
+          "from": 9,
+          "to": 27,
+          "similarity": 0.7101709842681885,
+          "gap": 77
+        },
+        {
+          "from": 20,
+          "to": 22,
+          "similarity": 0.7004675269126892,
+          "gap": 61
+        },
+        {
+          "from": 22,
+          "to": 41,
+          "similarity": 0.7168418169021606,
+          "gap": 169
+        },
+        {
+          "from": 24,
+          "to": 29,
+          "similarity": 0.6980840563774109,
+          "gap": 13
+        },
+        {
+          "from": 44,
+          "to": 55,
+          "similarity": 0.8176673650741577,
+          "gap": 20
+        },
+        {
+          "from": 50,
+          "to": 54,
+          "similarity": 0.8163254857063293,
+          "gap": 65
+        }
+      ],
+      "non_game_frames": 281,
+      "unique_tracks": 48
+    }
+  ],
+  "note": "CPU visual replay; no formal FPS claim",
+  "embedding_stride": 2
+}

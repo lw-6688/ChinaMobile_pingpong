@@ -68,13 +68,14 @@ def stitch(rows,features_by_id,threshold,margin=.03,max_gap=300):
 
 def track_sequence(frames,dets,embeddings,probability,options):
     mask=scene_mask(probability,options.get('scene_threshold',.5),options.get('scene_mode','baseline'))
-    tracker=GeometryTracker(high_th=options.get('high_threshold',.1),low_th=.1,
+    from .online_appearance_tracker import OnlineAppearanceTracker
+    tracker=OnlineAppearanceTracker(appearance_weight=options.get('online_weight',0),pair_threshold=options.get('pair_threshold',.5186741948127747),high_th=options.get('high_threshold',.1),low_th=.1,
         iou_th_high=options.get('iou_threshold',.4),rescue=options.get('rescue',False))
     features=defaultdict(list);rows=[]
     for fid in range(len(probability)):
         if mask[fid]:continue
         inds=np.flatnonzero(frames==fid);boxes=dets[inds]
-        tracks=tracker.update(boxes)
+        tracks=tracker.update(boxes,embeddings[inds])
         for tid,box in tracks:
             row={'frame_id':fid,'track_id':tid,'bbox':[float(x) for x in box]};rows.append(row)
             if len(inds) and np.any(embeddings[inds]):

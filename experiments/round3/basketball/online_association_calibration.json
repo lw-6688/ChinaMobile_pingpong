@@ -1,0 +1,35 @@
+{
+  "source": "6 held-out official training games; public unused",
+  "samples": 7230,
+  "sample_step": 15,
+  "note": "Clean annotated boxes, sparse 15-frame sampling; not a measured detector tracking score",
+  "weights": {
+    "0.0": {
+      "identity_accuracy": 0.2612724757952974,
+      "idtp": 1889,
+      "rows": 7230,
+      "identity_switches": 2018
+    },
+    "0.25": {
+      "identity_accuracy": 0.39156293222683264,
+      "idtp": 2831,
+      "rows": 7230,
+      "identity_switches": 1100
+    },
+    "0.5": {
+      "identity_accuracy": 0.42213001383125864,
+      "idtp": 3052,
+      "rows": 7230,
+      "identity_switches": 938
+    },
+    "0.75": {
+      "identity_accuracy": 0.4520055325034578,
+      "idtp": 3268,
+      "rows": 7230,
+      "identity_switches": 907
+    }
+  },
+  "selected_weight": 0.75,
+  "pair_threshold": 0.5186741948127747,
+  "seconds": 8.661636041477323
+}

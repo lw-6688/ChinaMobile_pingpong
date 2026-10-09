@@ -1,0 +1,6 @@
+{
+  "scene_threshold": 0.0023231698013841872,
+  "scene_mode": "median",
+  "rescue": true,
+  "appearance_threshold": 0.636419627666473
+}
