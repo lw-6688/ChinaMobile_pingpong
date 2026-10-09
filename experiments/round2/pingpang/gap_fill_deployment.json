@@ -1,0 +1,231 @@
+{
+  "deployed_at": "2026-10-09T11:24:24.029629+00:00",
+  "candidate": "/participant/round2_pp_gap_fill",
+  "candidate_run": "/participant/codex_pp/runs/velocity-DI0PHJUK",
+  "backup": "/participant/codex_pp/backup/before_gap_fill_20261009",
+  "candidate_score": {
+    "per_angle": {
+      "0": {
+        "tp": 16,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.8,
+        "recall": 0.7619,
+        "f1": 0.7805
+      },
+      "45": {
+        "tp": 33,
+        "fp": 14,
+        "fn": 5,
+        "precision": 0.7021,
+        "recall": 0.8684,
+        "f1": 0.7765
+      },
+      "90": {
+        "tp": 31,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.9688,
+        "recall": 0.9394,
+        "f1": 0.9538
+      }
+    },
+    "overall": {
+      "tp": 80,
+      "fp": 19,
+      "fn": 12,
+      "precision": 0.8081,
+      "recall": 0.8696,
+      "f1": 0.8377
+    },
+    "f1_by_angle": {
+      "0": 0.7805,
+      "45": 0.7765,
+      "90": 0.9538
+    },
+    "effect_score_75": 62.77,
+    "per_video": [
+      {
+        "tp": 4,
+        "fp": 1,
+        "fn": 2,
+        "n_pred": 5,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 1,
+        "video_id": "v000001",
+        "angle": "0"
+      },
+      {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "n_pred": 3,
+        "n_gt": 3,
+        "n_ignored": 0,
+        "n_invalid_gt": 2,
+        "video_id": "v000010",
+        "angle": "0"
+      },
+      {
+        "tp": 5,
+        "fp": 1,
+        "fn": 1,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 1,
+        "video_id": "v000019",
+        "angle": "0"
+      },
+      {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "n_pred": 2,
+        "n_gt": 2,
+        "n_ignored": 0,
+        "n_invalid_gt": 1,
+        "video_id": "v000028",
+        "angle": "0"
+      },
+      {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 4,
+        "n_gt": 4,
+        "n_ignored": 0,
+        "n_invalid_gt": 0,
+        "video_id": "v000037",
+        "angle": "0"
+      },
+      {
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 7,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 0,
+        "video_id": "v000038",
+        "angle": "45"
+      },
+      {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 4,
+        "n_gt": 3,
+        "n_ignored": 0,
+        "n_invalid_gt": 2,
+        "video_id": "v000047",
+        "angle": "45"
+      },
+      {
+        "tp": 7,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 8,
+        "n_gt": 7,
+        "n_ignored": 0,
+        "n_invalid_gt": 0,
+        "video_id": "v000057",
+        "angle": "45"
+      },
+      {
+        "tp": 5,
+        "fp": 0,
+        "fn": 2,
+        "n_pred": 5,
+        "n_gt": 7,
+        "n_ignored": 0,
+        "n_invalid_gt": 1,
+        "video_id": "v000066",
+        "angle": "45"
+      },
+      {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 5,
+        "n_gt": 4,
+        "n_ignored": 0,
+        "n_invalid_gt": 0,
+        "video_id": "v000075",
+        "angle": "45"
+      },
+      {
+        "tp": 5,
+        "fp": 9,
+        "fn": 1,
+        "n_pred": 14,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 0,
+        "video_id": "v000085",
+        "angle": "45"
+      },
+      {
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "n_pred": 4,
+        "n_gt": 5,
+        "n_ignored": 0,
+        "n_invalid_gt": 0,
+        "video_id": "v000094",
+        "angle": "45"
+      },
+      {
+        "tp": 15,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 16,
+        "n_gt": 15,
+        "n_ignored": 0,
+        "n_invalid_gt": 2,
+        "video_id": "v000095",
+        "angle": "90"
+      },
+      {
+        "tp": 9,
+        "fp": 0,
+        "fn": 2,
+        "n_pred": 9,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0,
+        "video_id": "v000106",
+        "angle": "90"
+      },
+      {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 9,
+        "n_gt": 7,
+        "n_ignored": 2,
+        "n_invalid_gt": 2,
+        "video_id": "v000117",
+        "angle": "90"
+      }
+    ],
+    "effect_score_75_exact": 62.77011367398742
+  },
+  "sha256": {
+    "table_locator.py": "8af217b09c150a819c67361e95a52d2a92ca341ee6c43985d693d21563f4afb7",
+    "table_box_decoder.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+    "runtime.py": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+    "ball_vote_detector.py": "09b36f1dc359d8e4caa9bae92e7d7b6b43921780ec840d023021ab1fe01c87f2",
+    "base_solution.py": "b62654aeb39d96c63ee237cc9fba342d060530066fd5c3512909f5a0689b6dc3",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ball_detector.py": "a5930cf78b16ead446b7c0c6dae2377c9b807274f7f202e24cec434278dac1b6",
+    "landing_events.py": "25da24a61e889c63c32c1d4d4bcdda71ece37ebfa886e0c3755c038d04d9cadd",
+    "solution.py": "0a1d029967e90b86b1dce590d981d71b7b65392d015e81599a6ade2225b0b251",
+    "configs/table.json": "19969a11098c0bb0ef1fa234ce00896d48cdf64593be4778f2493f6a7445f834",
+    "weights/ball_ref.onnx.bak": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+    "weights/ball.onnx": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+    "weights/table.onnx": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0"
+  }
+}

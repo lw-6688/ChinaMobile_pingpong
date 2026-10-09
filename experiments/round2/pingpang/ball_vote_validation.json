@@ -1,0 +1,52 @@
+{
+  "source": "28 source-disjoint official training clips; public GT unused",
+  "metrics": {
+    "middle": {
+      "tp": 2602,
+      "fp": 80,
+      "fn": 263,
+      "precision": 0.9701715137956749,
+      "recall": 0.9082024432809773,
+      "f1": 0.9381647737515775,
+      "mean_error_1080_scale": 2.0508552476143938
+    },
+    "mean": {
+      "tp": 2550,
+      "fp": 63,
+      "fn": 315,
+      "precision": 0.9758897818599311,
+      "recall": 0.8900523560209425,
+      "f1": 0.9309967141292442,
+      "mean_error_1080_scale": 1.8196539639395737
+    },
+    "median": {
+      "tp": 2609,
+      "fp": 71,
+      "fn": 256,
+      "precision": 0.9735074626865672,
+      "recall": 0.9106457242582897,
+      "f1": 0.9410279531109107,
+      "mean_error_1080_scale": 1.882932886044214
+    },
+    "consensus": {
+      "tp": 2635,
+      "fp": 80,
+      "fn": 230,
+      "precision": 0.9705340699815838,
+      "recall": 0.9197207678883071,
+      "f1": 0.9444444444444444,
+      "mean_error_1080_scale": 1.9036783078504043
+    },
+    "gap_fill": {
+      "tp": 2634,
+      "fp": 81,
+      "fn": 231,
+      "precision": 0.9701657458563536,
+      "recall": 0.9193717277486911,
+      "f1": 0.9440860215053763,
+      "mean_error_1080_scale": 2.064310911645819
+    }
+  },
+  "seconds": 60.621533477678895,
+  "score_type": "ball-center frame detection, not contact-event contest score"
+}
