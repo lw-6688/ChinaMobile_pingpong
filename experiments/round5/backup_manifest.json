@@ -1,0 +1,873 @@
+{
+  "backed_up_at": "2026-10-09T13:58:23.032805+00:00",
+  "files": {
+    "precision_plan\\round5\\basketball\\basketball_environment_check.log": {
+      "sha256": "056bec81578b0bd6cd72e9635bf96a34ef169ded2c161229d8827e8814fae4dd",
+      "bytes": 466
+    },
+    "precision_plan\\round5\\basketball\\held_out_half_features.npz": {
+      "sha256": "39ddd96a80adb2a5a6abccafd20b315f868f58f2e3a2df3dc9ff623903061269",
+      "bytes": 26826925
+    },
+    "precision_plan\\round5\\basketball\\scene_gate99_calibration.json": {
+      "sha256": "1a9204779f91c570bfa280c0499d323be431264b7e9aac4103a61344eb997b66",
+      "bytes": 345
+    },
+    "precision_plan\\round5\\basketball\\final_repeats.json": {
+      "sha256": "defbdbb159ec5fe3a2d6972ae67eb07d18dc4b7ec6486bab7c4c9a2896f62de2",
+      "bytes": 1848
+    },
+    "precision_plan\\round5\\basketball\\reid_resnet18_half.onnx": {
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    "precision_plan\\round5\\basketball\\pingpang_solution_check.log": {
+      "sha256": "5bd1068ecc9289d800169a8c047f9b8a33c038aa711c1de37b638db03b80872b",
+      "bytes": 478
+    },
+    "precision_plan\\round5\\basketball\\deployment.json": {
+      "sha256": "10361206af39d39e0abce3ebdc8599037d08a2a8e3db6409713ab6a440ee181d",
+      "bytes": 2843
+    },
+    "precision_plan\\round5\\basketball\\calibrate_half_identity.py": {
+      "sha256": "40d2b1324969ef831e2d319d3f70525b2de9f16b28e30d7de7279ed754cfd8d0",
+      "bytes": 5710
+    },
+    "precision_plan\\round5\\basketball\\metadata_audit_initial.json": {
+      "sha256": "4614e8bf71a614a173371d0c051278b17c5574eaf5a854824f3178639a130f58",
+      "bytes": 1829
+    },
+    "precision_plan\\round5\\basketball\\held_out_scene_gate.npz": {
+      "sha256": "af3b305284975ca284bdd35492a2595822a3336c61a3362b8f0217a0556eb920",
+      "bytes": 9088
+    },
+    "precision_plan\\round5\\basketball\\precision_identity_calibration.json": {
+      "sha256": "24638823dcbd5dc67f1a5350bcbd630c456863ff0cbbc03ac2f16cf8a74ac350",
+      "bytes": 1830
+    },
+    "precision_plan\\round5\\basketball\\pingpang_environment_check.log": {
+      "sha256": "056bec81578b0bd6cd72e9635bf96a34ef169ded2c161229d8827e8814fae4dd",
+      "bytes": 466
+    },
+    "precision_plan\\round5\\basketball\\basketball_solution_check.log": {
+      "sha256": "ed2e14628b89579457803286dbb3724ef4b036a1347c3b274ba107058a694a7c",
+      "bytes": 556
+    },
+    "precision_plan\\round5\\basketball\\half_export.json": {
+      "sha256": "0cb675de549ab49001e8e86731a1c8af4f69b5bc233be41c319effd575fbe0b4",
+      "bytes": 413
+    },
+    "precision_plan\\round5\\basketball\\calibrate_scene_gate99.py": {
+      "sha256": "5d5447ba72e7dae985978907fd9567c07b303a6073c037aad46e3dd947c2bee4",
+      "bytes": 2606
+    },
+    "precision_plan\\round5\\basketball\\scene_gate98_calibration.json": {
+      "sha256": "3a1dd4d81b7ad5db6568d7c8f2fdc441aa37b8147ba7594b1cb3f14ec3978aa9",
+      "bytes": 307
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\half2\\run_status.json": {
+      "sha256": "ecea1bacab30ad5babc2192a72d34a56055582fa46f589ecac57abac8d414ddc",
+      "bytes": 1584
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\half2\\run.log": {
+      "sha256": "c3fee4405e6b779b9135de95e133d6ed7b92a250e81062e0ba098111f4afb8ae",
+      "bytes": 612
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\half2\\predictions.jsonl": {
+      "sha256": "a773ddfe2e5421d3363ff1575d3fb9d7b8a5340fb059726a0384fb081d1f95ce",
+      "bytes": 1361043
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\half2\\verified_scores.json": {
+      "sha256": "b017e3a44a6ff77f6a0a9ddb7295d0ced1ae9827c68f56ec2ee59f7bb26e993d",
+      "bytes": 1533
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\half1\\run_status.json": {
+      "sha256": "7d8f8a978a838d964a1a8a5a10ffa3d861b08d640adfe3add5384bd125a66b76",
+      "bytes": 1582
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\half1\\run.log": {
+      "sha256": "23fbd20848148d507808448a90a300aa1ee0da6263fb2fef47f8ccdfa9dc8ea7",
+      "bytes": 612
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\half1\\predictions.jsonl": {
+      "sha256": "135f10ba3af4ee98bb8bfcc9cdeec9728f0bbd66a2301551dc3addf8490358de",
+      "bytes": 1361380
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\half1\\verified_scores.json": {
+      "sha256": "6e891e75ec24aea4635095a16df5b196557dc268f5caa96e2acb39b669ffcc77",
+      "bytes": 1570
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\halfflip\\run_status.json": {
+      "sha256": "a745fc77a9a09ccb66325aa5d9cf173cf5c2e5ca5cae620c766fbe5b15446fc1",
+      "bytes": 1583
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\halfflip\\run.log": {
+      "sha256": "0ab50e63da45ce4395951af082244a7fec16cd3f3702550b36c4ae81b09e7aad",
+      "bytes": 615
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\halfflip\\predictions.jsonl": {
+      "sha256": "06dcdded343b5291f7bb150c724e116c857181c8df5fe83492be8480374f6fa9",
+      "bytes": 1360861
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\halfflip\\verified_scores.json": {
+      "sha256": "47ac34096c4a1405bed815dd2f003535dfd8960aaeb4dc09dcb324e1de648e4f",
+      "bytes": 1533
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\gate99\\run_status.json": {
+      "sha256": "e653a6205ef78cdb2a838d0fc16dd562aeae7c221e7e99591848ac47821e6581",
+      "bytes": 1584
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\gate99\\run.log": {
+      "sha256": "48f024db336ee08472e9e3ce5a241f63a18e68ec2b0cbb51194bbcad197f9fa0",
+      "bytes": 613
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\gate99\\predictions.jsonl": {
+      "sha256": "505e0a6ded9d407b19bbcf319cad92e2caeda4115f2d5fcd1f527e50276d6f8a",
+      "bytes": 1299358
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\gate99\\verified_scores.json": {
+      "sha256": "daee28d3b05e77839b4af6d01f846531133f1edd8cf6cfb67e10f7e8fb93045c",
+      "bytes": 1531
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\gate98\\run_status.json": {
+      "sha256": "10bb1a6254d88dd57ede2ef7c23bb826bfae385ec21af3521a7f88cabec980b3",
+      "bytes": 1584
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\gate98\\run.log": {
+      "sha256": "85d768c7ac88ca47ebf789c939ebf822080ec98c1ada8a295168f585269008ca",
+      "bytes": 613
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\gate98\\predictions.jsonl": {
+      "sha256": "55b95cedf819dd02b6b7747e7e28612d1e0d761cc87d950a1df3b3dd5b83622d",
+      "bytes": 1281938
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\gate98\\verified_scores.json": {
+      "sha256": "47f8eea403f84afb046aa08385f116cec1574b067ea5683b91908461f1c23722",
+      "bytes": 1541
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\formal_first\\run_status.json": {
+      "sha256": "dbb9d29b5e1dcf08d48025e2ccb2f8c05008690f9ee14c1288ffc4c01e579363",
+      "bytes": 1581
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\formal_first\\run.log": {
+      "sha256": "b519ec85e341ddf21dabd1727f8b537ee62f8ff6432d3a586401c9e5a638176c",
+      "bytes": 608
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\formal_first\\predictions.jsonl": {
+      "sha256": "505e0a6ded9d407b19bbcf319cad92e2caeda4115f2d5fcd1f527e50276d6f8a",
+      "bytes": 1299358
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\formal_first\\verified_scores.json": {
+      "sha256": "5d55fcb5553de43808c453577fcec51acd5886f47b8c8af65071db0e3e791565",
+      "bytes": 1531
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\repeat\\run_status.json": {
+      "sha256": "73ab485f5936316feb577117e9ac3e94a9efa5e2c7b3f4dd9b9eff969d0a46c9",
+      "bytes": 1583
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\repeat\\run.log": {
+      "sha256": "0385b974c536af3e74dd34a199f1647b90df058ce730394b49b8cf7f466242a3",
+      "bytes": 608
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\repeat\\predictions.jsonl": {
+      "sha256": "505e0a6ded9d407b19bbcf319cad92e2caeda4115f2d5fcd1f527e50276d6f8a",
+      "bytes": 1299358
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\repeat\\verified_scores.json": {
+      "sha256": "0df8a5fae62c6ba4d1792da47cc744f692b0ebdd72fb2c56ac5a1b8ecaf243ad",
+      "bytes": 1531
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\formal\\run_status.json": {
+      "sha256": "dbb9d29b5e1dcf08d48025e2ccb2f8c05008690f9ee14c1288ffc4c01e579363",
+      "bytes": 1581
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\formal\\run.log": {
+      "sha256": "b519ec85e341ddf21dabd1727f8b537ee62f8ff6432d3a586401c9e5a638176c",
+      "bytes": 608
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\formal\\predictions.jsonl": {
+      "sha256": "505e0a6ded9d407b19bbcf319cad92e2caeda4115f2d5fcd1f527e50276d6f8a",
+      "bytes": 1299358
+    },
+    "precision_plan\\round5\\evaluations\\basketball\\formal\\verified_scores.json": {
+      "sha256": "5d55fcb5553de43808c453577fcec51acd5886f47b8c8af65071db0e3e791565",
+      "bytes": 1531
+    },
+    "precision_plan\\round5\\pingpang\\calibrate_heat_threshold.py": {
+      "sha256": "b969cd6700fcbbbbf9bb00e528d6617f1aa80ed4c764a70ef980a04d7adfd1f3",
+      "bytes": 5157
+    },
+    "precision_plan\\round5\\pingpang\\calibrated_heat_validation.json": {
+      "sha256": "5eb0b7950e643f969a6eae285b35380a8dd984723081c978dfa843b43546884f",
+      "bytes": 896
+    },
+    "precision_plan\\round5\\pingpang\\heat_fusion_validation.json": {
+      "sha256": "17b5b37e98eb47783ced7f2a4541f501fdab1d428d48d6edb704ee6e47e3350e",
+      "bytes": 523
+    },
+    "precision_plan\\round5\\pingpang\\heat_ensemble_ball_detector.py": {
+      "sha256": "1f127117d5fbf7f92c1df010988616707a23e9d09b5716203f99711cb655bd50",
+      "bytes": 1137
+    },
+    "precision_plan\\round5\\pingpang\\validate_heat_ensemble.py": {
+      "sha256": "0cd0c17f2589e64b41b18a1eaaf0f75ef403fae6907e92833a42b83113c95155",
+      "bytes": 3404
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\mean\\run_status.json": {
+      "sha256": "b5facb0edc78855b071089cf7a93d2c9d12792bcae24f799d08aab1e286cb724",
+      "bytes": 3814
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\mean\\run.log": {
+      "sha256": "2f5262315c3cc26e6b069f870f2b598f913c7388791001a1e2ce66e8dea86fd6",
+      "bytes": 1461
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\mean\\predictions.jsonl": {
+      "sha256": "3e9a8e8ea9c52044ac848699277987d01763e6945734f3b3197be7fc1c176d4f",
+      "bytes": 8568
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\mean\\score.json": {
+      "sha256": "049ba6698d9ba75ec4345727d49bf2e1f3bb033a2cfc8b5e7414fedd73f8cc5f",
+      "bytes": 3568
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\geometric\\run_status.json": {
+      "sha256": "c1d41413a8f4b30c94e597067bb5e1a18c031a80a1b28ff5edc3030567b48da5",
+      "bytes": 3820
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\geometric\\run.log": {
+      "sha256": "048637004ace390aa98065bc01153a6cf3681ce550c71962895ab6dc90ebf4bb",
+      "bytes": 1466
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\geometric\\predictions.jsonl": {
+      "sha256": "ee10a08a4b7375b6ef601c594c9d0dd250891e9f702d75865e464ac141320aa4",
+      "bytes": 8575
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\geometric\\score.json": {
+      "sha256": "049ba6698d9ba75ec4345727d49bf2e1f3bb033a2cfc8b5e7414fedd73f8cc5f",
+      "bytes": 3568
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\calibrated\\run_status.json": {
+      "sha256": "94b6940ac84f5dcdee9a9996b153b985aa4a4c6800e6a11504a79eeae3f7a0ca",
+      "bytes": 3810
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\calibrated\\run.log": {
+      "sha256": "57ea870cfba73efe4a7167dbeb30cda35d0b02ffa2b23592aa1c65c83e06fea9",
+      "bytes": 1464
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\calibrated\\predictions.jsonl": {
+      "sha256": "fd50780ba404058b00c9cae9dbb45e7e2838673bdec0d3ac78907535701b0367",
+      "bytes": 9102
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\calibrated\\score.json": {
+      "sha256": "7955fdda7d9bb8581832299a4aaca8717d1940ba68ca525b3dde4ffd057f4c2a",
+      "bytes": 3575
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\formal_first\\run_status.json": {
+      "sha256": "e57828e4eaca82d8d465171c6c6647a5e511727814d6369c45b714db88480e33",
+      "bytes": 3814
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\formal_first\\run.log": {
+      "sha256": "151543e765a7c27dbbd66d959873779a9c70bb355d963766354f6d1fd5a7de6c",
+      "bytes": 1454
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\formal_first\\predictions.jsonl": {
+      "sha256": "2c3cabb2c9ba5786fe3fd16c16e8bb24796ef5ae483e5929f43cbe96554b303a",
+      "bytes": 9380
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\formal_first\\score.json": {
+      "sha256": "79fddc15cac0abaeb9e577363947ba6d843aa284236b6d42bece387efca70e6e",
+      "bytes": 3572
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\repeat\\run_status.json": {
+      "sha256": "8931a0b22a09d655026f72b677841e459ec36295341bf34acf5471a69badfeba",
+      "bytes": 3820
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\repeat\\run.log": {
+      "sha256": "25f16de3dbcb97638511092a9fd3ca984ad62cfcc88a1c6ebd8b27548e690837",
+      "bytes": 1454
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\repeat\\predictions.jsonl": {
+      "sha256": "2c3cabb2c9ba5786fe3fd16c16e8bb24796ef5ae483e5929f43cbe96554b303a",
+      "bytes": 9380
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\repeat\\score.json": {
+      "sha256": "79fddc15cac0abaeb9e577363947ba6d843aa284236b6d42bece387efca70e6e",
+      "bytes": 3572
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\formal\\run_status.json": {
+      "sha256": "e57828e4eaca82d8d465171c6c6647a5e511727814d6369c45b714db88480e33",
+      "bytes": 3814
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\formal\\run.log": {
+      "sha256": "151543e765a7c27dbbd66d959873779a9c70bb355d963766354f6d1fd5a7de6c",
+      "bytes": 1454
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\formal\\predictions.jsonl": {
+      "sha256": "2c3cabb2c9ba5786fe3fd16c16e8bb24796ef5ae483e5929f43cbe96554b303a",
+      "bytes": 9380
+    },
+    "precision_plan\\round5\\evaluations\\pingpang\\formal\\score.json": {
+      "sha256": "79fddc15cac0abaeb9e577363947ba6d843aa284236b6d42bece387efca70e6e",
+      "bytes": 3572
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\sequence_tracker.py": {
+      "sha256": "73303279eda9eca22f8ebaa5d1982869c2d641aba791ed93186195c940f95949",
+      "bytes": 4837
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\runtime.py": {
+      "sha256": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "bytes": 3108
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\base_solution.py": {
+      "sha256": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+      "bytes": 1731
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\half_reid_encoder.py": {
+      "sha256": "15582cb6ae3c6a6f775d36026ed8334f71b7c812b05e07cde33b874c229605f3",
+      "bytes": 2076
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\precision_reid_encoder.py": {
+      "sha256": "7b86d6dfd1a3648c8c93dd784dfaba37a705d50bd60bdcc191ae807f8e22807a",
+      "bytes": 2670
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\reid_encoder.py": {
+      "sha256": "e248919f4a760e570e80ee8349f5ddb00e7b48f47634cbfb395fbed8c3745c9e",
+      "bytes": 1633
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\online_appearance_tracker.py": {
+      "sha256": "955601d48e6558ee0d2014c23bac7e66432a5922ee30dffc7323939928a7ebcd",
+      "bytes": 2645
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\tracker.py": {
+      "sha256": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+      "bytes": 6456
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\configs\\detector.json": {
+      "sha256": "bcd0fabf1954d56eb39964e1bd3361b710442a574f40364ca0fb331589a0781d",
+      "bytes": 122
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\configs\\sequence.json": {
+      "sha256": "7ccfa1b72d12c10e013edfcbfbf902474c496a5c5b419fff7ab324fbf3bf44e9",
+      "bytes": 244
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\baseline.py": {
+      "sha256": "8ae49a3577b8944a305b63cb8f04e213bc9cf8d3d622472ca72197709b0cb9b9",
+      "bytes": 5885
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\solution.py": {
+      "sha256": "23b2fe8c52a6dec42efb13932310bcaf0670cc19c4285a6603841fc4788d1b0b",
+      "bytes": 2457
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\player_detector.py": {
+      "sha256": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "bytes": 8785
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\weights\\reid_large.onnx": {
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\weights\\reid.onnx": {
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\weights\\clf.onnx": {
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\weights\\player.onnx": {
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride2\\weights\\reid_half.onnx": {
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\sequence_tracker.py": {
+      "sha256": "73303279eda9eca22f8ebaa5d1982869c2d641aba791ed93186195c940f95949",
+      "bytes": 4837
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\runtime.py": {
+      "sha256": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "bytes": 3108
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\base_solution.py": {
+      "sha256": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+      "bytes": 1731
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\half_reid_encoder.py": {
+      "sha256": "15582cb6ae3c6a6f775d36026ed8334f71b7c812b05e07cde33b874c229605f3",
+      "bytes": 2076
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\precision_reid_encoder.py": {
+      "sha256": "7b86d6dfd1a3648c8c93dd784dfaba37a705d50bd60bdcc191ae807f8e22807a",
+      "bytes": 2670
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\reid_encoder.py": {
+      "sha256": "e248919f4a760e570e80ee8349f5ddb00e7b48f47634cbfb395fbed8c3745c9e",
+      "bytes": 1633
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\online_appearance_tracker.py": {
+      "sha256": "955601d48e6558ee0d2014c23bac7e66432a5922ee30dffc7323939928a7ebcd",
+      "bytes": 2645
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\tracker.py": {
+      "sha256": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+      "bytes": 6456
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\configs\\detector.json": {
+      "sha256": "bcd0fabf1954d56eb39964e1bd3361b710442a574f40364ca0fb331589a0781d",
+      "bytes": 122
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\configs\\sequence.json": {
+      "sha256": "7ccfa1b72d12c10e013edfcbfbf902474c496a5c5b419fff7ab324fbf3bf44e9",
+      "bytes": 244
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\baseline.py": {
+      "sha256": "8ae49a3577b8944a305b63cb8f04e213bc9cf8d3d622472ca72197709b0cb9b9",
+      "bytes": 5885
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\solution.py": {
+      "sha256": "73842a2525090acdd5cf42993c46472c67be689cfb3a736a2b8e07628dcf6da0",
+      "bytes": 2457
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\player_detector.py": {
+      "sha256": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "bytes": 8785
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\weights\\reid_large.onnx": {
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\weights\\reid.onnx": {
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\weights\\clf.onnx": {
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\weights\\player.onnx": {
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_stride1\\weights\\reid_half.onnx": {
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\sequence_tracker.py": {
+      "sha256": "73303279eda9eca22f8ebaa5d1982869c2d641aba791ed93186195c940f95949",
+      "bytes": 4837
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\runtime.py": {
+      "sha256": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "bytes": 3108
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\base_solution.py": {
+      "sha256": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+      "bytes": 1731
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\half_reid_encoder.py": {
+      "sha256": "15582cb6ae3c6a6f775d36026ed8334f71b7c812b05e07cde33b874c229605f3",
+      "bytes": 2076
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\precision_reid_encoder.py": {
+      "sha256": "7b86d6dfd1a3648c8c93dd784dfaba37a705d50bd60bdcc191ae807f8e22807a",
+      "bytes": 2670
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\reid_encoder.py": {
+      "sha256": "e248919f4a760e570e80ee8349f5ddb00e7b48f47634cbfb395fbed8c3745c9e",
+      "bytes": 1633
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\online_appearance_tracker.py": {
+      "sha256": "955601d48e6558ee0d2014c23bac7e66432a5922ee30dffc7323939928a7ebcd",
+      "bytes": 2645
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\tracker.py": {
+      "sha256": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+      "bytes": 6456
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\configs\\detector.json": {
+      "sha256": "bcd0fabf1954d56eb39964e1bd3361b710442a574f40364ca0fb331589a0781d",
+      "bytes": 122
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\configs\\sequence.json": {
+      "sha256": "511764e54266a504d41da7f7fff3209685b753c0e368bd646ddfb17609fe24fe",
+      "bytes": 244
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\baseline.py": {
+      "sha256": "8ae49a3577b8944a305b63cb8f04e213bc9cf8d3d622472ca72197709b0cb9b9",
+      "bytes": 5885
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\solution.py": {
+      "sha256": "c6f85312ed9194789c3bc4d4d8eca2dabece51588e036db1a8228ae96da56d67",
+      "bytes": 2455
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\player_detector.py": {
+      "sha256": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "bytes": 8785
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\weights\\reid_large.onnx": {
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\weights\\reid.onnx": {
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\weights\\clf.onnx": {
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\weights\\player.onnx": {
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    "precision_plan\\round5\\snapshots\\basketball_half_flip\\weights\\reid_half.onnx": {
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\sequence_tracker.py": {
+      "sha256": "73303279eda9eca22f8ebaa5d1982869c2d641aba791ed93186195c940f95949",
+      "bytes": 4837
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\runtime.py": {
+      "sha256": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "bytes": 3108
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\base_solution.py": {
+      "sha256": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+      "bytes": 1731
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\half_reid_encoder.py": {
+      "sha256": "15582cb6ae3c6a6f775d36026ed8334f71b7c812b05e07cde33b874c229605f3",
+      "bytes": 2076
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\precision_reid_encoder.py": {
+      "sha256": "7b86d6dfd1a3648c8c93dd784dfaba37a705d50bd60bdcc191ae807f8e22807a",
+      "bytes": 2670
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\reid_encoder.py": {
+      "sha256": "e248919f4a760e570e80ee8349f5ddb00e7b48f47634cbfb395fbed8c3745c9e",
+      "bytes": 1633
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\online_appearance_tracker.py": {
+      "sha256": "955601d48e6558ee0d2014c23bac7e66432a5922ee30dffc7323939928a7ebcd",
+      "bytes": 2645
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\tracker.py": {
+      "sha256": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+      "bytes": 6456
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\configs\\detector.json": {
+      "sha256": "bcd0fabf1954d56eb39964e1bd3361b710442a574f40364ca0fb331589a0781d",
+      "bytes": 122
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\configs\\sequence.json": {
+      "sha256": "d6d50a0eca0a380f8a40d7d6c4c0f627ee708e60ab830ad002731610095432b3",
+      "bytes": 244
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\baseline.py": {
+      "sha256": "8ae49a3577b8944a305b63cb8f04e213bc9cf8d3d622472ca72197709b0cb9b9",
+      "bytes": 5885
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\solution.py": {
+      "sha256": "23b2fe8c52a6dec42efb13932310bcaf0670cc19c4285a6603841fc4788d1b0b",
+      "bytes": 2457
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\player_detector.py": {
+      "sha256": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "bytes": 8785
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\weights\\reid_large.onnx": {
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\weights\\reid.onnx": {
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\weights\\clf.onnx": {
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\weights\\player.onnx": {
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate99\\weights\\reid_half.onnx": {
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\sequence_tracker.py": {
+      "sha256": "73303279eda9eca22f8ebaa5d1982869c2d641aba791ed93186195c940f95949",
+      "bytes": 4837
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\runtime.py": {
+      "sha256": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "bytes": 3108
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\base_solution.py": {
+      "sha256": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+      "bytes": 1731
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\half_reid_encoder.py": {
+      "sha256": "15582cb6ae3c6a6f775d36026ed8334f71b7c812b05e07cde33b874c229605f3",
+      "bytes": 2076
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\precision_reid_encoder.py": {
+      "sha256": "7b86d6dfd1a3648c8c93dd784dfaba37a705d50bd60bdcc191ae807f8e22807a",
+      "bytes": 2670
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\reid_encoder.py": {
+      "sha256": "e248919f4a760e570e80ee8349f5ddb00e7b48f47634cbfb395fbed8c3745c9e",
+      "bytes": 1633
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\online_appearance_tracker.py": {
+      "sha256": "955601d48e6558ee0d2014c23bac7e66432a5922ee30dffc7323939928a7ebcd",
+      "bytes": 2645
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\tracker.py": {
+      "sha256": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+      "bytes": 6456
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\configs\\detector.json": {
+      "sha256": "bcd0fabf1954d56eb39964e1bd3361b710442a574f40364ca0fb331589a0781d",
+      "bytes": 122
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\configs\\sequence.json": {
+      "sha256": "cecc0b9c7acb8748162f2deae71b8423284a254ac077035c4a09bd0393b118f2",
+      "bytes": 244
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\baseline.py": {
+      "sha256": "8ae49a3577b8944a305b63cb8f04e213bc9cf8d3d622472ca72197709b0cb9b9",
+      "bytes": 5885
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\solution.py": {
+      "sha256": "23b2fe8c52a6dec42efb13932310bcaf0670cc19c4285a6603841fc4788d1b0b",
+      "bytes": 2457
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\player_detector.py": {
+      "sha256": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "bytes": 8785
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\weights\\reid_large.onnx": {
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\weights\\reid.onnx": {
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\weights\\clf.onnx": {
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\weights\\player.onnx": {
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    "precision_plan\\round5\\snapshots\\basketball_scene_gate98\\weights\\reid_half.onnx": {
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\table_locator.py": {
+      "sha256": "8af217b09c150a819c67361e95a52d2a92ca341ee6c43985d693d21563f4afb7",
+      "bytes": 1084
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\table_box_decoder.py": {
+      "sha256": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "bytes": 8785
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\runtime.py": {
+      "sha256": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "bytes": 3108
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\ball_vote_detector.py": {
+      "sha256": "09b36f1dc359d8e4caa9bae92e7d7b6b43921780ec840d023021ab1fe01c87f2",
+      "bytes": 3043
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\base_solution.py": {
+      "sha256": "b62654aeb39d96c63ee237cc9fba342d060530066fd5c3512909f5a0689b6dc3",
+      "bytes": 1703
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\configs\\table.json": {
+      "sha256": "19969a11098c0bb0ef1fa234ce00896d48cdf64593be4778f2493f6a7445f834",
+      "bytes": 161
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\ball_detector.py": {
+      "sha256": "a5930cf78b16ead446b7c0c6dae2377c9b807274f7f202e24cec434278dac1b6",
+      "bytes": 3576
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\landing_events.py": {
+      "sha256": "25da24a61e889c63c32c1d4d4bcdda71ece37ebfa886e0c3755c038d04d9cadd",
+      "bytes": 2174
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\solution.py": {
+      "sha256": "abcfdbfe8f9d44d877b3314ee925724b0f0a3ff61ceabbd52a6072c44354d65f",
+      "bytes": 3170
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\flip_ball_vote_detector.py": {
+      "sha256": "7021e0d3b15639c69df6af5b0e7f48646c91d1a5b52fdfba7e9cf7bcfb058f3e",
+      "bytes": 1126
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\weights\\ball.onnx": {
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\weights\\table.onnx": {
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_mean\\heat_ensemble_ball_detector.py": {
+      "sha256": "1f127117d5fbf7f92c1df010988616707a23e9d09b5716203f99711cb655bd50",
+      "bytes": 1137
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\table_locator.py": {
+      "sha256": "8af217b09c150a819c67361e95a52d2a92ca341ee6c43985d693d21563f4afb7",
+      "bytes": 1084
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\table_box_decoder.py": {
+      "sha256": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "bytes": 8785
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\runtime.py": {
+      "sha256": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "bytes": 3108
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\ball_vote_detector.py": {
+      "sha256": "09b36f1dc359d8e4caa9bae92e7d7b6b43921780ec840d023021ab1fe01c87f2",
+      "bytes": 3043
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\base_solution.py": {
+      "sha256": "b62654aeb39d96c63ee237cc9fba342d060530066fd5c3512909f5a0689b6dc3",
+      "bytes": 1703
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\configs\\table.json": {
+      "sha256": "19969a11098c0bb0ef1fa234ce00896d48cdf64593be4778f2493f6a7445f834",
+      "bytes": 161
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\ball_detector.py": {
+      "sha256": "a5930cf78b16ead446b7c0c6dae2377c9b807274f7f202e24cec434278dac1b6",
+      "bytes": 3576
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\landing_events.py": {
+      "sha256": "25da24a61e889c63c32c1d4d4bcdda71ece37ebfa886e0c3755c038d04d9cadd",
+      "bytes": 2174
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\solution.py": {
+      "sha256": "130e95fa112b0c1c57194b2e18c0b0c3eb2e31117d0075c48b9dc45fdf4ee7df",
+      "bytes": 3185
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\flip_ball_vote_detector.py": {
+      "sha256": "7021e0d3b15639c69df6af5b0e7f48646c91d1a5b52fdfba7e9cf7bcfb058f3e",
+      "bytes": 1126
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\weights\\ball.onnx": {
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\weights\\table.onnx": {
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_geometric\\heat_ensemble_ball_detector.py": {
+      "sha256": "1f127117d5fbf7f92c1df010988616707a23e9d09b5716203f99711cb655bd50",
+      "bytes": 1137
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\table_locator.py": {
+      "sha256": "8af217b09c150a819c67361e95a52d2a92ca341ee6c43985d693d21563f4afb7",
+      "bytes": 1084
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\table_box_decoder.py": {
+      "sha256": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "bytes": 8785
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\runtime.py": {
+      "sha256": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "bytes": 3108
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\ball_vote_detector.py": {
+      "sha256": "09b36f1dc359d8e4caa9bae92e7d7b6b43921780ec840d023021ab1fe01c87f2",
+      "bytes": 3043
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\base_solution.py": {
+      "sha256": "b62654aeb39d96c63ee237cc9fba342d060530066fd5c3512909f5a0689b6dc3",
+      "bytes": 1703
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\configs\\heat.json": {
+      "sha256": "17612d30ec1f657ba9b3c7231f9f870759573c4fb9aaaba07799403dcb919c31",
+      "bytes": 102
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\configs\\table.json": {
+      "sha256": "19969a11098c0bb0ef1fa234ce00896d48cdf64593be4778f2493f6a7445f834",
+      "bytes": 161
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\ball_detector.py": {
+      "sha256": "a5930cf78b16ead446b7c0c6dae2377c9b807274f7f202e24cec434278dac1b6",
+      "bytes": 3576
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\landing_events.py": {
+      "sha256": "25da24a61e889c63c32c1d4d4bcdda71ece37ebfa886e0c3755c038d04d9cadd",
+      "bytes": 2174
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\solution.py": {
+      "sha256": "e852a821bc106160c6d23f9fd7e37263e22ac5a2f87e4e99aa4f46f3ab616885",
+      "bytes": 3319
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\flip_ball_vote_detector.py": {
+      "sha256": "7021e0d3b15639c69df6af5b0e7f48646c91d1a5b52fdfba7e9cf7bcfb058f3e",
+      "bytes": 1126
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\weights\\ball.onnx": {
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\weights\\table.onnx": {
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    "precision_plan\\round5\\snapshots\\pingpang_heat_calibrated\\heat_ensemble_ball_detector.py": {
+      "sha256": "3a9b51eee512dfe31411f27439f1e9578b7c5997a3df8b0bf5bbfa300e9e67a3",
+      "bytes": 1203
+    },
+    "artifacts\\contest_participants_round5_20261009.zip": {
+      "sha256": "91044471eeedba29f03df8c7c25653c0577dd9897f680302e32ad3fb1e87e514",
+      "bytes": 51679541
+    },
+    "artifacts\\verified_round5.json": {
+      "sha256": "0d988a3be72133c3a9bb47fb767b09a75c0627432f2fadbd98ed14c9427ec7a0",
+      "bytes": 14634
+    }
+  }
+}
