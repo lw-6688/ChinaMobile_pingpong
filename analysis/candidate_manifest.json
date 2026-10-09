@@ -1,0 +1,7 @@
+{
+  "solution.py": "fcf491a19e0912f83278fc0bd804c3e5b9083c8587d5135e95cb558a432e3db4",
+  "landing_events.py": "25da24a61e889c63c32c1d4d4bcdda71ece37ebfa886e0c3755c038d04d9cadd",
+  "ball_detector.py": "212c050ba2701fc33085eacb532be9a5eb286736a3dc454d0c3b1d391d62bd3b",
+  "base_solution.py": "b62654aeb39d96c63ee237cc9fba342d060530066fd5c3512909f5a0689b6dc3",
+  "weights/ball.onnx": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543"
+}
