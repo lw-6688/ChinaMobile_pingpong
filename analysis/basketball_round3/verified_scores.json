@@ -1,0 +1,64 @@
+{
+  "False": {
+    "total_gt": 10296,
+    "total_pred": 13242,
+    "tp": 8462,
+    "fn": 1834,
+    "fp": 2063,
+    "cap_fp": 0,
+    "idsw": 142,
+    "idtp": 4233,
+    "idfp": 9009,
+    "idfn": 6063,
+    "idf1": 0.3597,
+    "mota": 0.6077,
+    "effect_score_75": 34.417,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7862,
+        "tp": 6066,
+        "fn": 1086,
+        "fp": 0
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 5380,
+        "tp": 2396,
+        "fn": 748,
+        "fp": 2063
+      }
+    }
+  },
+  "True": {
+    "total_gt": 10296,
+    "total_pred": 13242,
+    "tp": 8462,
+    "fn": 1834,
+    "fp": 4780,
+    "cap_fp": 0,
+    "idsw": 142,
+    "idtp": 4233,
+    "idfp": 9009,
+    "idfn": 6063,
+    "idf1": 0.3597,
+    "mota": 0.3438,
+    "effect_score_75": 26.5,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7862,
+        "tp": 6066,
+        "fn": 1086,
+        "fp": 1796
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 5380,
+        "tp": 2396,
+        "fn": 748,
+        "fp": 2984
+      }
+    }
+  }
+}

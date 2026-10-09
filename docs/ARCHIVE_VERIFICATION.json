@@ -1,0 +1,8 @@
+{
+  "verified_at": "2026-10-09T10:44:31.549007+00:00",
+  "protected_framework_matches_original_archive": true,
+  "formal_inference_matches_verified_deployment": true,
+  "sensitive_and_large_artifact_scan": "passed",
+  "file_count": 626,
+  "submission_zip_sha256": "08be795a732246ed3c9c53523e2cb3514b979c28f156131dd6909ad1c8468e7e"
+}

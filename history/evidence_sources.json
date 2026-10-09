@@ -1,0 +1,8 @@
+{
+  "archived_at": "2026-10-09T10:44:31.401436+00:00",
+  "project_conversations_checked": 4,
+  "continuous_execution_logs_checked": 2,
+  "source_file_edit_count": 51,
+  "source_snapshots_sha256": "ead93508a16db1c9dacca9b663861544dae133f2c0f58c0bba8caa3794c42032",
+  "scope": "Method milestones, file edits, code snapshots, training and evaluation evidence. Raw conversations remain local."
+}
