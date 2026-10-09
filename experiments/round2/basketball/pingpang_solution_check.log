@@ -1,0 +1,23 @@
+2026-10-09T11:26:40 [INFO] prepare 完成（1.6s）
+2026-10-09T11:26:41 [INFO] v000001 [0度] ok: 125 帧 / 5 落点 / 1.8s
+{
+ "run_status": "ok",
+ "video": {
+  "video_id": "v000001",
+  "status": "ok",
+  "frames": 125,
+  "predictions": 5,
+  "sec": 1.78,
+  "fps": 70.2,
+  "decode_sec": 0.54,
+  "solution_sec": 1.17,
+  "write_sec": 0.0
+ },
+ "validation": {
+  "n_lines": 5,
+  "n_errors": 0,
+  "n_warnings": 0
+ },
+ "errors": []
+}
+SOLUTION CHECK PASSED ✅（可提交全量评测）

@@ -1,0 +1,93 @@
+{
+  "options": {
+    "scene_threshold": 0.0023231698013841872,
+    "scene_mode": "median",
+    "appearance_threshold": 0.636419627666473,
+    "rescue": true
+  },
+  "strict": {
+    "total_gt": 10296,
+    "total_pred": 11424,
+    "tp": 9776,
+    "fn": 520,
+    "fp": 1648,
+    "cap_fp": 0,
+    "idsw": 108,
+    "idtp": 7006,
+    "idfp": 4418,
+    "idfn": 3290,
+    "idf1": 0.6451,
+    "mota": 0.7789,
+    "effect_score_75": 52.399,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7007,
+        "tp": 6892,
+        "fn": 260,
+        "fp": 115
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 4417,
+        "tp": 2884,
+        "fn": 260,
+        "fp": 1533
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "links": [
+        {
+          "from": 2,
+          "to": 38,
+          "similarity": 0.8497103452682495,
+          "gap": 86
+        },
+        {
+          "from": 9,
+          "to": 28,
+          "similarity": 0.820235013961792,
+          "gap": 14
+        },
+        {
+          "from": 29,
+          "to": 41,
+          "similarity": 0.861029863357544,
+          "gap": 115
+        }
+      ],
+      "non_game_frames": 5,
+      "unique_tracks": 36,
+      "video_id": "魔术vs凯尔特人_seg1_main"
+    },
+    {
+      "links": [
+        {
+          "from": 1,
+          "to": 16,
+          "similarity": 0.831594705581665,
+          "gap": 1
+        },
+        {
+          "from": 6,
+          "to": 45,
+          "similarity": 0.645997166633606,
+          "gap": 168
+        },
+        {
+          "from": 27,
+          "to": 44,
+          "similarity": 0.6841977834701538,
+          "gap": 168
+        }
+      ],
+      "non_game_frames": 274,
+      "unique_tracks": 55,
+      "video_id": "魔术vs凯尔特人_seg2_switch"
+    }
+  ],
+  "diagnostic_processing_seconds": 1.2440818510949612,
+  "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+}

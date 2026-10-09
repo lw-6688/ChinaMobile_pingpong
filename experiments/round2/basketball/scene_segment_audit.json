@@ -1,0 +1,38 @@
+[
+  {
+    "video_id": "魔术vs凯尔特人_seg1_main",
+    "start": 0,
+    "end_exclusive": 750,
+    "game": true,
+    "median_non_game_probability": 3.81207591999555e-05,
+    "min": 1.3402937781847868e-07,
+    "max": 0.01017193403095007
+  },
+  {
+    "video_id": "魔术vs凯尔特人_seg2_switch",
+    "start": 0,
+    "end_exclusive": 167,
+    "game": true,
+    "median_non_game_probability": 2.2274043658399023e-06,
+    "min": 2.7324120743799085e-10,
+    "max": 0.9989826083183289
+  },
+  {
+    "video_id": "魔术vs凯尔特人_seg2_switch",
+    "start": 167,
+    "end_exclusive": 583,
+    "game": false,
+    "median_non_game_probability": 0.020105124451220036,
+    "min": 3.636037263277103e-06,
+    "max": 1.0
+  },
+  {
+    "video_id": "魔术vs凯尔特人_seg2_switch",
+    "start": 583,
+    "end_exclusive": 750,
+    "game": true,
+    "median_non_game_probability": 1.0434238902234938e-05,
+    "min": 6.3824807661205796e-09,
+    "max": 0.0016100399661809206
+  }
+]

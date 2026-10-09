@@ -1,0 +1,98 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.007845091816846304,
+    "non_game_recall_at_game_995": 0.9069767441860465,
+    "threshold": 0.019085050318390487,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 4.133991299197078
+  },
+  {
+    "epoch": 2,
+    "loss": 0.0004746864496967516,
+    "non_game_recall_at_game_995": 0.9302325581395349,
+    "threshold": 0.004558402970433277,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 7.872534244321287
+  },
+  {
+    "epoch": 3,
+    "loss": 4.335049151385257e-05,
+    "non_game_recall_at_game_995": 0.9302325581395349,
+    "threshold": 0.000950969596160582,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 11.768272874876857
+  },
+  {
+    "epoch": 4,
+    "loss": 5.1719974612751686e-05,
+    "non_game_recall_at_game_995": 0.9302325581395349,
+    "threshold": 0.00015254868165357066,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 15.413123508915305
+  },
+  {
+    "epoch": 5,
+    "loss": 4.008645198609884e-05,
+    "non_game_recall_at_game_995": 0.9534883720930233,
+    "threshold": 9.424878662685039e-05,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 19.07274555321783
+  },
+  {
+    "epoch": 6,
+    "loss": 0.00011994947703897196,
+    "non_game_recall_at_game_995": 0.9302325581395349,
+    "threshold": 0.006384846903383793,
+    "balanced_accuracy": 0.9534883720930232,
+    "seconds": 22.788214283064008
+  },
+  {
+    "epoch": 7,
+    "loss": 3.14983860546038e-05,
+    "non_game_recall_at_game_995": 0.9302325581395349,
+    "threshold": 0.0018128335825167807,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 26.443081964738667
+  },
+  {
+    "epoch": 8,
+    "loss": 0.0007612030549097426,
+    "non_game_recall_at_game_995": 0.9534883720930233,
+    "threshold": 4.157358489465022e-05,
+    "balanced_accuracy": 0.9534883720930232,
+    "seconds": 30.091474193148315
+  },
+  {
+    "epoch": 9,
+    "loss": 0.0002027286756020073,
+    "non_game_recall_at_game_995": 0.9534883720930233,
+    "threshold": 1.911772858875339e-05,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 33.79165887646377
+  },
+  {
+    "epoch": 10,
+    "loss": 1.0025092482887235e-05,
+    "non_game_recall_at_game_995": 0.9534883720930233,
+    "threshold": 4.84027969650933e-05,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 37.44995199609548
+  },
+  {
+    "epoch": 11,
+    "loss": 8.83653886451111e-05,
+    "non_game_recall_at_game_995": 0.9534883720930233,
+    "threshold": 7.897786554167409e-06,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 41.19249147269875
+  },
+  {
+    "epoch": 12,
+    "loss": 5.850938143428916e-06,
+    "non_game_recall_at_game_995": 0.9534883720930233,
+    "threshold": 9.290893267461802e-06,
+    "balanced_accuracy": 0.9418604651162791,
+    "seconds": 44.87724977452308
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "source": "official training only; disjoint games",
+  "train_frames": 1680,
+  "val_frames": 360,
+  "public_used_for_training": false,
+  "input": [
+    1,
+    3,
+    216,
+    384
+  ],
+  "best": {
+    "epoch": 8,
+    "loss": 0.0007612030549097426,
+    "non_game_recall_at_game_995": 0.9534883720930233,
+    "threshold": 4.157358489465022e-05,
+    "balanced_accuracy": 0.9534883720930232,
+    "seconds": 30.091474193148315
+  },
+  "training_seconds": 45.35840628109872
+}

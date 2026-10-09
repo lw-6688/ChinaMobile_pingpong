@@ -1,0 +1,19 @@
+{
+  "source": "6 held-out official training games only; public unused",
+  "window_frames": 50,
+  "minimum_samples": 2,
+  "maximum_gap": 300,
+  "positive_pairs": 5556,
+  "negative_pairs": 49624,
+  "calibration": {
+    "0.01": {
+      "threshold": 0.636419627666473,
+      "positive_accept": 0.6137508999280058
+    },
+    "0.001": {
+      "threshold": 0.7635897181630141,
+      "positive_accept": 0.2751979841612671
+    }
+  },
+  "seconds": 3.391479772515595
+}

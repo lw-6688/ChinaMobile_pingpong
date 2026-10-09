@@ -1,0 +1,1053 @@
+{
+  "reference": {
+    "options": {},
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 12341,
+      "tp": 9848,
+      "fn": 448,
+      "fp": 2493,
+      "cap_fp": 0,
+      "idsw": 106,
+      "idtp": 6254,
+      "idfp": 6087,
+      "idfn": 4042,
+      "idf1": 0.5525,
+      "mota": 0.7041,
+      "effect_score_75": 45.986,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7037,
+          "tp": 6930,
+          "fn": 222,
+          "fp": 107
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 5304,
+          "tp": 2918,
+          "fn": 226,
+          "fp": 2386
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [],
+        "non_game_frames": 0,
+        "unique_tracks": 55,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [],
+        "non_game_frames": 170,
+        "unique_tracks": 78,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.241810092702508,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "geometry_looser": {
+    "options": {
+      "iou_threshold": 0.25
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 12384,
+      "tp": 9867,
+      "fn": 429,
+      "fp": 2517,
+      "cap_fp": 0,
+      "idsw": 93,
+      "idtp": 6579,
+      "idfp": 5805,
+      "idfn": 3717,
+      "idf1": 0.5802,
+      "mota": 0.7048,
+      "effect_score_75": 47.252,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7058,
+          "tp": 6940,
+          "fn": 212,
+          "fp": 118
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 5326,
+          "tp": 2927,
+          "fn": 217,
+          "fp": 2399
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [],
+        "non_game_frames": 0,
+        "unique_tracks": 41,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [],
+        "non_game_frames": 170,
+        "unique_tracks": 62,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.2004594430327415,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "two_stage": {
+    "options": {
+      "high_threshold": 0.5
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 12225,
+      "tp": 9839,
+      "fn": 457,
+      "fp": 2386,
+      "cap_fp": 0,
+      "idsw": 84,
+      "idtp": 6458,
+      "idfp": 5767,
+      "idfn": 3838,
+      "idf1": 0.5735,
+      "mota": 0.7157,
+      "effect_score_75": 47.279,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 6990,
+          "tp": 6933,
+          "fn": 219,
+          "fp": 57
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 5235,
+          "tp": 2906,
+          "fn": 238,
+          "fp": 2329
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [],
+        "non_game_frames": 0,
+        "unique_tracks": 24,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [],
+        "non_game_frames": 170,
+        "unique_tracks": 48,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.3053547563031316,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "geometry_rescue": {
+    "options": {
+      "rescue": true
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 12388,
+      "tp": 9867,
+      "fn": 429,
+      "fp": 2521,
+      "cap_fp": 0,
+      "idsw": 106,
+      "idtp": 6818,
+      "idfp": 5570,
+      "idfn": 3478,
+      "idf1": 0.6011,
+      "mota": 0.7032,
+      "effect_score_75": 48.146,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7056,
+          "tp": 6941,
+          "fn": 211,
+          "fp": 115
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 5332,
+          "tp": 2926,
+          "fn": 218,
+          "fp": 2406
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [],
+        "non_game_frames": 0,
+        "unique_tracks": 39,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [],
+        "non_game_frames": 170,
+        "unique_tracks": 57,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.298580676317215,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "stitch_strict": {
+    "options": {
+      "appearance_threshold": 0.7635897181630141
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 12341,
+      "tp": 9848,
+      "fn": 448,
+      "fp": 2493,
+      "cap_fp": 0,
+      "idsw": 102,
+      "idtp": 6514,
+      "idfp": 5827,
+      "idfn": 3782,
+      "idf1": 0.5755,
+      "mota": 0.7044,
+      "effect_score_75": 47.032,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7037,
+          "tp": 6930,
+          "fn": 222,
+          "fp": 107
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 5304,
+          "tp": 2918,
+          "fn": 226,
+          "fp": 2386
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [
+          {
+            "from": 2,
+            "to": 51,
+            "similarity": 0.8497103452682495,
+            "gap": 86
+          },
+          {
+            "from": 5,
+            "to": 34,
+            "similarity": 0.8116605281829834,
+            "gap": 26
+          },
+          {
+            "from": 35,
+            "to": 57,
+            "similarity": 0.861029863357544,
+            "gap": 115
+          },
+          {
+            "from": 51,
+            "to": 71,
+            "similarity": 0.7992257475852966,
+            "gap": 1
+          }
+        ],
+        "non_game_frames": 0,
+        "unique_tracks": 51,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [
+          {
+            "from": 1,
+            "to": 17,
+            "similarity": 0.831594705581665,
+            "gap": 1
+          },
+          {
+            "from": 4,
+            "to": 32,
+            "similarity": 0.795927882194519,
+            "gap": 13
+          },
+          {
+            "from": 62,
+            "to": 81,
+            "similarity": 0.8356221914291382,
+            "gap": 2
+          }
+        ],
+        "non_game_frames": 170,
+        "unique_tracks": 75,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.2411076566204429,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "stitch_balanced": {
+    "options": {
+      "appearance_threshold": 0.636419627666473
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 12341,
+      "tp": 9848,
+      "fn": 448,
+      "fp": 2493,
+      "cap_fp": 0,
+      "idsw": 97,
+      "idtp": 6973,
+      "idfp": 5368,
+      "idfn": 3323,
+      "idf1": 0.6161,
+      "mota": 0.7049,
+      "effect_score_75": 48.871,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7037,
+          "tp": 6930,
+          "fn": 222,
+          "fp": 107
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 5304,
+          "tp": 2918,
+          "fn": 226,
+          "fp": 2386
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [
+          {
+            "from": 2,
+            "to": 51,
+            "similarity": 0.8497103452682495,
+            "gap": 86
+          },
+          {
+            "from": 5,
+            "to": 34,
+            "similarity": 0.8116605281829834,
+            "gap": 26
+          },
+          {
+            "from": 10,
+            "to": 22,
+            "similarity": 0.671370804309845,
+            "gap": 6
+          },
+          {
+            "from": 11,
+            "to": 23,
+            "similarity": 0.6671834588050842,
+            "gap": 2
+          },
+          {
+            "from": 35,
+            "to": 57,
+            "similarity": 0.861029863357544,
+            "gap": 115
+          },
+          {
+            "from": 51,
+            "to": 71,
+            "similarity": 0.7992257475852966,
+            "gap": 1
+          },
+          {
+            "from": 60,
+            "to": 65,
+            "similarity": 0.6711258888244629,
+            "gap": 4
+          }
+        ],
+        "non_game_frames": 0,
+        "unique_tracks": 48,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [
+          {
+            "from": 1,
+            "to": 17,
+            "similarity": 0.831594705581665,
+            "gap": 1
+          },
+          {
+            "from": 4,
+            "to": 32,
+            "similarity": 0.795927882194519,
+            "gap": 13
+          },
+          {
+            "from": 5,
+            "to": 30,
+            "similarity": 0.6449900269508362,
+            "gap": 24
+          },
+          {
+            "from": 9,
+            "to": 34,
+            "similarity": 0.7033371925354004,
+            "gap": 62
+          },
+          {
+            "from": 17,
+            "to": 35,
+            "similarity": 0.6650852560997009,
+            "gap": 16
+          },
+          {
+            "from": 29,
+            "to": 59,
+            "similarity": 0.6896371841430664,
+            "gap": 163
+          },
+          {
+            "from": 31,
+            "to": 41,
+            "similarity": 0.7124249339103699,
+            "gap": 4
+          },
+          {
+            "from": 35,
+            "to": 55,
+            "similarity": 0.6582480072975159,
+            "gap": 164
+          },
+          {
+            "from": 60,
+            "to": 82,
+            "similarity": 0.695273756980896,
+            "gap": 2
+          },
+          {
+            "from": 62,
+            "to": 81,
+            "similarity": 0.8356221914291382,
+            "gap": 2
+          },
+          {
+            "from": 73,
+            "to": 91,
+            "similarity": 0.6481700539588928,
+            "gap": 3
+          }
+        ],
+        "non_game_frames": 170,
+        "unique_tracks": 67,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.3081809720024467,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "scene_safe": {
+    "options": {
+      "scene_threshold": 0.015100722201168537,
+      "scene_mode": "median"
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 11914,
+      "tp": 9812,
+      "fn": 484,
+      "fp": 2102,
+      "cap_fp": 0,
+      "idsw": 106,
+      "idtp": 6240,
+      "idfp": 5674,
+      "idfn": 4056,
+      "idf1": 0.5619,
+      "mota": 0.7385,
+      "effect_score_75": 47.442,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7037,
+          "tp": 6930,
+          "fn": 222,
+          "fp": 107
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 4877,
+          "tp": 2882,
+          "fn": 262,
+          "fp": 1995
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [],
+        "non_game_frames": 0,
+        "unique_tracks": 55,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [],
+        "non_game_frames": 223,
+        "unique_tracks": 83,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.2280612215399742,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "scene_balanced": {
+    "options": {
+      "scene_threshold": 0.0023231698013841872,
+      "scene_mode": "median"
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 11375,
+      "tp": 9756,
+      "fn": 540,
+      "fp": 1619,
+      "cap_fp": 0,
+      "idsw": 108,
+      "idtp": 6164,
+      "idfp": 5211,
+      "idfn": 4132,
+      "idf1": 0.5689,
+      "mota": 0.7798,
+      "effect_score_75": 48.994,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 6987,
+          "tp": 6880,
+          "fn": 272,
+          "fp": 107
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 4388,
+          "tp": 2876,
+          "fn": 268,
+          "fp": 1512
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [],
+        "non_game_frames": 5,
+        "unique_tracks": 56,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [],
+        "non_game_frames": 274,
+        "unique_tracks": 84,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.1540676895529032,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "scene_safe_stitch": {
+    "options": {
+      "scene_threshold": 0.015100722201168537,
+      "scene_mode": "median",
+      "appearance_threshold": 0.7635897181630141
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 11914,
+      "tp": 9812,
+      "fn": 484,
+      "fp": 2102,
+      "cap_fp": 0,
+      "idsw": 102,
+      "idtp": 6499,
+      "idfp": 5415,
+      "idfn": 3797,
+      "idf1": 0.5852,
+      "mota": 0.7389,
+      "effect_score_75": 48.503,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7037,
+          "tp": 6930,
+          "fn": 222,
+          "fp": 107
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 4877,
+          "tp": 2882,
+          "fn": 262,
+          "fp": 1995
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [
+          {
+            "from": 2,
+            "to": 51,
+            "similarity": 0.8497103452682495,
+            "gap": 86
+          },
+          {
+            "from": 5,
+            "to": 34,
+            "similarity": 0.8116605281829834,
+            "gap": 26
+          },
+          {
+            "from": 35,
+            "to": 57,
+            "similarity": 0.861029863357544,
+            "gap": 115
+          },
+          {
+            "from": 51,
+            "to": 71,
+            "similarity": 0.7992257475852966,
+            "gap": 1
+          }
+        ],
+        "non_game_frames": 0,
+        "unique_tracks": 51,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [
+          {
+            "from": 1,
+            "to": 17,
+            "similarity": 0.831594705581665,
+            "gap": 1
+          },
+          {
+            "from": 62,
+            "to": 81,
+            "similarity": 0.8356221914291382,
+            "gap": 2
+          }
+        ],
+        "non_game_frames": 223,
+        "unique_tracks": 81,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.2120024068281054,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "scene_balanced_stitch": {
+    "options": {
+      "scene_threshold": 0.0023231698013841872,
+      "scene_mode": "median",
+      "appearance_threshold": 0.7635897181630141
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 11375,
+      "tp": 9756,
+      "fn": 540,
+      "fp": 1619,
+      "cap_fp": 0,
+      "idsw": 103,
+      "idtp": 6506,
+      "idfp": 4869,
+      "idfn": 3790,
+      "idf1": 0.6004,
+      "mota": 0.7803,
+      "effect_score_75": 50.429,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 6987,
+          "tp": 6880,
+          "fn": 272,
+          "fp": 107
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 4388,
+          "tp": 2876,
+          "fn": 268,
+          "fp": 1512
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [
+          {
+            "from": 2,
+            "to": 52,
+            "similarity": 0.8497103452682495,
+            "gap": 86
+          },
+          {
+            "from": 5,
+            "to": 35,
+            "similarity": 0.7905516624450684,
+            "gap": 26
+          },
+          {
+            "from": 35,
+            "to": 36,
+            "similarity": 0.793546199798584,
+            "gap": 1
+          },
+          {
+            "from": 36,
+            "to": 58,
+            "similarity": 0.861029863357544,
+            "gap": 115
+          },
+          {
+            "from": 52,
+            "to": 72,
+            "similarity": 0.7992257475852966,
+            "gap": 1
+          }
+        ],
+        "non_game_frames": 5,
+        "unique_tracks": 51,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [
+          {
+            "from": 1,
+            "to": 17,
+            "similarity": 0.831594705581665,
+            "gap": 1
+          },
+          {
+            "from": 36,
+            "to": 46,
+            "similarity": 0.8961149454116821,
+            "gap": 8
+          },
+          {
+            "from": 61,
+            "to": 80,
+            "similarity": 0.8356221914291382,
+            "gap": 2
+          }
+        ],
+        "non_game_frames": 274,
+        "unique_tracks": 81,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.2087504332885146,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "joint_conservative": {
+    "options": {
+      "scene_threshold": 0.015100722201168537,
+      "scene_mode": "median",
+      "appearance_threshold": 0.7635897181630141,
+      "rescue": true
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 11964,
+      "tp": 9831,
+      "fn": 465,
+      "fp": 2133,
+      "cap_fp": 0,
+      "idsw": 104,
+      "idtp": 7057,
+      "idfp": 4907,
+      "idfn": 3239,
+      "idf1": 0.6341,
+      "mota": 0.7376,
+      "effect_score_75": 50.659,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7056,
+          "tp": 6941,
+          "fn": 211,
+          "fp": 115
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 4908,
+          "tp": 2890,
+          "fn": 254,
+          "fp": 2018
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [
+          {
+            "from": 2,
+            "to": 38,
+            "similarity": 0.8497103452682495,
+            "gap": 86
+          },
+          {
+            "from": 9,
+            "to": 28,
+            "similarity": 0.8273464441299438,
+            "gap": 14
+          },
+          {
+            "from": 29,
+            "to": 41,
+            "similarity": 0.861029863357544,
+            "gap": 115
+          }
+        ],
+        "non_game_frames": 0,
+        "unique_tracks": 36,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [
+          {
+            "from": 1,
+            "to": 16,
+            "similarity": 0.831594705581665,
+            "gap": 1
+          }
+        ],
+        "non_game_frames": 223,
+        "unique_tracks": 56,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.2939276276156306,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "joint_balanced": {
+    "options": {
+      "scene_threshold": 0.0023231698013841872,
+      "scene_mode": "median",
+      "appearance_threshold": 0.636419627666473,
+      "rescue": true
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 11424,
+      "tp": 9776,
+      "fn": 520,
+      "fp": 1648,
+      "cap_fp": 0,
+      "idsw": 108,
+      "idtp": 7006,
+      "idfp": 4418,
+      "idfn": 3290,
+      "idf1": 0.6451,
+      "mota": 0.7789,
+      "effect_score_75": 52.399,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 7007,
+          "tp": 6892,
+          "fn": 260,
+          "fp": 115
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 4417,
+          "tp": 2884,
+          "fn": 260,
+          "fp": 1533
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [
+          {
+            "from": 2,
+            "to": 38,
+            "similarity": 0.8497103452682495,
+            "gap": 86
+          },
+          {
+            "from": 9,
+            "to": 28,
+            "similarity": 0.820235013961792,
+            "gap": 14
+          },
+          {
+            "from": 29,
+            "to": 41,
+            "similarity": 0.861029863357544,
+            "gap": 115
+          }
+        ],
+        "non_game_frames": 5,
+        "unique_tracks": 36,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [
+          {
+            "from": 1,
+            "to": 16,
+            "similarity": 0.831594705581665,
+            "gap": 1
+          },
+          {
+            "from": 6,
+            "to": 45,
+            "similarity": 0.645997166633606,
+            "gap": 168
+          },
+          {
+            "from": 27,
+            "to": 44,
+            "similarity": 0.6841977834701538,
+            "gap": 168
+          }
+        ],
+        "non_game_frames": 274,
+        "unique_tracks": 55,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.2440818510949612,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  },
+  "joint_two_stage": {
+    "options": {
+      "scene_threshold": 0.0023231698013841872,
+      "scene_mode": "median",
+      "appearance_threshold": 0.636419627666473,
+      "high_threshold": 0.5
+    },
+    "strict": {
+      "total_gt": 10296,
+      "total_pred": 11261,
+      "tp": 9748,
+      "fn": 548,
+      "fp": 1513,
+      "cap_fp": 0,
+      "idsw": 84,
+      "idtp": 6676,
+      "idfp": 4585,
+      "idfn": 3620,
+      "idf1": 0.6194,
+      "mota": 0.7917,
+      "effect_score_75": 51.622,
+      "per_video": {
+        "魔术vs凯尔特人_seg1_main": {
+          "gt": 7152,
+          "pred": 6941,
+          "tp": 6884,
+          "fn": 268,
+          "fp": 57
+        },
+        "魔术vs凯尔特人_seg2_switch": {
+          "gt": 3144,
+          "pred": 4320,
+          "tp": 2864,
+          "fn": 280,
+          "fp": 1456
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "links": [
+          {
+            "from": 2,
+            "to": 19,
+            "similarity": 0.8489887118339539,
+            "gap": 88
+          },
+          {
+            "from": 5,
+            "to": 14,
+            "similarity": 0.8090386390686035,
+            "gap": 14
+          },
+          {
+            "from": 15,
+            "to": 22,
+            "similarity": 0.8635491132736206,
+            "gap": 118
+          },
+          {
+            "from": 16,
+            "to": 21,
+            "similarity": 0.7068027257919312,
+            "gap": 2
+          }
+        ],
+        "non_game_frames": 5,
+        "unique_tracks": 20,
+        "video_id": "魔术vs凯尔特人_seg1_main"
+      },
+      {
+        "links": [
+          {
+            "from": 1,
+            "to": 12,
+            "similarity": 0.831594705581665,
+            "gap": 1
+          },
+          {
+            "from": 4,
+            "to": 36,
+            "similarity": 0.670332670211792,
+            "gap": 11
+          },
+          {
+            "from": 15,
+            "to": 30,
+            "similarity": 0.7179870009422302,
+            "gap": 95
+          },
+          {
+            "from": 29,
+            "to": 35,
+            "similarity": 0.8961149454116821,
+            "gap": 8
+          },
+          {
+            "from": 30,
+            "to": 43,
+            "similarity": 0.6841977834701538,
+            "gap": 168
+          }
+        ],
+        "non_game_frames": 274,
+        "unique_tracks": 52,
+        "video_id": "魔术vs凯尔特人_seg2_switch"
+      }
+    ],
+    "diagnostic_processing_seconds": 1.2318294662982225,
+    "note": "CPU hypothesis comparison on captured visual features, not a measured formal speed result"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "6 held-out official training games only; public unused",
+  "frames": 1800,
+  "calibration": {
+    "0.995": {
+      "threshold": 0.0023231698013841872,
+      "game_recall": 0.9949653870358716,
+      "non_game_recall": 0.943127962085308
+    },
+    "1.0": {
+      "threshold": 0.015100722201168537,
+      "game_recall": 1.0,
+      "non_game_recall": 0.909952606635071
+    }
+  }
+}
