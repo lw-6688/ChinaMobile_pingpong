@@ -19,9 +19,11 @@ from core.types import RunContext, Track, VideoMeta
 from .base_solution import BaseSolution
 from .player_detector import IN_H, IN_W, PlayerDetector, weights_path
 from .tracker import IoUTracker
+from .runtime import BufferedTrtInfer, buffered_detector
 
 CLASSES = [0]
-CLF_PATH = "/participant/tools/bb/clf.onnx"
+from pathlib import Path
+CLF_PATH = str(Path(__file__).resolve().parent / "weights" / "clf.onnx")
 CLF_W, CLF_H = 224, 126
 CLF_MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 CLF_STD = np.array([0.229, 0.224, 0.225], np.float32)
@@ -35,6 +37,7 @@ class Solution(BaseSolution):
         onnx_path = weights_path()
 
         model, backend = None, None
+        buffered = None
         try:
             from core.trt import load_or_build
             from pathlib import Path
@@ -43,7 +46,8 @@ class Solution(BaseSolution):
             model, how = load_or_build(
                 onnx_path, trt_cache, input_name=input_name, shape=shape, log=print)
             backend = f"tensorrt_{how}"
-            infer = model.infer
+            buffered = BufferedTrtInfer(model)
+            infer = buffered
         except Exception as e:  # noqa: BLE001
             print(f"[bb] TRT 不可用（{type(e).__name__}: {e}），回退 onnxruntime")
             import onnxruntime as ort
@@ -53,15 +57,22 @@ class Solution(BaseSolution):
             infer = lambda x: sess.run(None, {iname: x})[0]
             backend = "onnxruntime"
 
-        self.det = PlayerDetector(infer, input_size=(IN_H, IN_W), classes=CLASSES,
-                                  layout="e2e")
+        DetectorClass = buffered_detector(PlayerDetector)
+        self.det = DetectorClass(infer, input_size=(IN_H, IN_W), classes=CLASSES,
+                                 layout="e2e", input_buffer=buffered.input_array if buffered else None)
         self.det.detect(np.zeros((720, 1280, 3), np.uint8))
         self.tracker = IoUTracker()
 
         self._clf = None
         try:
             import onnxruntime as ort
-            self._clf = ort.InferenceSession(CLF_PATH, providers=["CPUExecutionProvider"])
+            opts = ort.SessionOptions()
+            opts.intra_op_num_threads = 4
+            opts.inter_op_num_threads = 1
+            opts.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+            opts.add_session_config_entry("session.intra_op.allow_spinning", "0")
+            opts.add_session_config_entry("session.inter_op.allow_spinning", "0")
+            self._clf = ort.InferenceSession(CLF_PATH, sess_options=opts, providers=["CPUExecutionProvider"])
             self._clf_in = self._clf.get_inputs()[0].name
         except Exception as e:  # noqa: BLE001
             print(f"[bb] 分类器不可用（{e}），不做非比赛帧过滤")

@@ -1,0 +1,337 @@
+{
+  "created_at": "2026-10-09T07:55:36.773030+00:00",
+  "results": {
+    "basketball": {
+      "run_dir": "/participant/codex_bb/runs/active-gpu-uH9biRho",
+      "performance": {
+        "total_frames": 1500,
+        "infer_sec": 12.7,
+        "infer_fps": 117.8,
+        "avg_video_fps": 118.7,
+        "p50_video_fps": 129.1,
+        "p90_video_fps": 129.1
+      },
+      "score": {
+        "output_dir": "/participant/codex_bb/runs/active-gpu-uH9biRho",
+        "variant": "active",
+        "decoder": "gpu",
+        "performance": {
+          "total_frames": 1500,
+          "infer_sec": 12.7,
+          "infer_fps": 117.8,
+          "avg_video_fps": 118.7,
+          "p50_video_fps": 129.1,
+          "p90_video_fps": 129.1
+        },
+        "speed_score_25": 25,
+        "default": {
+          "total_gt": 10296,
+          "total_pred": 13242,
+          "tp": 8462,
+          "fn": 1834,
+          "fp": 2063,
+          "cap_fp": 0,
+          "idsw": 142,
+          "idtp": 4233,
+          "idfp": 9009,
+          "idfn": 6063,
+          "idf1": 0.3597,
+          "mota": 0.6077,
+          "effect_score_75": 34.417,
+          "per_video": {
+            "魔术vs凯尔特人_seg1_main": {
+              "gt": 7152,
+              "pred": 7862,
+              "tp": 6066,
+              "fn": 1086,
+              "fp": 0
+            },
+            "魔术vs凯尔特人_seg2_switch": {
+              "gt": 3144,
+              "pred": 5380,
+              "tp": 2396,
+              "fn": 748,
+              "fp": 2063
+            }
+          },
+          "estimated_total_100": 59.417
+        },
+        "strict": {
+          "total_gt": 10296,
+          "total_pred": 13242,
+          "tp": 8462,
+          "fn": 1834,
+          "fp": 4780,
+          "cap_fp": 0,
+          "idsw": 142,
+          "idtp": 4233,
+          "idfp": 9009,
+          "idfn": 6063,
+          "idf1": 0.3597,
+          "mota": 0.3438,
+          "effect_score_75": 26.5,
+          "per_video": {
+            "魔术vs凯尔特人_seg1_main": {
+              "gt": 7152,
+              "pred": 7862,
+              "tp": 6066,
+              "fn": 1086,
+              "fp": 1796
+            },
+            "魔术vs凯尔特人_seg2_switch": {
+              "gt": 3144,
+              "pred": 5380,
+              "tp": 2396,
+              "fn": 748,
+              "fp": 2984
+            }
+          },
+          "estimated_total_100": 51.5
+        }
+      }
+    },
+    "pingpang": {
+      "run_dir": "/participant/codex_pp/runs/velocity-Ze0qArro",
+      "performance": {
+        "total_frames": 2109,
+        "infer_sec": 24.1,
+        "infer_fps": 87.5,
+        "avg_video_fps": 85.8,
+        "p50_video_fps": 85.6,
+        "p90_video_fps": 94.8
+      },
+      "score": {
+        "per_angle": {
+          "0": {
+            "tp": 16,
+            "fp": 11,
+            "fn": 5,
+            "precision": 0.5926,
+            "recall": 0.7619,
+            "f1": 0.6667
+          },
+          "45": {
+            "tp": 31,
+            "fp": 15,
+            "fn": 7,
+            "precision": 0.6739,
+            "recall": 0.8158,
+            "f1": 0.7381
+          },
+          "90": {
+            "tp": 31,
+            "fp": 3,
+            "fn": 2,
+            "precision": 0.9118,
+            "recall": 0.9394,
+            "f1": 0.9254
+          }
+        },
+        "overall": {
+          "tp": 78,
+          "fp": 29,
+          "fn": 14,
+          "precision": 0.729,
+          "recall": 0.8478,
+          "f1": 0.7839
+        },
+        "f1_by_angle": {
+          "0": 0.6667,
+          "45": 0.7381,
+          "90": 0.9254
+        },
+        "effect_score_75": 58.255,
+        "per_video": [
+          {
+            "tp": 4,
+            "fp": 2,
+            "fn": 2,
+            "n_pred": 6,
+            "n_gt": 6,
+            "n_ignored": 0,
+            "n_invalid_gt": 1,
+            "video_id": "v000001",
+            "angle": "0"
+          },
+          {
+            "tp": 2,
+            "fp": 3,
+            "fn": 1,
+            "n_pred": 5,
+            "n_gt": 3,
+            "n_ignored": 0,
+            "n_invalid_gt": 2,
+            "video_id": "v000010",
+            "angle": "0"
+          },
+          {
+            "tp": 5,
+            "fp": 1,
+            "fn": 1,
+            "n_pred": 6,
+            "n_gt": 6,
+            "n_ignored": 0,
+            "n_invalid_gt": 1,
+            "video_id": "v000019",
+            "angle": "0"
+          },
+          {
+            "tp": 1,
+            "fp": 3,
+            "fn": 1,
+            "n_pred": 4,
+            "n_gt": 2,
+            "n_ignored": 0,
+            "n_invalid_gt": 1,
+            "video_id": "v000028",
+            "angle": "0"
+          },
+          {
+            "tp": 4,
+            "fp": 2,
+            "fn": 0,
+            "n_pred": 6,
+            "n_gt": 4,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000037",
+            "angle": "0"
+          },
+          {
+            "tp": 5,
+            "fp": 2,
+            "fn": 1,
+            "n_pred": 7,
+            "n_gt": 6,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000038",
+            "angle": "45"
+          },
+          {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "n_pred": 3,
+            "n_gt": 3,
+            "n_ignored": 0,
+            "n_invalid_gt": 2,
+            "video_id": "v000047",
+            "angle": "45"
+          },
+          {
+            "tp": 7,
+            "fp": 1,
+            "fn": 0,
+            "n_pred": 8,
+            "n_gt": 7,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000057",
+            "angle": "45"
+          },
+          {
+            "tp": 5,
+            "fp": 1,
+            "fn": 2,
+            "n_pred": 6,
+            "n_gt": 7,
+            "n_ignored": 0,
+            "n_invalid_gt": 1,
+            "video_id": "v000066",
+            "angle": "45"
+          },
+          {
+            "tp": 4,
+            "fp": 1,
+            "fn": 0,
+            "n_pred": 5,
+            "n_gt": 4,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000075",
+            "angle": "45"
+          },
+          {
+            "tp": 5,
+            "fp": 8,
+            "fn": 1,
+            "n_pred": 13,
+            "n_gt": 6,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000085",
+            "angle": "45"
+          },
+          {
+            "tp": 3,
+            "fp": 1,
+            "fn": 2,
+            "n_pred": 4,
+            "n_gt": 5,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000094",
+            "angle": "45"
+          },
+          {
+            "tp": 15,
+            "fp": 2,
+            "fn": 0,
+            "n_pred": 17,
+            "n_gt": 15,
+            "n_ignored": 0,
+            "n_invalid_gt": 2,
+            "video_id": "v000095",
+            "angle": "90"
+          },
+          {
+            "tp": 9,
+            "fp": 1,
+            "fn": 2,
+            "n_pred": 10,
+            "n_gt": 11,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000106",
+            "angle": "90"
+          },
+          {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "n_pred": 9,
+            "n_gt": 7,
+            "n_ignored": 2,
+            "n_invalid_gt": 2,
+            "video_id": "v000117",
+            "angle": "90"
+          }
+        ],
+        "effect_score_75_exact": 58.253375977256574
+      }
+    }
+  },
+  "files": {
+    "participant/pingpang/participant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "participant/pingpang/participant/ball_detector.py": "a5930cf78b16ead446b7c0c6dae2377c9b807274f7f202e24cec434278dac1b6",
+    "participant/pingpang/participant/base_solution.py": "b62654aeb39d96c63ee237cc9fba342d060530066fd5c3512909f5a0689b6dc3",
+    "participant/pingpang/participant/landing_events.py": "25da24a61e889c63c32c1d4d4bcdda71ece37ebfa886e0c3755c038d04d9cadd",
+    "participant/pingpang/participant/runtime.py": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+    "participant/pingpang/participant/solution.py": "0b8a36d2a08fc49154b66384b29b0753a9de84ae4c0e10fff1d9a04622648d3c",
+    "participant/pingpang/participant/weights/ball.onnx": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+    "participant/pingpang/participant/weights/ball_ref.onnx.bak": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+    "participant/basketball/participant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "participant/basketball/participant/base_solution.py": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+    "participant/basketball/participant/configs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "participant/basketball/participant/models/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "participant/basketball/participant/player_detector.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+    "participant/basketball/participant/runtime.py": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+    "participant/basketball/participant/solution.py": "1e4aaf4674979069f8fadad6f3f0cf97bdc1caf59669597730377e07cd92b905",
+    "participant/basketball/participant/tracker.py": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+    "participant/basketball/participant/weights/README.md": "92a78a9475201e8e5d37a55b225832c3d09c788ff0e2b91ce68cf4450254f6ce",
+    "participant/basketball/participant/weights/clf.onnx": "7a857453f4a766ce9c9db64e3f1d4789e3a70e4dc9130da88dce3d7def691446",
+    "participant/basketball/participant/weights/player.onnx": "e64d60e76524a629adb0d222d03d132bf66c05440bd4251a02869d56dc05b3b4"
+  },
+  "archive_sha256": "c75cf8708000902695b4785b82269aa42a3e994485f3291f21a9a8c45ddd82da"
+}

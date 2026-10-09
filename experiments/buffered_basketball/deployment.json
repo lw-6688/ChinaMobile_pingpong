@@ -1,0 +1,12 @@
+{
+  "deployed_at": "2026-10-09T07:51:00.964729+00:00",
+  "files": {
+    "runtime.py": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+    "tracker.py": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+    "weights/clf.onnx": "7a857453f4a766ce9c9db64e3f1d4789e3a70e4dc9130da88dce3d7def691446",
+    "solution.py": "1e4aaf4674979069f8fadad6f3f0cf97bdc1caf59669597730377e07cd92b905"
+  },
+  "cpu_run": "/participant/codex_bb/runs/gate_buffered-cpu-j3vKvFN2",
+  "gpu_run": "/participant/codex_bb/runs/gate_buffered-gpu-369tF0IP",
+  "rollback": "/participant/codex_bb/backup/opencode_v2_20261009"
+}

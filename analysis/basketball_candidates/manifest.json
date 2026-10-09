@@ -1,0 +1,26 @@
+{
+  "reference_player_sha256": "e64d60e76524a629adb0d222d03d132bf66c05440bd4251a02869d56dc05b3b4",
+  "files": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gate_fast/base_solution.py": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+    "gate_fast/player_detector.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+    "gate_fast/solution.py": "f0cd2632698ed4a7eb38638518c2fc066c00e1ea9ad0340f957e58dbb1c0f1c5",
+    "gate_fast/tracker.py": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+    "gate_fast/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kalman/base_solution.py": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+    "kalman/player_detector.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+    "kalman/solution.py": "0e2c1b76bc1e7dd1f7975c6473b299545d28f49210c0e0bd962217fb40f9882f",
+    "kalman/tracker.py": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+    "kalman/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "opencode_v2/base_solution.py": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+    "opencode_v2/player_detector.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+    "opencode_v2/solution.py": "bf71ca1e933d04bc2ee6b696dee93f2d68b6a36bdf4e329bfd7f3b7569669d0b",
+    "opencode_v2/tracker.py": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+    "opencode_v2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reference/base_solution.py": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+    "reference/player_detector.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+    "reference/solution.py": "0e2c1b76bc1e7dd1f7975c6473b299545d28f49210c0e0bd962217fb40f9882f",
+    "reference/tracker.py": "67844419518fd07e516081cb99cae110b2488ff8d8ef9b79bc937f1da47f61ff",
+    "reference/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

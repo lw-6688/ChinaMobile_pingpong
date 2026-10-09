@@ -31,8 +31,10 @@ OUT_CHANNEL = 1  # 3 通道热图对应 buffer 的 [旧, 中, 新] 三帧，取�
 class BallDetector:
     """球检测器：依赖一个外部传入的推理函数 _infer（输入 (1,9,H,W)，输出热图）。"""
 
-    def __init__(self, infer_fn, onnx_path: str | Path):
+    def __init__(self, infer_fn, onnx_path: str | Path, input_buffer=None):
         self._infer = infer_fn
+        self._input_buffer = (input_buffer if input_buffer is not None else
+                              np.empty((1, 9, IN_H, IN_W), np.float32))
         self.onnx_path = Path(onnx_path)
         self._blank = self._normalize(np.zeros((IN_H, IN_W, 3), np.uint8))
         self.reset()
@@ -54,7 +56,8 @@ class BallDetector:
         """返回 {"x","y","conf"}（原分辨率像素）或 None。当前帧结果对应 ch1（滞后 1 帧）。"""
         self._buf.append(self._normalize(frame_rgb))
         self._buf = self._buf[-3:]
-        inp = np.concatenate(self._buf, axis=0)[None]  # (1,9,288,512)
+        np.concatenate(self._buf, axis=0, out=self._input_buffer[0])
+        inp = self._input_buffer  # (1,9,288,512), reused across frames
         heat = self._infer(inp)[0, OUT_CHANNEL]        # (288,512) sigmoid 已含
         mask = heat > SCORE_TH
         if not mask.any():

@@ -8,6 +8,7 @@ from core.types import Landing
 from .base_solution import BaseSolution
 from .ball_detector import IN_H, IN_W, BallDetector
 from .landing_events import detect_events
+from .runtime import BufferedTrtInfer
 
 
 class Solution(BaseSolution):
@@ -17,11 +18,13 @@ class Solution(BaseSolution):
         model, how = load_or_build(
             onnx, Path(context.output_dir) / "trt_cache", input_name="input",
             shape=(1, 9, IN_H, IN_W), log=print)
-        self.detector = BallDetector(model.infer, onnx)
+        self._infer = BufferedTrtInfer(model)
+        self.detector = BallDetector(self._infer, onnx, input_buffer=self._infer.input_array)
         self.detector.detect(np.zeros((IN_H, IN_W, 3), np.uint8), IN_W, IN_H)
         self.trajectory = []
         context.info["backend"] = "tensorrt_" + how
         context.info["landing_method"] = "projected_velocity_change"
+        context.info["runtime"] = "persistent_buffers"
 
     def reset(self, video_meta):
         self.detector.reset()
