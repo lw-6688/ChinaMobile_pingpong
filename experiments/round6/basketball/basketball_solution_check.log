@@ -1,0 +1,23 @@
+2026-10-09T14:38:07 [INFO] prepare 完成（1.9s）
+2026-10-09T14:38:21 [INFO] 魔术vs凯尔特人_seg1_main [魔术vs凯尔特人/main] ok: 750 帧 / 7013 框 / 13.8s
+{
+ "run_status": "ok",
+ "video": {
+  "video_id": "魔术vs凯尔特人_seg1_main",
+  "status": "ok",
+  "frames": 750,
+  "predictions": 7013,
+  "sec": 13.78,
+  "fps": 54.4,
+  "decode_sec": 1.63,
+  "solution_sec": 12.03,
+  "write_sec": 0.05
+ },
+ "validation": {
+  "n_lines": 7013,
+  "n_errors": 0,
+  "n_warnings": 0
+ },
+ "errors": []
+}
+SOLUTION CHECK PASSED ✅（可提交全量评测）

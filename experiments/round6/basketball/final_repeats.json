@@ -1,0 +1,56 @@
+{
+  "basketball": {
+    "complete_runs": [
+      {
+        "run_dir": "/participant/codex_bb/runs/round6-RRcT8DJZ",
+        "fps": 56.8,
+        "precision": 61.391,
+        "total": 86.39099999999999,
+        "predictions_sha256": "4ef96cfa051cc4bd9e2bedc4373aa06001b385e9e04c9b310b4a35deafa75a88"
+      },
+      {
+        "run_dir": "/participant/codex_bb/runs/round6-ekbYNMjc",
+        "fps": 54.5,
+        "precision": 61.391,
+        "total": 86.39099999999999,
+        "predictions_sha256": "4ef96cfa051cc4bd9e2bedc4373aa06001b385e9e04c9b310b4a35deafa75a88"
+      }
+    ],
+    "predictions_identical": true,
+    "representative_run": "slower of two complete formal repetitions",
+    "selected_run": {
+      "run_dir": "/participant/codex_bb/runs/round6-ekbYNMjc",
+      "fps": 54.5,
+      "precision": 61.391,
+      "total": 86.39099999999999,
+      "predictions_sha256": "4ef96cfa051cc4bd9e2bedc4373aa06001b385e9e04c9b310b4a35deafa75a88"
+    }
+  },
+  "pingpang": {
+    "complete_runs": [
+      {
+        "run_dir": "/participant/codex_pp/runs/velocity-JbXxcVeS",
+        "fps": 55.1,
+        "precision": 66.285,
+        "total": 91.285,
+        "predictions_sha256": "bd07d63865f38f4c20be8b640661b7ed92f3d6c5cecc605dbe87dac012d3ee46"
+      },
+      {
+        "run_dir": "/participant/codex_pp/runs/velocity-Y1ctUrO0",
+        "fps": 55.0,
+        "precision": 66.285,
+        "total": 91.285,
+        "predictions_sha256": "bd07d63865f38f4c20be8b640661b7ed92f3d6c5cecc605dbe87dac012d3ee46"
+      }
+    ],
+    "predictions_identical": true,
+    "representative_run": "slower of two complete formal repetitions",
+    "selected_run": {
+      "run_dir": "/participant/codex_pp/runs/velocity-Y1ctUrO0",
+      "fps": 55.0,
+      "precision": 66.285,
+      "total": 91.285,
+      "predictions_sha256": "bd07d63865f38f4c20be8b640661b7ed92f3d6c5cecc605dbe87dac012d3ee46"
+    }
+  }
+}
