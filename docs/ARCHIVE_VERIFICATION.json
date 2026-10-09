@@ -1,10 +1,10 @@
 {
-  "verified_at": "2026-10-09T11:47:44.828605+00:00",
+  "verified_at": "2026-10-09T12:26:46.188882+00:00",
   "protected_framework_matches_original_archive": true,
   "formal_inference_matches_verified_deployment": true,
   "sensitive_and_large_artifact_scan": "passed",
-  "file_count": 806,
-  "submission_zip_sha256": "d4e48803e0b0bc135493a6c8610bfa114da89414fd05a434a9bea99a989f4b8e",
-  "source_patch_files": 27,
+  "file_count": 951,
+  "submission_zip_sha256": "cff120c348c73564f4768e746a34315ec7c96b21df3d97eff3854938a2a54095",
+  "source_patch_files": 29,
   "both_complete_formal_runs_and_official_checks_passed": true
 }
