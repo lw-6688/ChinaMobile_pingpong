@@ -9,6 +9,8 @@ from .base_solution import BaseSolution
 from .ball_detector import IN_H, IN_W, BallDetector
 from .landing_events import detect_events
 from .runtime import BufferedTrtInfer
+from .table_locator import TableLocator
+import json
 
 
 class Solution(BaseSolution):
@@ -22,15 +24,23 @@ class Solution(BaseSolution):
         self.detector = BallDetector(self._infer, onnx, input_buffer=self._infer.input_array)
         self.detector.detect(np.zeros((IN_H, IN_W, 3), np.uint8), IN_W, IN_H)
         self.trajectory = []
+        self.table_boxes = []
         context.info["backend"] = "tensorrt_" + how
         context.info["landing_method"] = "projected_velocity_change"
         context.info["runtime"] = "persistent_buffers"
+        self.table = TableLocator(Path(__file__).resolve().parent / "weights" / "table.onnx")
+        self.table_margin = float(json.loads((Path(__file__).resolve().parent / "configs" / "table.json").read_text())["normalized_edge_margin"])
+        context.info["table_filter"] = True
 
     def reset(self, video_meta):
         self.detector.reset()
         self.trajectory = []
+        self.table_boxes = []
 
     def process_frame(self, frame_rgb, frame_meta):
+        if frame_meta["frame_id"] % 15 == 0:
+            box = self.table.locate(frame_rgb)
+            self.table_boxes.append((frame_meta["frame_id"], box, frame_meta["width"], frame_meta["height"]))
         d = self.detector.detect(frame_rgb, frame_meta["width"], frame_meta["height"])
         if d is not None:
             # Official ch1 predicts the middle of the three-frame buffer.
@@ -38,4 +48,14 @@ class Solution(BaseSolution):
         return []
 
     def finish_video(self, video_meta):
-        return [Landing(frame_id=f, x=x, y=y) for f, x, y in detect_events(self.trajectory)]
+        events = detect_events(self.trajectory)
+        result = []
+        for f, x, y in events:
+            valid = [item for item in self.table_boxes if item[1] is not None]
+            if valid:
+                _, box, w, h = min(valid, key=lambda item: abs(item[0]-f))
+                margin_x, margin_y = 50. + self.table_margin*w, 50. + self.table_margin*h
+                if not (box[0]-margin_x <= x <= box[2]+margin_x and box[1]-margin_y <= y <= box[3]+margin_y):
+                    continue
+            result.append(Landing(frame_id=f, x=x, y=y))
+        return result

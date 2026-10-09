@@ -1,0 +1,19 @@
+{
+  "official_training_only": true,
+  "public_used_for_training": false,
+  "train_source_groups_disjoint_from_validation": true,
+  "input": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "output": [
+    1,
+    300,
+    6
+  ],
+  "pretrained": "COCO YOLO26n, same family as supplied reference",
+  "pretrained_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "onnx_sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0"
+}

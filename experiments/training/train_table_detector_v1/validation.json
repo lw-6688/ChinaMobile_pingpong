@@ -1,0 +1,10 @@
+{
+  "source": "held-out official pingpong training source groups only",
+  "frames": 689,
+  "missing_tables": 67,
+  "mean_iou": 0.8408608979387231,
+  "median_iou": 0.8962183418591859,
+  "normalized_edge_margin": 0.0351285009384155,
+  "seconds": 36.866531481966376,
+  "gpu_used": false
+}
