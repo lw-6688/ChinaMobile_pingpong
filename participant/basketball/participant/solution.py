@@ -3,14 +3,14 @@ from pathlib import Path
 import json,cv2,numpy as np
 from core.types import Track
 from .baseline import Solution as Baseline,CLF_MEAN,CLF_STD
-from .precision_reid_encoder import Encoder
+from .half_reid_encoder import Encoder
 from .sequence_tracker import track_sequence
 
 class Solution(Baseline):
     def prepare(self,context):
         super().prepare(context)
         directory=Path(__file__).resolve().parent
-        self.encoder=Encoder(directory/'weights/reid_large.onnx',device='cuda')
+        self.encoder=Encoder(directory/'weights/reid_half.onnx',flip=False)
         self.options=json.loads((directory/'configs/sequence.json').read_text(encoding='utf-8'))
         _,_,self.clf_height,self.clf_width=self._clf.get_inputs()[0].shape
         context.info['association']='video_level_geometry_and_appearance'
@@ -18,7 +18,8 @@ class Solution(Baseline):
         context.info['scene_inference']='every_frame_original_and_horizontal_flip_mean'
         context.info['online_appearance_weight']=self.options['online_weight']
         context.info['appearance_stride']=2
-        context.info['appearance_model']='resnet18_192'
+        context.info['appearance_model']='resnet18_192_half'
+        context.info['appearance_flip']=False
         context.info['appearance_device']='cuda'
 
     def reset(self,meta):

@@ -1,0 +1,11 @@
+{
+  "source_checkpoint_sha256": "0e8feb87683956de453385bbff0bd155c02baf526cdb729203973941603859f3",
+  "best_epoch": 11,
+  "onnx_sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+  "onnx_bytes": 22360760,
+  "input": "float16",
+  "normalization_and_output": "float32",
+  "max_torch_ort_absolute_error": 0.0007803887128829956,
+  "torch_ort_verified": true,
+  "added_training_data": false
+}

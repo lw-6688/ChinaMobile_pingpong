@@ -1,0 +1,65 @@
+{
+  "source": "6 held-out official training games; public unused",
+  "samples": 7230,
+  "actual_frame_step": 10,
+  "clean_box_sparse_validation": true,
+  "modes": {
+    "half": {
+      "rank1": 0.9345147445659698,
+      "queries": 7223,
+      "pair_threshold": 0.5991608637571341,
+      "pair_positive_accept": 0.47734667035857675,
+      "appearance_threshold": 0.6487590634822845,
+      "pooled_positive_accept": 0.7775377969762419,
+      "selected_weight": 1.0,
+      "weights": {
+        "0.0": {
+          "identity_accuracy": 0.2556016597510373,
+          "identity_switches": 2092
+        },
+        "0.5": {
+          "identity_accuracy": 0.45062240663900416,
+          "identity_switches": 867
+        },
+        "0.75": {
+          "identity_accuracy": 0.49612724757952975,
+          "identity_switches": 853
+        },
+        "1.0": {
+          "identity_accuracy": 0.50567081604426,
+          "identity_switches": 879
+        }
+      },
+      "dimension": 512
+    },
+    "flip": {
+      "rank1": 0.9383912501730582,
+      "queries": 7223,
+      "pair_threshold": 0.6218970882892612,
+      "pair_positive_accept": 0.5083414093866815,
+      "appearance_threshold": 0.6635254776477814,
+      "pooled_positive_accept": 0.7926565874730022,
+      "selected_weight": 1.0,
+      "weights": {
+        "0.0": {
+          "identity_accuracy": 0.2556016597510373,
+          "identity_switches": 2092
+        },
+        "0.5": {
+          "identity_accuracy": 0.46514522821576765,
+          "identity_switches": 818
+        },
+        "0.75": {
+          "identity_accuracy": 0.5002766251728907,
+          "identity_switches": 810
+        },
+        "1.0": {
+          "identity_accuracy": 0.5147994467496542,
+          "identity_switches": 831
+        }
+      },
+      "dimension": 512
+    }
+  },
+  "seconds": 23.603805160149932
+}

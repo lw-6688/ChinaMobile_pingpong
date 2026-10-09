@@ -1,0 +1,100 @@
+{
+  "selected_at": "2026-10-09T13:53:30.726051+00:00",
+  "selection_rule": "complete precision plus measured speed; then precision and FPS; no per-video tuning",
+  "tasks": {
+    "basketball": {
+      "selected": {
+        "name": "gate99",
+        "run_dir": "/participant/codex_bb/runs/round5-5S4hQN9k",
+        "precision": 59.693,
+        "fps": 54.7,
+        "total": 84.693
+      },
+      "candidates": [
+        {
+          "name": "baseline",
+          "run_dir": "/participant/codex_bb/runs/round4-aOH3pSoL",
+          "precision": 58.337,
+          "fps": 53.3,
+          "total": 83.337
+        },
+        {
+          "name": "half2",
+          "run_dir": "/participant/codex_bb/runs/round5-Hp271Nbv",
+          "precision": 58.337,
+          "fps": 55.0,
+          "total": 83.337
+        },
+        {
+          "name": "half1",
+          "run_dir": "/participant/codex_bb/runs/round5-E7gxiflM",
+          "precision": 57.862,
+          "fps": 47.7,
+          "total": 81.7354693877551
+        },
+        {
+          "name": "halfflip",
+          "run_dir": "/participant/codex_bb/runs/round5-yQzxMsO9",
+          "precision": 58.112,
+          "fps": 51.4,
+          "total": 83.112
+        },
+        {
+          "name": "gate99",
+          "run_dir": "/participant/codex_bb/runs/round5-5S4hQN9k",
+          "precision": 59.693,
+          "fps": 54.7,
+          "total": 84.693
+        },
+        {
+          "name": "gate98",
+          "run_dir": "/participant/codex_bb/runs/round5-PqtdGXiS",
+          "precision": 59.409,
+          "fps": 51.7,
+          "total": 84.40899999999999
+        }
+      ],
+      "backup": "/participant/codex_bb/backup/before_round5_20261009"
+    },
+    "pingpang": {
+      "selected": {
+        "name": "baseline",
+        "run_dir": "/participant/codex_pp/runs/velocity-LxMgkiPm",
+        "precision": 64.662,
+        "fps": 50.1,
+        "total": 89.662
+      },
+      "candidates": [
+        {
+          "name": "baseline",
+          "run_dir": "/participant/codex_pp/runs/velocity-LxMgkiPm",
+          "precision": 64.662,
+          "fps": 50.1,
+          "total": 89.662
+        },
+        {
+          "name": "mean",
+          "run_dir": "/participant/codex_pp/runs/velocity-OXBi9rsN",
+          "precision": 63.855,
+          "fps": 54.7,
+          "total": 88.85499999999999
+        },
+        {
+          "name": "geometric",
+          "run_dir": "/participant/codex_pp/runs/velocity-bCOv51Up",
+          "precision": 63.855,
+          "fps": 54.0,
+          "total": 88.85499999999999
+        },
+        {
+          "name": "calibrated",
+          "run_dir": "/participant/codex_pp/runs/velocity-aYnfnHG2",
+          "precision": 63.043,
+          "fps": 53.5,
+          "total": 88.043
+        }
+      ],
+      "backup": "/participant/codex_pp/backup/before_round5_20261009"
+    }
+  }
+}

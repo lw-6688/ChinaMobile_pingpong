@@ -1,0 +1,6 @@
+{
+  "initial_report": "metadata_audit_initial.json",
+  "issue": "rank1 field overwritten by clean association match count; diagnostic metadata only",
+  "resolution": "stored retrieval rank before association loop and reran source calibration; final precision_identity_calibration.json checked rank1 above 0.90 before candidate evaluation",
+  "thresholds_and_selected_weight_affected": false
+}

@@ -1,0 +1,6 @@
+2026-10-09T13:44:38 [INFO] manifest=/participant/basketball/public_data/manifest.json videos=2 decoder=gpu solution=round5_bb_half1.solution:Solution
+2026-10-09T13:44:40 [INFO] prepare 完成（1.9s）
+2026-10-09T13:44:58 [INFO] 魔术vs凯尔特人_seg1_main [魔术vs凯尔特人/main] ok: 750 帧 / 7062 框 / 17.3s
+2026-10-09T13:45:12 [INFO] 魔术vs凯尔特人_seg2_switch [魔术vs凯尔特人/switch] ok: 750 帧 / 4370 框 / 14.1s
+2026-10-09T13:45:12 [INFO] validate: 11432 行, 0 非法, 0 超每帧上限警告
+2026-10-09T13:45:12 [INFO] 完成 status=ok -> /participant/codex_bb/runs/round5-E7gxiflM
