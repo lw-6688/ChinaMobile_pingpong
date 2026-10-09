@@ -1,0 +1,12 @@
+{
+  "restored_at": "2026-10-09T08:39:17.000590+00:00",
+  "gpu_uuid": "GPU-3dd1b78a-bcde-3c11-ba6b-d3935776342e",
+  "rules": [
+    "c 195:1 rw",
+    "c 195:255 rw",
+    "c 507:0 rw",
+    "c 507:1 rw"
+  ],
+  "scope": "only this existing container and its assigned GPU",
+  "mount_readonly_restored": true
+}

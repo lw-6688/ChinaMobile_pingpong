@@ -1,0 +1,18 @@
+{
+  "architecture": "mobilenet_v3_small",
+  "train_items": 8400,
+  "val_items": 1800,
+  "class_counts": [
+    927,
+    7473
+  ],
+  "val_games": [
+    "独行侠vs篮网",
+    "猛龙vs国王",
+    "老鹰vs骑士",
+    "雷霆vs魔术",
+    "马刺vs勇士",
+    "马刺vs活塞"
+  ],
+  "public_used_for_training": false
+}
