@@ -1,0 +1,5 @@
+set -euo pipefail
+export PYTHONUTF8=1
+ROUND2_SOLUTION=round4_bb_resnet_cpu.solution:Solution ROUND2_POINTER=latest_round4_cpu.txt bash /participant/codex_bb/run_round4_basketball.sh
+ROUND2_SOLUTION=round4_bb_resnet_gpu.solution:Solution ROUND2_POINTER=latest_round4_gpu.txt bash /participant/codex_bb/run_round4_basketball.sh
+ROUND2_SOLUTION=round4_bb_ensemble.solution:Solution ROUND2_POINTER=latest_round4_ensemble.txt bash /participant/codex_bb/run_round4_basketball.sh

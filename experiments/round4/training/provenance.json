@@ -1,0 +1,28 @@
+{
+  "source": "official basketball training archive; original video recrops; no public supervised data",
+  "archive_sha256": "f5703f225cb74811923666a0389ee2e6e79a8f837083ba93ac9be1aaa4a6a76c",
+  "high_resolution_crops_archive_sha256": "3059b77d01a7fb73d9eeab6ebca26beca356abde9e2dc13a260b18228464c3c0",
+  "pretrained_initialization": {
+    "official_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "data": {
+    "source": "official bb_train_data.zip only; re-cropped from original videos",
+    "public_used_for_training": false,
+    "counts": {
+      "train": 33223,
+      "val": 7230
+    },
+    "input": [
+      3,
+      192,
+      96
+    ],
+    "same_samples_sha256": "3008e97973a15ec794ee49a12e8916500856e6aff49a4048f18b3be61ddccb5a",
+    "game_split_preserved": true,
+    "videos": 68,
+    "seconds": 26.09400000000096
+  },
+  "training_command": "python /participant/codex_bb/train_reid_resnet18_192.py --epochs 12 --steps 400 --max-minutes 15",
+  "checkpoints": "best, last, epoch3, epoch6, epoch12 retained in development and SHA256-verified local backups outside Git; inference exports only in Git"
+}

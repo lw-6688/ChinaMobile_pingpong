@@ -1,0 +1,28 @@
+{
+  "best_epoch": 11,
+  "best_metrics": {
+    "temporal_gap_frames": 25,
+    "queries": 7223,
+    "rank1": 0.9342378513083206,
+    "cosine_threshold_at_1pct_false_match": 0.5993140316009524,
+    "positive_accept_at_1pct_false_match": 0.4772082237297522,
+    "negative_pairs": 115568,
+    "positive_pairs": 57784
+  },
+  "onnx_torch_verified": true,
+  "info": {
+    "source": "official training videos only",
+    "pretrained": "TorchVision ResNet18 ImageNet1K_V1",
+    "train_images": 33223,
+    "val_images": 7230,
+    "training_identities": 600,
+    "public_used_for_training": false,
+    "negative_scope": "same video only; train/val games disjoint",
+    "input": [
+      3,
+      192,
+      96
+    ],
+    "embedding_dimensions": 512
+  }
+}

@@ -1,0 +1,6 @@
+2026-10-09T12:43:26 [INFO] manifest=/participant/basketball/public_data/manifest.json videos=2 decoder=gpu solution=round4_bb_ensemble.solution:Solution
+2026-10-09T12:43:28 [INFO] prepare 完成（2.2s）
+2026-10-09T12:43:50 [INFO] 魔术vs凯尔特人_seg1_main [魔术vs凯尔特人/main] ok: 750 帧 / 7062 框 / 21.2s
+2026-10-09T12:44:06 [INFO] 魔术vs凯尔特人_seg2_switch [魔术vs凯尔特人/switch] ok: 750 帧 / 4366 框 / 16.9s
+2026-10-09T12:44:07 [INFO] validate: 11428 行, 0 非法, 0 超每帧上限警告
+2026-10-09T12:44:07 [INFO] 完成 status=ok -> /participant/codex_bb/runs/round4-cpHZdmCH

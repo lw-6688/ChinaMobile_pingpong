@@ -1,0 +1,46 @@
+{
+  "best.pt": {
+    "sha256": "0e8feb87683956de453385bbff0bd155c02baf526cdb729203973941603859f3",
+    "bytes": 137953909
+  },
+  "last.pt": {
+    "sha256": "d8128142895fa8df8a6b928e845c79b4d10ac2a3f349f54bbb435ccbd10a35d0",
+    "bytes": 137953845
+  },
+  "epoch3.pt": {
+    "sha256": "e3ef9fab5d2df16f714167b5db66a6441bb406e275cdc2c11d2e591660d39f18",
+    "bytes": 137964343
+  },
+  "epoch6.pt": {
+    "sha256": "e10f3f9023913bd8193597a0fce91871b817a43d14603ce4b74174dad556256b",
+    "bytes": 137964343
+  },
+  "epoch12.pt": {
+    "sha256": "1e3ad652c41b6f591223687f1513e000c78a817b5b050dd79d3021c2c91cb219",
+    "bytes": 137969208
+  },
+  "reid_resnet18.onnx": {
+    "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+    "bytes": 44708298
+  },
+  "summary.json": {
+    "sha256": "5a9abae70128c079c36fb66aef8cfa541ec495fec897c5036826985e5fea0c41",
+    "bytes": 740
+  },
+  "data_info.json": {
+    "sha256": "1ea9ddfd01142172dfe8ddcb44bb8502d614df2f453ea952d947e99ce19ec4af",
+    "bytes": 352
+  },
+  "history.jsonl": {
+    "sha256": "5432f9ccd16bc486ec8842e041988d6a048fa00555737c47757445fd07290261",
+    "bytes": 4126
+  },
+  "baseline.json": {
+    "sha256": "f116361910b4aa61c5600c49251622fe1eef049c15a456db4d69097d20cabb0e",
+    "bytes": 261
+  },
+  "initialization": {
+    "official_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  }
+}
