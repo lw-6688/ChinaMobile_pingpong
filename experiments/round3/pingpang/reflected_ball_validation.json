@@ -1,0 +1,25 @@
+{
+  "source": "28 source-disjoint official training clips; public GT unused",
+  "metrics": {
+    "gap_fill": {
+      "tp": 2634,
+      "fp": 81,
+      "fn": 231,
+      "precision": 0.9701657458563536,
+      "recall": 0.9193717277486911,
+      "f1": 0.9440860215053763,
+      "mean_error_1080_scale": 2.064310911645819
+    },
+    "reflected_gap_fill": {
+      "tp": 2689,
+      "fp": 93,
+      "fn": 176,
+      "precision": 0.9665708123652049,
+      "recall": 0.9385689354275741,
+      "f1": 0.9523640871259076,
+      "mean_error_1080_scale": 2.1334880592719245
+    }
+  },
+  "seconds": 47.46135468687862,
+  "score_type": "ball-center frame detection, not contact-event contest score"
+}

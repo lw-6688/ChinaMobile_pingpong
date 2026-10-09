@@ -7,7 +7,7 @@ import numpy as np
 from core.types import Landing
 from .base_solution import BaseSolution
 from .ball_detector import IN_H, IN_W
-from .ball_vote_detector import VotingBallDetector
+from .flip_ball_vote_detector import FlipBallDetector as VotingBallDetector
 from .landing_events import detect_events
 from .runtime import BufferedTrtInfer
 from .table_locator import TableLocator
@@ -32,7 +32,7 @@ class Solution(BaseSolution):
         self.table = TableLocator(Path(__file__).resolve().parent / "weights" / "table.onnx")
         self.table_margin = float(json.loads((Path(__file__).resolve().parent / "configs" / "table.json").read_text())["normalized_edge_margin"])
         context.info["table_filter"] = True
-        context.info["ball_fusion"] = "reliable_middle_preserved_with_consensus_gap_fill"
+        context.info["ball_fusion"] = "reliable_middle_with_original_and_reflected_gap_votes"
 
     def reset(self, video_meta):
         self.detector.reset()
