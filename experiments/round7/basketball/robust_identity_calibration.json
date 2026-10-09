@@ -1,0 +1,22 @@
+{
+  "source": "7230 crops from 6 held-out official training games; public unused",
+  "pooling": "retain central 75% appearances, at least 2 vectors; normalized mean",
+  "modes": {
+    "edges": {
+      "pooling_frames": 50,
+      "appearance_threshold": 0.6498223042488076,
+      "negative_pairs": 49624,
+      "positive_pairs": 5556,
+      "positive_accept": 0.7579193664506839,
+      "false_accept": 0.010015315170078995
+    },
+    "global": {
+      "pooling_frames": 100,
+      "appearance_threshold": 0.6724333316087723,
+      "negative_pairs": 15226,
+      "positive_pairs": 1692,
+      "positive_accept": 0.8026004728132388,
+      "false_accept": 0.010048601077104952
+    }
+  }
+}

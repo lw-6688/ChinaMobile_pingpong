@@ -1,0 +1,23 @@
+{
+  "source": "7230 clean annotated crops from 6 source-disjoint official training games; public unused",
+  "scene_clock": "approximate game coverage from sampled annotated frames plus/minus 5; no detector-error claim",
+  "sampling_step": 10,
+  "methods": {
+    "baseline": {
+      "correct_identity_rows": 5921,
+      "returned_rows": 6878,
+      "identity_accuracy": 0.8608607153242221
+    },
+    "edges": {
+      "correct_identity_rows": 5922,
+      "returned_rows": 6878,
+      "identity_accuracy": 0.8610061064262867
+    },
+    "global": {
+      "correct_identity_rows": 6018,
+      "returned_rows": 6878,
+      "identity_accuracy": 0.8749636522244839
+    }
+  },
+  "thresholds": "mode-specific held-out 1% false match calibration; public unused"
+}

@@ -1,0 +1,79 @@
+{
+  "selected_at": "2026-10-09T14:57:27.413022+00:00",
+  "selection_rule": "complete precision plus measured speed; then precision and FPS; one configuration for all videos",
+  "tasks": {
+    "basketball": {
+      "selected": {
+        "name": "global",
+        "run_dir": "/participant/codex_bb/runs/round7-AKFTL7RS",
+        "precision": 63.813,
+        "fps": 57.2,
+        "total": 88.813
+      },
+      "candidates": [
+        {
+          "name": "baseline",
+          "run_dir": "/participant/codex_bb/runs/round6-ekbYNMjc",
+          "precision": 61.391,
+          "fps": 54.5,
+          "total": 86.39099999999999
+        },
+        {
+          "name": "edges",
+          "run_dir": "/participant/codex_bb/runs/round7-iwanYkWT",
+          "precision": 61.362,
+          "fps": 57.2,
+          "total": 86.362
+        },
+        {
+          "name": "global",
+          "run_dir": "/participant/codex_bb/runs/round7-AKFTL7RS",
+          "precision": 63.813,
+          "fps": 57.2,
+          "total": 88.813
+        }
+      ],
+      "backup": "/participant/codex_bb/backup/before_round7_20261009"
+    },
+    "pingpang": {
+      "selected": {
+        "name": "rescue4",
+        "run_dir": "/participant/codex_pp/runs/velocity-9gSG76sf",
+        "precision": 66.38,
+        "fps": 54.2,
+        "total": 91.38
+      },
+      "candidates": [
+        {
+          "name": "baseline",
+          "run_dir": "/participant/codex_pp/runs/velocity-Y1ctUrO0",
+          "precision": 66.285,
+          "fps": 55.0,
+          "total": 91.285
+        },
+        {
+          "name": "rescue4",
+          "run_dir": "/participant/codex_pp/runs/velocity-9gSG76sf",
+          "precision": 66.38,
+          "fps": 54.2,
+          "total": 91.38
+        },
+        {
+          "name": "rescue5",
+          "run_dir": "/participant/codex_pp/runs/velocity-4Pt46TAo",
+          "precision": 66.167,
+          "fps": 55.6,
+          "total": 91.167
+        },
+        {
+          "name": "axis_rescue4",
+          "run_dir": "/participant/codex_pp/runs/velocity-GZtj4oIv",
+          "precision": 66.272,
+          "fps": 51.7,
+          "total": 91.272
+        }
+      ],
+      "backup": "/participant/codex_pp/backup/before_round7_20261009"
+    }
+  }
+}

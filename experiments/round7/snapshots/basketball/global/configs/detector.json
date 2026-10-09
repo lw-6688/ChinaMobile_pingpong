@@ -1,0 +1,5 @@
+{
+  "confidence": 0.1,
+  "new_track_confidence": 0.1,
+  "source": "6 held-out official training games; no public tuning"
+}

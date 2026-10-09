@@ -4,7 +4,7 @@ import json,cv2,numpy as np
 from core.types import Track
 from .baseline import Solution as Baseline,CLF_MEAN,CLF_STD
 from .half_reid_encoder import Encoder
-from .scene_sequence_tracker import track_sequence
+from .robust_sequence_tracker import track_sequence
 
 class Solution(Baseline):
     def prepare(self,context):
@@ -13,7 +13,7 @@ class Solution(Baseline):
         self.encoder=Encoder(directory/'weights/reid_half.onnx',flip=False)
         self.options=json.loads((directory/'configs/sequence.json').read_text(encoding='utf-8'))
         _,_,self.clf_height,self.clf_width=self._clf.get_inputs()[0].shape
-        context.info['association']='scene_aware_active_time_stitch'
+        context.info['association']='robust_visual_prototype_active_time_stitch'
         context.info['reset_after_pause']=False
         context.info['scene_threshold_source']='held_out_training_games'
         context.info['scene_inference']='every_frame_original_and_horizontal_flip_mean'
