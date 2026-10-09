@@ -1,0 +1,25 @@
+{
+  "source": "28 official source-disjoint clips; public GT unused",
+  "metrics": {
+    "point_votes": {
+      "tp": 2689,
+      "fp": 93,
+      "fn": 176,
+      "f1": 0.9523640871259076
+    },
+    "mean_heat": {
+      "tp": 2473,
+      "fp": 73,
+      "fn": 392,
+      "f1": 0.9140639438181483
+    },
+    "geometric_heat": {
+      "tp": 2470,
+      "fp": 73,
+      "fn": 395,
+      "f1": 0.9134615384615384
+    }
+  },
+  "seconds": 45.313295169733465,
+  "score_type": "ball detection, not contact-event competition score"
+}

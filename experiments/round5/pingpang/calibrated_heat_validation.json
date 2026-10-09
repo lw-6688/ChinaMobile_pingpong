@@ -1,0 +1,39 @@
+{
+  "source": "28 official source-disjoint clips; public GT unused",
+  "metrics": {
+    "point_votes": {
+      "tp": 2689,
+      "fp": 93,
+      "fn": 176,
+      "f1": 0.9523640871259076
+    },
+    "mean_0.55": {
+      "tp": 2570,
+      "fp": 85,
+      "fn": 295,
+      "f1": 0.9311594202898551
+    },
+    "mean_0.60": {
+      "tp": 2547,
+      "fp": 81,
+      "fn": 318,
+      "f1": 0.9273620972146368
+    },
+    "mean_0.65": {
+      "tp": 2512,
+      "fp": 76,
+      "fn": 353,
+      "f1": 0.9213277095176967
+    },
+    "mean_0.70": {
+      "tp": 2473,
+      "fp": 73,
+      "fn": 392,
+      "f1": 0.9140639438181483
+    }
+  },
+  "seconds": 50.218118615448475,
+  "score_type": "ball detection, not contact-event competition score",
+  "selected_threshold": 0.55,
+  "selection_rule": "maximize ball-center F1 on 28 source-disjoint official training clips; tie by fewer FP then higher threshold"
+}
