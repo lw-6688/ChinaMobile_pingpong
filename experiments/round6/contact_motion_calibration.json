@@ -1,0 +1,21 @@
+{
+  "source": "28 source-disjoint official training validation clips; annotations only; public unused",
+  "triples": 2510,
+  "ball_radius_1920": 4.890000000000029,
+  "smoothness_quantiles": {
+    "0.9": 0.511198751793068,
+    "0.95": 0.8647697874805559,
+    "0.98": 0.9903693930593581,
+    "0.99": 0.9994068335010049,
+    "0.995": 0.9999999985694024
+  },
+  "noise_aware_quantiles": {
+    "0.9": 0.32386490021600034,
+    "0.95": 0.48149980057058467,
+    "0.98": 0.7280635478798173,
+    "0.99": 0.8146458782386694,
+    "0.995": 0.8574091969228662
+  },
+  "minimum_side_speed_1920": 2.4450000000000145,
+  "calibration_kind": "motion geometry, not contact labels or contest score"
+}

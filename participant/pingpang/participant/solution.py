@@ -8,7 +8,7 @@ from core.types import Landing
 from .base_solution import BaseSolution
 from .ball_detector import IN_H, IN_W
 from .flip_ball_vote_detector import FlipBallDetector as VotingBallDetector
-from .landing_events import detect_events
+from .contact_motion_events import detect_events
 from .runtime import BufferedTrtInfer
 from .table_locator import TableLocator
 import json
@@ -26,8 +26,9 @@ class Solution(BaseSolution):
         self.detector.detect(np.zeros((IN_H, IN_W, 3), np.uint8), IN_W, IN_H)
         self.trajectory = []
         self.table_boxes = []
+        self.motion_params = json.loads((Path(__file__).resolve().parent / "configs" / "contact.json").read_text(encoding="utf-8"))
         context.info["backend"] = "tensorrt_" + how
-        context.info["landing_method"] = "projected_velocity_change"
+        context.info["landing_method"] = "source_calibrated_continuous_flight_contact"
         context.info["runtime"] = "persistent_buffers"
         self.table = TableLocator(Path(__file__).resolve().parent / "weights" / "table.onnx")
         self.table_margin = float(json.loads((Path(__file__).resolve().parent / "configs" / "table.json").read_text())["normalized_edge_margin"])
@@ -52,7 +53,11 @@ class Solution(BaseSolution):
     def finish_video(self, video_meta):
         for d in self.detector.flush():
             self.trajectory.append((d["frame_id"], d["x"], d["y"], d["conf"]))
-        events = detect_events(self.trajectory)
+        params = dict(self.motion_params)
+        scale = video_meta.width / 1920
+        params["minimum_side_speed"] *= scale
+        params["motion_noise"] *= scale
+        events = detect_events(self.trajectory, params)
         result = []
         for f, x, y in events:
             valid = [item for item in self.table_boxes if item[1] is not None]

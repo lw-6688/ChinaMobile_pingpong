@@ -1,0 +1,6 @@
+{
+  "minimum_side_speed": 2.4450000000000145,
+  "max_motion_ratio": 0.8647697874805559,
+  "motion_noise": 0.0,
+  "calibration_source": "source-disjoint official training validation ball geometry"
+}

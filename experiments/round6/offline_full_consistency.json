@@ -1,0 +1,18 @@
+{
+  "smooth95": {
+    "offline_and_full_gpu_counts_match": true,
+    "full_effect_score_75": 66.005
+  },
+  "smooth90": {
+    "offline_and_full_gpu_counts_match": true,
+    "full_effect_score_75": 64.373
+  },
+  "speed_only": {
+    "offline_and_full_gpu_counts_match": true,
+    "full_effect_score_75": 65.168
+  },
+  "noise95": {
+    "offline_and_full_gpu_counts_match": true,
+    "full_effect_score_75": 66.285
+  }
+}

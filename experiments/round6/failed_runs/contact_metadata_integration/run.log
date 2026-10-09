@@ -1,0 +1,289 @@
+2026-10-09T14:31:09 [INFO] manifest=/participant/pingpang/public_data/manifest.json videos=15 decoder=gpu solution=round6_pp_smooth95.solution:Solution
+2026-10-09T14:31:11 [INFO] prepare 完成（1.6s）
+2026-10-09T14:31:13 [ERROR] v000001: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:13 [INFO] v000001 [0度] failed: 0 帧 / 0 落点 / 2.2s
+2026-10-09T14:31:15 [ERROR] v000010: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:15 [INFO] v000010 [0度] failed: 0 帧 / 0 落点 / 2.0s
+2026-10-09T14:31:18 [ERROR] v000019: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:18 [INFO] v000019 [0度] failed: 0 帧 / 0 落点 / 3.0s
+2026-10-09T14:31:20 [ERROR] v000028: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:20 [INFO] v000028 [0度] failed: 0 帧 / 0 落点 / 1.9s
+2026-10-09T14:31:22 [ERROR] v000037: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:22 [INFO] v000037 [0度] failed: 0 帧 / 0 落点 / 1.8s
+2026-10-09T14:31:26 [ERROR] v000038: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:26 [INFO] v000038 [45度] failed: 0 帧 / 0 落点 / 3.5s
+2026-10-09T14:31:27 [ERROR] v000047: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:27 [INFO] v000047 [45度] failed: 0 帧 / 0 落点 / 1.7s
+2026-10-09T14:31:29 [ERROR] v000057: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:29 [INFO] v000057 [45度] failed: 0 帧 / 0 落点 / 2.3s
+2026-10-09T14:31:31 [ERROR] v000066: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:31 [INFO] v000066 [45度] failed: 0 帧 / 0 落点 / 2.0s
+2026-10-09T14:31:33 [ERROR] v000075: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:33 [INFO] v000075 [45度] failed: 0 帧 / 0 落点 / 1.3s
+2026-10-09T14:31:36 [ERROR] v000085: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:36 [INFO] v000085 [45度] failed: 0 帧 / 0 落点 / 3.5s
+2026-10-09T14:31:38 [ERROR] v000094: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:38 [INFO] v000094 [45度] failed: 0 帧 / 0 落点 / 1.8s
+2026-10-09T14:31:42 [ERROR] v000095: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:42 [INFO] v000095 [90度] failed: 0 帧 / 0 落点 / 3.6s
+2026-10-09T14:31:45 [ERROR] v000106: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:45 [INFO] v000106 [90度] failed: 0 帧 / 0 落点 / 3.2s
+2026-10-09T14:31:48 [ERROR] v000117: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_smooth95/solution.py", line 57, in finish_video
+    scale = video_meta["width"] / 1920
+TypeError: 'VideoMeta' object is not subscriptable
+2026-10-09T14:31:48 [INFO] v000117 [90度] failed: 0 帧 / 0 落点 / 2.9s
+2026-10-09T14:31:48 [INFO] validate: 0 行, 0 非法, 0 近邻重复警告
+2026-10-09T14:31:48 [INFO] 完成 status=partial_failed -> /participant/codex_pp/runs/velocity-6F90auPi

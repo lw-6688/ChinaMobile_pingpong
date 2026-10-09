@@ -1,0 +1,858 @@
+{
+  "smooth95": {
+    "parameters": "fixed source-validation quantile and half median ball radius",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 17,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.85,
+          "recall": 0.8095,
+          "f1": 0.8293
+        },
+        "45": {
+          "tp": 32,
+          "fp": 6,
+          "fn": 6,
+          "precision": 0.8421,
+          "recall": 0.8421,
+          "f1": 0.8421
+        },
+        "90": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9394,
+          "f1": 0.9688
+        }
+      },
+      "overall": {
+        "tp": 80,
+        "fp": 9,
+        "fn": 12,
+        "precision": 0.8989,
+        "recall": 0.8696,
+        "f1": 0.884
+      },
+      "f1_by_angle": {
+        "0": 0.8293,
+        "45": 0.8421,
+        "90": 0.9688
+      },
+      "effect_score_75": 66.005,
+      "per_video": [
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 5,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 4,
+          "fp": 3,
+          "fn": 2,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 15,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 9,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 8,
+          "n_gt": 7,
+          "n_ignored": 1,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 90,
+    "measurement": "offline only; no FPS estimate"
+  },
+  "smooth90": {
+    "parameters": "fixed source-validation quantile and half median ball radius",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 7,
+          "precision": 0.875,
+          "recall": 0.6667,
+          "f1": 0.7568
+        },
+        "45": {
+          "tp": 31,
+          "fp": 4,
+          "fn": 7,
+          "precision": 0.8857,
+          "recall": 0.8158,
+          "f1": 0.8493
+        },
+        "90": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9394,
+          "f1": 0.9688
+        }
+      },
+      "overall": {
+        "tp": 76,
+        "fp": 6,
+        "fn": 16,
+        "precision": 0.9268,
+        "recall": 0.8261,
+        "f1": 0.8736
+      },
+      "f1_by_angle": {
+        "0": 0.7568,
+        "45": 0.8493,
+        "90": 0.9688
+      },
+      "effect_score_75": 64.373,
+      "per_video": [
+        {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 5,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 3,
+          "n_pred": 3,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 5,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 4,
+          "fp": 2,
+          "fn": 2,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 15,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 9,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 8,
+          "n_gt": 7,
+          "n_ignored": 1,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 83,
+    "measurement": "offline only; no FPS estimate"
+  },
+  "speed_only": {
+    "parameters": "fixed source-validation quantile and half median ball radius",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 17,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.8095,
+          "recall": 0.8095,
+          "f1": 0.8095
+        },
+        "45": {
+          "tp": 35,
+          "fp": 10,
+          "fn": 3,
+          "precision": 0.7778,
+          "recall": 0.9211,
+          "f1": 0.8434
+        },
+        "90": {
+          "tp": 31,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9688,
+          "recall": 0.9394,
+          "f1": 0.9538
+        }
+      },
+      "overall": {
+        "tp": 83,
+        "fp": 15,
+        "fn": 9,
+        "precision": 0.8469,
+        "recall": 0.9022,
+        "f1": 0.8737
+      },
+      "f1_by_angle": {
+        "0": 0.8095,
+        "45": 0.8434,
+        "90": 0.9538
+      },
+      "effect_score_75": 65.168,
+      "per_video": [
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 5,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 6,
+          "fn": 0,
+          "n_pred": 12,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 15,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 16,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 9,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 9,
+          "n_gt": 7,
+          "n_ignored": 2,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 100,
+    "measurement": "offline only; no FPS estimate"
+  },
+  "noise95": {
+    "parameters": "fixed source-validation quantile and half median ball radius",
+    "score": {
+      "per_angle": {
+        "0": {
+          "tp": 17,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.85,
+          "recall": 0.8095,
+          "f1": 0.8293
+        },
+        "45": {
+          "tp": 32,
+          "fp": 5,
+          "fn": 6,
+          "precision": 0.8649,
+          "recall": 0.8421,
+          "f1": 0.8533
+        },
+        "90": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9394,
+          "f1": 0.9688
+        }
+      },
+      "overall": {
+        "tp": 80,
+        "fp": 8,
+        "fn": 12,
+        "precision": 0.9091,
+        "recall": 0.8696,
+        "f1": 0.8889
+      },
+      "f1_by_angle": {
+        "0": 0.8293,
+        "45": 0.8533,
+        "90": 0.9688
+      },
+      "effect_score_75": 66.285,
+      "per_video": [
+        {
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000001",
+          "angle": "0"
+        },
+        {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000010",
+          "angle": "0"
+        },
+        {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 5,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000019",
+          "angle": "0"
+        },
+        {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 2,
+          "n_gt": 2,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000028",
+          "angle": "0"
+        },
+        {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000037",
+          "angle": "0"
+        },
+        {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000038",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 3,
+          "n_gt": 3,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000047",
+          "angle": "45"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 7,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000057",
+          "angle": "45"
+        },
+        {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "n_pred": 6,
+          "n_gt": 7,
+          "n_ignored": 0,
+          "n_invalid_gt": 1,
+          "video_id": "v000066",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "n_pred": 4,
+          "n_gt": 4,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000075",
+          "angle": "45"
+        },
+        {
+          "tp": 4,
+          "fp": 2,
+          "fn": 2,
+          "n_pred": 6,
+          "n_gt": 6,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000085",
+          "angle": "45"
+        },
+        {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "n_pred": 4,
+          "n_gt": 5,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000094",
+          "angle": "45"
+        },
+        {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 15,
+          "n_gt": 15,
+          "n_ignored": 0,
+          "n_invalid_gt": 2,
+          "video_id": "v000095",
+          "angle": "90"
+        },
+        {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "n_pred": 9,
+          "n_gt": 11,
+          "n_ignored": 0,
+          "n_invalid_gt": 0,
+          "video_id": "v000106",
+          "angle": "90"
+        },
+        {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "n_pred": 8,
+          "n_gt": 7,
+          "n_ignored": 1,
+          "n_invalid_gt": 2,
+          "video_id": "v000117",
+          "angle": "90"
+        }
+      ]
+    },
+    "predicted_rows": 89,
+    "measurement": "offline only; no FPS estimate"
+  }
+}

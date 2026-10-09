@@ -1,0 +1,210 @@
+{
+  "per_angle": {
+    "0": {
+      "tp": 17,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0.8095,
+      "recall": 0.8095,
+      "f1": 0.8095
+    },
+    "45": {
+      "tp": 35,
+      "fp": 10,
+      "fn": 3,
+      "precision": 0.7778,
+      "recall": 0.9211,
+      "f1": 0.8434
+    },
+    "90": {
+      "tp": 31,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.9688,
+      "recall": 0.9394,
+      "f1": 0.9538
+    }
+  },
+  "overall": {
+    "tp": 83,
+    "fp": 15,
+    "fn": 9,
+    "precision": 0.8469,
+    "recall": 0.9022,
+    "f1": 0.8737
+  },
+  "f1_by_angle": {
+    "0": 0.8095,
+    "45": 0.8434,
+    "90": 0.9538
+  },
+  "effect_score_75": 65.168,
+  "per_video": [
+    {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "n_pred": 6,
+      "n_gt": 6,
+      "n_ignored": 0,
+      "n_invalid_gt": 1,
+      "video_id": "v000001",
+      "angle": "0"
+    },
+    {
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "n_pred": 3,
+      "n_gt": 3,
+      "n_ignored": 0,
+      "n_invalid_gt": 2,
+      "video_id": "v000010",
+      "angle": "0"
+    },
+    {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "n_pred": 6,
+      "n_gt": 6,
+      "n_ignored": 0,
+      "n_invalid_gt": 1,
+      "video_id": "v000019",
+      "angle": "0"
+    },
+    {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "n_pred": 2,
+      "n_gt": 2,
+      "n_ignored": 0,
+      "n_invalid_gt": 1,
+      "video_id": "v000028",
+      "angle": "0"
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "n_pred": 4,
+      "n_gt": 4,
+      "n_ignored": 0,
+      "n_invalid_gt": 0,
+      "video_id": "v000037",
+      "angle": "0"
+    },
+    {
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "n_pred": 7,
+      "n_gt": 6,
+      "n_ignored": 0,
+      "n_invalid_gt": 0,
+      "video_id": "v000038",
+      "angle": "45"
+    },
+    {
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "n_pred": 4,
+      "n_gt": 3,
+      "n_ignored": 0,
+      "n_invalid_gt": 2,
+      "video_id": "v000047",
+      "angle": "45"
+    },
+    {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "n_pred": 7,
+      "n_gt": 7,
+      "n_ignored": 0,
+      "n_invalid_gt": 0,
+      "video_id": "v000057",
+      "angle": "45"
+    },
+    {
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "n_pred": 6,
+      "n_gt": 7,
+      "n_ignored": 0,
+      "n_invalid_gt": 1,
+      "video_id": "v000066",
+      "angle": "45"
+    },
+    {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "n_pred": 5,
+      "n_gt": 4,
+      "n_ignored": 0,
+      "n_invalid_gt": 0,
+      "video_id": "v000075",
+      "angle": "45"
+    },
+    {
+      "tp": 6,
+      "fp": 6,
+      "fn": 0,
+      "n_pred": 12,
+      "n_gt": 6,
+      "n_ignored": 0,
+      "n_invalid_gt": 0,
+      "video_id": "v000085",
+      "angle": "45"
+    },
+    {
+      "tp": 3,
+      "fp": 1,
+      "fn": 2,
+      "n_pred": 4,
+      "n_gt": 5,
+      "n_ignored": 0,
+      "n_invalid_gt": 0,
+      "video_id": "v000094",
+      "angle": "45"
+    },
+    {
+      "tp": 15,
+      "fp": 1,
+      "fn": 0,
+      "n_pred": 16,
+      "n_gt": 15,
+      "n_ignored": 0,
+      "n_invalid_gt": 2,
+      "video_id": "v000095",
+      "angle": "90"
+    },
+    {
+      "tp": 9,
+      "fp": 0,
+      "fn": 2,
+      "n_pred": 9,
+      "n_gt": 11,
+      "n_ignored": 0,
+      "n_invalid_gt": 0,
+      "video_id": "v000106",
+      "angle": "90"
+    },
+    {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "n_pred": 9,
+      "n_gt": 7,
+      "n_ignored": 2,
+      "n_invalid_gt": 2,
+      "video_id": "v000117",
+      "angle": "90"
+    }
+  ],
+  "effect_score_75_exact": 65.16858643364668
+}

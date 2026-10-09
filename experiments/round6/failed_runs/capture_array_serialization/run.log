@@ -1,0 +1,529 @@
+2026-10-09T14:16:53 [INFO] manifest=/participant/pingpang/public_data/manifest.json videos=15 decoder=gpu solution=round6_pp_capture.solution:Solution
+2026-10-09T14:16:54 [INFO] prepare 完成（1.5s）
+2026-10-09T14:16:57 [ERROR] v000001: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:16:57 [INFO] v000001 [0度] failed: 0 帧 / 0 落点 / 2.4s
+2026-10-09T14:16:59 [ERROR] v000010: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:16:59 [INFO] v000010 [0度] failed: 0 帧 / 0 落点 / 2.4s
+2026-10-09T14:17:03 [ERROR] v000019: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:03 [INFO] v000019 [0度] failed: 0 帧 / 0 落点 / 3.4s
+2026-10-09T14:17:05 [ERROR] v000028: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:05 [INFO] v000028 [0度] failed: 0 帧 / 0 落点 / 2.0s
+2026-10-09T14:17:07 [ERROR] v000037: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:07 [INFO] v000037 [0度] failed: 0 帧 / 0 落点 / 2.0s
+2026-10-09T14:17:10 [ERROR] v000038: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:10 [INFO] v000038 [45度] failed: 0 帧 / 0 落点 / 3.7s
+2026-10-09T14:17:12 [ERROR] v000047: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:12 [INFO] v000047 [45度] failed: 0 帧 / 0 落点 / 1.7s
+2026-10-09T14:17:14 [ERROR] v000057: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:14 [INFO] v000057 [45度] failed: 0 帧 / 0 落点 / 2.3s
+2026-10-09T14:17:17 [ERROR] v000066: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:17 [INFO] v000066 [45度] failed: 0 帧 / 0 落点 / 2.1s
+2026-10-09T14:17:18 [ERROR] v000075: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:18 [INFO] v000075 [45度] failed: 0 帧 / 0 落点 / 1.4s
+2026-10-09T14:17:22 [ERROR] v000085: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:22 [INFO] v000085 [45度] failed: 0 帧 / 0 落点 / 3.6s
+2026-10-09T14:17:23 [ERROR] v000094: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:23 [INFO] v000094 [45度] failed: 0 帧 / 0 落点 / 1.8s
+2026-10-09T14:17:27 [ERROR] v000095: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:27 [INFO] v000095 [90度] failed: 0 帧 / 0 落点 / 3.7s
+2026-10-09T14:17:30 [ERROR] v000106: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:30 [INFO] v000106 [90度] failed: 0 帧 / 0 落点 / 3.3s
+2026-10-09T14:17:33 [ERROR] v000117: 失败（阶段=solution）
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+
+Traceback (most recent call last):
+  File "/participant/pingpang/core/runner.py", line 115, in _run_one
+    frames, preds, timing = self._infer(meta, writer, self.decoder)
+  File "/participant/pingpang/core/runner.py", line 180, in _infer
+    tail = self.solution.finish_video(meta)
+  File "/participant/round6_pp_capture/solution.py", line 9, in finish_video
+    (self.output/f'trajectory_{self.index:02d}.json').write_text(json.dumps({'video_id':meta.video_id,'width':meta.width,'height':meta.height,'trajectory':self.trajectory,'table_boxes':self.table_boxes}),encoding='utf-8');self.index+=1
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/opt/conda/envs/conda_env/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable
+2026-10-09T14:17:33 [INFO] v000117 [90度] failed: 0 帧 / 0 落点 / 3.0s
+2026-10-09T14:17:33 [INFO] validate: 0 行, 0 非法, 0 近邻重复警告
+2026-10-09T14:17:33 [INFO] 完成 status=partial_failed -> /participant/codex_pp/runs/velocity-21AHMMHH
