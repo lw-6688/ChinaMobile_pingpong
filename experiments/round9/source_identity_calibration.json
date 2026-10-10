@@ -1,0 +1,25 @@
+{
+  "source": "7230 validation crops, six held-out official training games; no public annotations used for threshold selection",
+  "pooling_frames": 100,
+  "negative_quantile": 0.99,
+  "models": {
+    "half": {
+      "appearance_threshold": 0.6724333316087723,
+      "negative_pairs": 15226,
+      "positive_pairs": 1692,
+      "positive_accept": 0.8026004728132388,
+      "false_accept": 0.010048601077104952
+    },
+    "flip": {
+      "appearance_threshold": 0.6849035918712616,
+      "negative_pairs": 15226,
+      "positive_pairs": 1692,
+      "positive_accept": 0.8215130023640662,
+      "false_accept": 0.010048601077104952
+    }
+  },
+  "source_file_sha256": {
+    "reid_crops_highres/samples.jsonl": "3008e97973a15ec794ee49a12e8916500856e6aff49a4048f18b3be61ddccb5a",
+    "round5/basketball/held_out_half_features.npz": "39ddd96a80adb2a5a6abccafd20b315f868f58f2e3a2df3dc9ff623903061269"
+  }
+}

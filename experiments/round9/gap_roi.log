@@ -1,0 +1,21 @@
+2026-10-10T16:02:46 [INFO] manifest=/participant/pingpang/public_data/manifest.json videos=15 decoder=gpu solution=dual_telemetry:Solution
+2026-10-10T16:02:48 [INFO] prepare 完成（1.8s）
+2026-10-10T16:02:51 [INFO] v000001 [0度] ok: 125 帧 / 7 落点 / 2.9s
+2026-10-10T16:02:54 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 2.8s
+2026-10-10T16:02:58 [INFO] v000019 [0度] ok: 178 帧 / 5 落点 / 4.2s
+2026-10-10T16:03:00 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 2.5s
+2026-10-10T16:03:03 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 2.3s
+2026-10-10T16:03:07 [INFO] v000038 [45度] ok: 197 帧 / 7 落点 / 4.7s
+2026-10-10T16:03:10 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 2.2s
+2026-10-10T16:03:13 [INFO] v000057 [45度] ok: 131 帧 / 7 落点 / 2.9s
+2026-10-10T16:03:15 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 2.6s
+2026-10-10T16:03:17 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.6s
+2026-10-10T16:03:21 [INFO] v000085 [45度] ok: 208 帧 / 8 落点 / 4.3s
+2026-10-10T16:03:23 [INFO] v000094 [45度] ok: 98 帧 / 4 落点 / 2.3s
+2026-10-10T16:03:28 [INFO] v000095 [90度] ok: 221 帧 / 15 落点 / 4.2s
+2026-10-10T16:03:32 [INFO] v000106 [90度] ok: 191 帧 / 9 落点 / 4.0s
+2026-10-10T16:03:35 [INFO] v000117 [90度] ok: 178 帧 / 8 落点 / 3.6s
+2026-10-10T16:03:35 [INFO] validate: 92 行, 0 非法, 0 近邻重复警告
+2026-10-10T16:03:35 [INFO] 完成 status=ok -> /participant/dual_eval/runs/pingpang-candidate-Q2lJIyOY
+SAME_TASK_FULL_GPU_EVALUATION {"task": "pingpang", "variant": "candidate", "solution": "r9_pp_roi_gap.solution:Solution", "output_dir": "/participant/dual_eval/runs/pingpang-candidate-Q2lJIyOY", "performance": {"total_frames": 2109, "infer_sec": 47.2, "infer_fps": 44.7, "avg_video_fps": 44.1, "p50_video_fps": 43.3, "p90_video_fps": 48.9}, "precision_score_75": 65.885, "speed_score_25": 22.404081632653064, "estimated_total_100": 88.28908163265307, "predictions_sha256": "408aa9a599edddc88cad836bc7696f4222989cc4fabe1e3bcbc41d91878ceb77", "gpu_peak_memory_mib": {"0": 945.0, "1": 554.0}, "gpu_active_samples": {"0": 46, "1": 42}}
+ROUND9_GAP_ROI_FINISHED
