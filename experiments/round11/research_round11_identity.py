@@ -5,8 +5,12 @@ import json, sys, hashlib
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-BASE = Path(__file__).resolve().parent
-REPO = BASE.parent / 'ChinaMobile_pingpong'
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument('--analysis-root', type=Path, required=True)
+ap.add_argument('--repo', type=Path, required=True)
+args = ap.parse_args()
+BASE, REPO = args.analysis_root, args.repo
 OUT = BASE / 'round11_small_changes'
 OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(REPO / 'participant/basketball'))

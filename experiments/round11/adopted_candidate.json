@@ -1,0 +1,104 @@
+{
+  "name": "r11_bb_scene_extra20",
+  "score": {
+    "task": "basketball",
+    "variant": "candidate",
+    "solution": "r11_bb_scene_extra20.solution:Solution",
+    "output_dir": "/participant/dual_eval/runs/basketball-candidate-3RB7JN38",
+    "performance": {
+      "total_frames": 1500,
+      "infer_sec": 26.5,
+      "infer_fps": 56.6,
+      "avg_video_fps": 56.9,
+      "p50_video_fps": 60.6,
+      "p90_video_fps": 60.6
+    },
+    "precision_score_75": 65.189,
+    "speed_score_25": 25,
+    "estimated_total_100": 90.189,
+    "score": {
+      "total_gt": 10296,
+      "total_pred": 10895,
+      "tp": 9766,
+      "fn": 530,
+      "fp": 1129,
+      "cap_fp": 0,
+      "idsw": 158,
+      "idtp": 9532,
+      "idfp": 1363,
+      "idfn": 764,
+      "idf1": 0.8996,
+      "mota": 0.8235,
+      "effect_score_75": 65.189,
+      "per_video": {
+        "\u9b54\u672fvs\u51ef\u5c14\u7279\u4eba_seg1_main": {
+          "gt": 7152,
+          "pred": 7013,
+          "tp": 6893,
+          "fn": 259,
+          "fp": 120
+        },
+        "\u9b54\u672fvs\u51ef\u5c14\u7279\u4eba_seg2_switch": {
+          "gt": 3144,
+          "pred": 3882,
+          "tp": 2873,
+          "fn": 271,
+          "fp": 1009
+        }
+      }
+    },
+    "predictions_sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
+    "gpu_peak_memory_mib": {
+      "0": 855.0,
+      "1": 1628.0
+    },
+    "gpu_active_samples": {
+      "0": 26,
+      "1": 21
+    }
+  },
+  "training": {
+    "architecture_unchanged": true,
+    "seed": 2031,
+    "learning_rate": 5e-06,
+    "additional_updates": 20,
+    "cumulative_updates": 60,
+    "selected_parameters": [
+      "features.12.0.weight",
+      "classifier.3.weight",
+      "classifier.3.bias"
+    ],
+    "parameter_drift_from_original": {
+      "features.12.0.weight": 0.0009380938718095422,
+      "classifier.3.weight": 0.005000000353902578,
+      "classifier.3.bias": 0.0037389476783573627
+    },
+    "max_cumulative_relative_tensor_drift": 0.005000000353902578,
+    "frozen_state_tensors_unchanged": 241,
+    "batch_norm_statistics_unchanged": true,
+    "baseline": {
+      "threshold": 0.0009369032643735388,
+      "non_game_correct": 201,
+      "game_correct": 1573,
+      "non_game_recall": 0.95260663507109,
+      "game_recall": 0.9899307740717432
+    },
+    "source_validation": {
+      "threshold": 0.0009228561772033554,
+      "non_game_correct": 201,
+      "game_correct": 1573,
+      "non_game_recall": 0.95260663507109,
+      "game_recall": 0.9899307740717432
+    },
+    "baseline_probability_max_error": 0.0,
+    "onnx_equivalence_verified": true,
+    "eligible_for_full_evaluation": true,
+    "onnx_sha256": "7834c4caa54e1263dfd3068b3895ff68598d6104a833de7dea704a6daf55c8ad",
+    "checkpoint_sha256": "284b6bc3191bcde2356743a92d141b6747987dc5ec89b7eefa28597f6164ee8d"
+  },
+  "backup": "/participant/small_changes_round11/backup_round10_before_round11",
+  "changed_files": [
+    "participant/basketball/participant/configs/sequence.json",
+    "participant/basketball/participant/weights/clf.onnx"
+  ]
+}

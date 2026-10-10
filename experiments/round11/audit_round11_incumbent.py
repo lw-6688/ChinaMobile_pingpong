@@ -4,7 +4,11 @@ from collections import defaultdict
 import json, sys
 import numpy as np
 
-BASE = Path(__file__).resolve().parent
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument('--analysis-root', type=Path, required=True)
+args = ap.parse_args()
+BASE = args.analysis_root
 OUT = BASE / 'round11_small_changes'
 OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(BASE.parent / 'tools'))

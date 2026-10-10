@@ -1,0 +1,1275 @@
+{
+  "created_at": "2026-10-10T16:54:06.621193+00:00",
+  "stage": "round11_bounded_scene_continuation",
+  "representative_run_rule": "slower of two complete formal repetitions; unchanged pingpang reuses verified round8 measurements",
+  "formal_repetitions": {
+    "pingpang": {
+      "complete_runs": [
+        {
+          "task": "pingpang",
+          "variant": "formal",
+          "solution": "participant.solution:Solution",
+          "output_dir": "/participant/dual_eval/runs/pingpang-formal-SzoH5jbW",
+          "performance": {
+            "total_frames": 2109,
+            "infer_sec": 35.5,
+            "infer_fps": 59.4,
+            "avg_video_fps": 58.6,
+            "p50_video_fps": 58.9,
+            "p90_video_fps": 63.0
+          },
+          "precision_score_75": 66.38,
+          "speed_score_25": 25,
+          "estimated_total_100": 91.38,
+          "score": {
+            "per_angle": {
+              "0": {
+                "tp": 17,
+                "fp": 3,
+                "fn": 4,
+                "precision": 0.85,
+                "recall": 0.8095,
+                "f1": 0.8293
+              },
+              "45": {
+                "tp": 33,
+                "fp": 6,
+                "fn": 5,
+                "precision": 0.8462,
+                "recall": 0.8684,
+                "f1": 0.8571
+              },
+              "90": {
+                "tp": 31,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.9394,
+                "f1": 0.9688
+              }
+            },
+            "overall": {
+              "tp": 81,
+              "fp": 9,
+              "fn": 11,
+              "precision": 0.9,
+              "recall": 0.8804,
+              "f1": 0.8901
+            },
+            "f1_by_angle": {
+              "0": 0.8293,
+              "45": 0.8571,
+              "90": 0.9688
+            },
+            "effect_score_75": 66.38,
+            "per_video": [
+              {
+                "tp": 5,
+                "fp": 1,
+                "fn": 1,
+                "n_pred": 6,
+                "n_gt": 6,
+                "n_ignored": 0,
+                "n_invalid_gt": 1,
+                "video_id": "v000001",
+                "angle": "0"
+              },
+              {
+                "tp": 2,
+                "fp": 1,
+                "fn": 1,
+                "n_pred": 3,
+                "n_gt": 3,
+                "n_ignored": 0,
+                "n_invalid_gt": 2,
+                "video_id": "v000010",
+                "angle": "0"
+              },
+              {
+                "tp": 5,
+                "fp": 0,
+                "fn": 1,
+                "n_pred": 5,
+                "n_gt": 6,
+                "n_ignored": 0,
+                "n_invalid_gt": 1,
+                "video_id": "v000019",
+                "angle": "0"
+              },
+              {
+                "tp": 1,
+                "fp": 1,
+                "fn": 1,
+                "n_pred": 2,
+                "n_gt": 2,
+                "n_ignored": 0,
+                "n_invalid_gt": 1,
+                "video_id": "v000028",
+                "angle": "0"
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 4,
+                "n_gt": 4,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000037",
+                "angle": "0"
+              },
+              {
+                "tp": 6,
+                "fp": 1,
+                "fn": 0,
+                "n_pred": 7,
+                "n_gt": 6,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000038",
+                "angle": "45"
+              },
+              {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 3,
+                "n_gt": 3,
+                "n_ignored": 0,
+                "n_invalid_gt": 2,
+                "video_id": "v000047",
+                "angle": "45"
+              },
+              {
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 7,
+                "n_gt": 7,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000057",
+                "angle": "45"
+              },
+              {
+                "tp": 6,
+                "fp": 0,
+                "fn": 1,
+                "n_pred": 6,
+                "n_gt": 7,
+                "n_ignored": 0,
+                "n_invalid_gt": 1,
+                "video_id": "v000066",
+                "angle": "45"
+              },
+              {
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "n_pred": 4,
+                "n_gt": 4,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000075",
+                "angle": "45"
+              },
+              {
+                "tp": 5,
+                "fp": 3,
+                "fn": 1,
+                "n_pred": 8,
+                "n_gt": 6,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000085",
+                "angle": "45"
+              },
+              {
+                "tp": 3,
+                "fp": 1,
+                "fn": 2,
+                "n_pred": 4,
+                "n_gt": 5,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000094",
+                "angle": "45"
+              },
+              {
+                "tp": 15,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 15,
+                "n_gt": 15,
+                "n_ignored": 0,
+                "n_invalid_gt": 2,
+                "video_id": "v000095",
+                "angle": "90"
+              },
+              {
+                "tp": 9,
+                "fp": 0,
+                "fn": 2,
+                "n_pred": 9,
+                "n_gt": 11,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000106",
+                "angle": "90"
+              },
+              {
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 8,
+                "n_gt": 7,
+                "n_ignored": 1,
+                "n_invalid_gt": 2,
+                "video_id": "v000117",
+                "angle": "90"
+              }
+            ]
+          },
+          "predictions_sha256": "a0cc13eaf50bf0321808b01c01b5ec2a27f1dc936682f5b956108f1f24db5713",
+          "gpu_peak_memory_mib": {
+            "0": 945.0,
+            "1": 554.0
+          },
+          "gpu_active_samples": {
+            "0": 35,
+            "1": 32
+          }
+        },
+        {
+          "task": "pingpang",
+          "variant": "repeat",
+          "solution": "participant.solution:Solution",
+          "output_dir": "/participant/dual_eval/runs/pingpang-repeat-MZ3hVfZV",
+          "performance": {
+            "total_frames": 2109,
+            "infer_sec": 32.4,
+            "infer_fps": 65.2,
+            "avg_video_fps": 64.1,
+            "p50_video_fps": 64.2,
+            "p90_video_fps": 68.7
+          },
+          "precision_score_75": 66.38,
+          "speed_score_25": 25,
+          "estimated_total_100": 91.38,
+          "score": {
+            "per_angle": {
+              "0": {
+                "tp": 17,
+                "fp": 3,
+                "fn": 4,
+                "precision": 0.85,
+                "recall": 0.8095,
+                "f1": 0.8293
+              },
+              "45": {
+                "tp": 33,
+                "fp": 6,
+                "fn": 5,
+                "precision": 0.8462,
+                "recall": 0.8684,
+                "f1": 0.8571
+              },
+              "90": {
+                "tp": 31,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.9394,
+                "f1": 0.9688
+              }
+            },
+            "overall": {
+              "tp": 81,
+              "fp": 9,
+              "fn": 11,
+              "precision": 0.9,
+              "recall": 0.8804,
+              "f1": 0.8901
+            },
+            "f1_by_angle": {
+              "0": 0.8293,
+              "45": 0.8571,
+              "90": 0.9688
+            },
+            "effect_score_75": 66.38,
+            "per_video": [
+              {
+                "tp": 5,
+                "fp": 1,
+                "fn": 1,
+                "n_pred": 6,
+                "n_gt": 6,
+                "n_ignored": 0,
+                "n_invalid_gt": 1,
+                "video_id": "v000001",
+                "angle": "0"
+              },
+              {
+                "tp": 2,
+                "fp": 1,
+                "fn": 1,
+                "n_pred": 3,
+                "n_gt": 3,
+                "n_ignored": 0,
+                "n_invalid_gt": 2,
+                "video_id": "v000010",
+                "angle": "0"
+              },
+              {
+                "tp": 5,
+                "fp": 0,
+                "fn": 1,
+                "n_pred": 5,
+                "n_gt": 6,
+                "n_ignored": 0,
+                "n_invalid_gt": 1,
+                "video_id": "v000019",
+                "angle": "0"
+              },
+              {
+                "tp": 1,
+                "fp": 1,
+                "fn": 1,
+                "n_pred": 2,
+                "n_gt": 2,
+                "n_ignored": 0,
+                "n_invalid_gt": 1,
+                "video_id": "v000028",
+                "angle": "0"
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 4,
+                "n_gt": 4,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000037",
+                "angle": "0"
+              },
+              {
+                "tp": 6,
+                "fp": 1,
+                "fn": 0,
+                "n_pred": 7,
+                "n_gt": 6,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000038",
+                "angle": "45"
+              },
+              {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 3,
+                "n_gt": 3,
+                "n_ignored": 0,
+                "n_invalid_gt": 2,
+                "video_id": "v000047",
+                "angle": "45"
+              },
+              {
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 7,
+                "n_gt": 7,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000057",
+                "angle": "45"
+              },
+              {
+                "tp": 6,
+                "fp": 0,
+                "fn": 1,
+                "n_pred": 6,
+                "n_gt": 7,
+                "n_ignored": 0,
+                "n_invalid_gt": 1,
+                "video_id": "v000066",
+                "angle": "45"
+              },
+              {
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "n_pred": 4,
+                "n_gt": 4,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000075",
+                "angle": "45"
+              },
+              {
+                "tp": 5,
+                "fp": 3,
+                "fn": 1,
+                "n_pred": 8,
+                "n_gt": 6,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000085",
+                "angle": "45"
+              },
+              {
+                "tp": 3,
+                "fp": 1,
+                "fn": 2,
+                "n_pred": 4,
+                "n_gt": 5,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000094",
+                "angle": "45"
+              },
+              {
+                "tp": 15,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 15,
+                "n_gt": 15,
+                "n_ignored": 0,
+                "n_invalid_gt": 2,
+                "video_id": "v000095",
+                "angle": "90"
+              },
+              {
+                "tp": 9,
+                "fp": 0,
+                "fn": 2,
+                "n_pred": 9,
+                "n_gt": 11,
+                "n_ignored": 0,
+                "n_invalid_gt": 0,
+                "video_id": "v000106",
+                "angle": "90"
+              },
+              {
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "n_pred": 8,
+                "n_gt": 7,
+                "n_ignored": 1,
+                "n_invalid_gt": 2,
+                "video_id": "v000117",
+                "angle": "90"
+              }
+            ]
+          },
+          "predictions_sha256": "a0cc13eaf50bf0321808b01c01b5ec2a27f1dc936682f5b956108f1f24db5713",
+          "gpu_peak_memory_mib": {
+            "0": 945.0,
+            "1": 554.0
+          },
+          "gpu_active_samples": {
+            "0": 34,
+            "1": 31
+          }
+        }
+      ],
+      "predictions_identical": true,
+      "selected_run": {
+        "task": "pingpang",
+        "variant": "formal",
+        "solution": "participant.solution:Solution",
+        "output_dir": "/participant/dual_eval/runs/pingpang-formal-SzoH5jbW",
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 35.5,
+          "infer_fps": 59.4,
+          "avg_video_fps": 58.6,
+          "p50_video_fps": 58.9,
+          "p90_video_fps": 63.0
+        },
+        "precision_score_75": 66.38,
+        "speed_score_25": 25,
+        "estimated_total_100": 91.38,
+        "score": {
+          "per_angle": {
+            "0": {
+              "tp": 17,
+              "fp": 3,
+              "fn": 4,
+              "precision": 0.85,
+              "recall": 0.8095,
+              "f1": 0.8293
+            },
+            "45": {
+              "tp": 33,
+              "fp": 6,
+              "fn": 5,
+              "precision": 0.8462,
+              "recall": 0.8684,
+              "f1": 0.8571
+            },
+            "90": {
+              "tp": 31,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9394,
+              "f1": 0.9688
+            }
+          },
+          "overall": {
+            "tp": 81,
+            "fp": 9,
+            "fn": 11,
+            "precision": 0.9,
+            "recall": 0.8804,
+            "f1": 0.8901
+          },
+          "f1_by_angle": {
+            "0": 0.8293,
+            "45": 0.8571,
+            "90": 0.9688
+          },
+          "effect_score_75": 66.38,
+          "per_video": [
+            {
+              "tp": 5,
+              "fp": 1,
+              "fn": 1,
+              "n_pred": 6,
+              "n_gt": 6,
+              "n_ignored": 0,
+              "n_invalid_gt": 1,
+              "video_id": "v000001",
+              "angle": "0"
+            },
+            {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "n_pred": 3,
+              "n_gt": 3,
+              "n_ignored": 0,
+              "n_invalid_gt": 2,
+              "video_id": "v000010",
+              "angle": "0"
+            },
+            {
+              "tp": 5,
+              "fp": 0,
+              "fn": 1,
+              "n_pred": 5,
+              "n_gt": 6,
+              "n_ignored": 0,
+              "n_invalid_gt": 1,
+              "video_id": "v000019",
+              "angle": "0"
+            },
+            {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1,
+              "n_pred": 2,
+              "n_gt": 2,
+              "n_ignored": 0,
+              "n_invalid_gt": 1,
+              "video_id": "v000028",
+              "angle": "0"
+            },
+            {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n_pred": 4,
+              "n_gt": 4,
+              "n_ignored": 0,
+              "n_invalid_gt": 0,
+              "video_id": "v000037",
+              "angle": "0"
+            },
+            {
+              "tp": 6,
+              "fp": 1,
+              "fn": 0,
+              "n_pred": 7,
+              "n_gt": 6,
+              "n_ignored": 0,
+              "n_invalid_gt": 0,
+              "video_id": "v000038",
+              "angle": "45"
+            },
+            {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "n_pred": 3,
+              "n_gt": 3,
+              "n_ignored": 0,
+              "n_invalid_gt": 2,
+              "video_id": "v000047",
+              "angle": "45"
+            },
+            {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "n_pred": 7,
+              "n_gt": 7,
+              "n_ignored": 0,
+              "n_invalid_gt": 0,
+              "video_id": "v000057",
+              "angle": "45"
+            },
+            {
+              "tp": 6,
+              "fp": 0,
+              "fn": 1,
+              "n_pred": 6,
+              "n_gt": 7,
+              "n_ignored": 0,
+              "n_invalid_gt": 1,
+              "video_id": "v000066",
+              "angle": "45"
+            },
+            {
+              "tp": 3,
+              "fp": 1,
+              "fn": 1,
+              "n_pred": 4,
+              "n_gt": 4,
+              "n_ignored": 0,
+              "n_invalid_gt": 0,
+              "video_id": "v000075",
+              "angle": "45"
+            },
+            {
+              "tp": 5,
+              "fp": 3,
+              "fn": 1,
+              "n_pred": 8,
+              "n_gt": 6,
+              "n_ignored": 0,
+              "n_invalid_gt": 0,
+              "video_id": "v000085",
+              "angle": "45"
+            },
+            {
+              "tp": 3,
+              "fp": 1,
+              "fn": 2,
+              "n_pred": 4,
+              "n_gt": 5,
+              "n_ignored": 0,
+              "n_invalid_gt": 0,
+              "video_id": "v000094",
+              "angle": "45"
+            },
+            {
+              "tp": 15,
+              "fp": 0,
+              "fn": 0,
+              "n_pred": 15,
+              "n_gt": 15,
+              "n_ignored": 0,
+              "n_invalid_gt": 2,
+              "video_id": "v000095",
+              "angle": "90"
+            },
+            {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "n_pred": 9,
+              "n_gt": 11,
+              "n_ignored": 0,
+              "n_invalid_gt": 0,
+              "video_id": "v000106",
+              "angle": "90"
+            },
+            {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "n_pred": 8,
+              "n_gt": 7,
+              "n_ignored": 1,
+              "n_invalid_gt": 2,
+              "video_id": "v000117",
+              "angle": "90"
+            }
+          ]
+        },
+        "predictions_sha256": "a0cc13eaf50bf0321808b01c01b5ec2a27f1dc936682f5b956108f1f24db5713",
+        "gpu_peak_memory_mib": {
+          "0": 945.0,
+          "1": 554.0
+        },
+        "gpu_active_samples": {
+          "0": 35,
+          "1": 32
+        }
+      }
+    },
+    "basketball": {
+      "complete_runs": [
+        {
+          "task": "basketball",
+          "variant": "formal",
+          "solution": "participant.solution:Solution",
+          "output_dir": "/participant/dual_eval/runs/basketball-formal-ANYekaeT",
+          "performance": {
+            "total_frames": 1500,
+            "infer_sec": 21.5,
+            "infer_fps": 69.7,
+            "avg_video_fps": 69.7,
+            "p50_video_fps": 71.2,
+            "p90_video_fps": 71.2
+          },
+          "precision_score_75": 65.189,
+          "speed_score_25": 25,
+          "estimated_total_100": 90.189,
+          "score": {
+            "total_gt": 10296,
+            "total_pred": 10895,
+            "tp": 9766,
+            "fn": 530,
+            "fp": 1129,
+            "cap_fp": 0,
+            "idsw": 158,
+            "idtp": 9532,
+            "idfp": 1363,
+            "idfn": 764,
+            "idf1": 0.8996,
+            "mota": 0.8235,
+            "effect_score_75": 65.189,
+            "per_video": {
+              "魔术vs凯尔特人_seg1_main": {
+                "gt": 7152,
+                "pred": 7013,
+                "tp": 6893,
+                "fn": 259,
+                "fp": 120
+              },
+              "魔术vs凯尔特人_seg2_switch": {
+                "gt": 3144,
+                "pred": 3882,
+                "tp": 2873,
+                "fn": 271,
+                "fp": 1009
+              }
+            }
+          },
+          "predictions_sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
+          "gpu_peak_memory_mib": {
+            "0": 855.0,
+            "1": 1638.0
+          },
+          "gpu_active_samples": {
+            "0": 20,
+            "1": 18
+          }
+        },
+        {
+          "task": "basketball",
+          "variant": "repeat",
+          "solution": "participant.solution:Solution",
+          "output_dir": "/participant/dual_eval/runs/basketball-repeat-dmoBSsBN",
+          "performance": {
+            "total_frames": 1500,
+            "infer_sec": 27.0,
+            "infer_fps": 55.5,
+            "avg_video_fps": 55.9,
+            "p50_video_fps": 60.2,
+            "p90_video_fps": 60.2
+          },
+          "precision_score_75": 65.189,
+          "speed_score_25": 25,
+          "estimated_total_100": 90.189,
+          "score": {
+            "total_gt": 10296,
+            "total_pred": 10895,
+            "tp": 9766,
+            "fn": 530,
+            "fp": 1129,
+            "cap_fp": 0,
+            "idsw": 158,
+            "idtp": 9532,
+            "idfp": 1363,
+            "idfn": 764,
+            "idf1": 0.8996,
+            "mota": 0.8235,
+            "effect_score_75": 65.189,
+            "per_video": {
+              "魔术vs凯尔特人_seg1_main": {
+                "gt": 7152,
+                "pred": 7013,
+                "tp": 6893,
+                "fn": 259,
+                "fp": 120
+              },
+              "魔术vs凯尔特人_seg2_switch": {
+                "gt": 3144,
+                "pred": 3882,
+                "tp": 2873,
+                "fn": 271,
+                "fp": 1009
+              }
+            }
+          },
+          "predictions_sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
+          "gpu_peak_memory_mib": {
+            "0": 855.0,
+            "1": 714.0
+          },
+          "gpu_active_samples": {
+            "0": 24,
+            "1": 22
+          }
+        }
+      ],
+      "predictions_identical": true,
+      "selected_run": {
+        "task": "basketball",
+        "variant": "repeat",
+        "solution": "participant.solution:Solution",
+        "output_dir": "/participant/dual_eval/runs/basketball-repeat-dmoBSsBN",
+        "performance": {
+          "total_frames": 1500,
+          "infer_sec": 27.0,
+          "infer_fps": 55.5,
+          "avg_video_fps": 55.9,
+          "p50_video_fps": 60.2,
+          "p90_video_fps": 60.2
+        },
+        "precision_score_75": 65.189,
+        "speed_score_25": 25,
+        "estimated_total_100": 90.189,
+        "score": {
+          "total_gt": 10296,
+          "total_pred": 10895,
+          "tp": 9766,
+          "fn": 530,
+          "fp": 1129,
+          "cap_fp": 0,
+          "idsw": 158,
+          "idtp": 9532,
+          "idfp": 1363,
+          "idfn": 764,
+          "idf1": 0.8996,
+          "mota": 0.8235,
+          "effect_score_75": 65.189,
+          "per_video": {
+            "魔术vs凯尔特人_seg1_main": {
+              "gt": 7152,
+              "pred": 7013,
+              "tp": 6893,
+              "fn": 259,
+              "fp": 120
+            },
+            "魔术vs凯尔特人_seg2_switch": {
+              "gt": 3144,
+              "pred": 3882,
+              "tp": 2873,
+              "fn": 271,
+              "fp": 1009
+            }
+          }
+        },
+        "predictions_sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
+        "gpu_peak_memory_mib": {
+          "0": 855.0,
+          "1": 714.0
+        },
+        "gpu_active_samples": {
+          "0": 24,
+          "1": 22
+        }
+      }
+    }
+  },
+  "results": {
+    "pingpang": {
+      "run_dir": "/participant/dual_eval/runs/pingpang-formal-SzoH5jbW",
+      "performance": {
+        "total_frames": 2109,
+        "infer_sec": 35.5,
+        "infer_fps": 59.4,
+        "avg_video_fps": 58.6,
+        "p50_video_fps": 58.9,
+        "p90_video_fps": 63.0
+      },
+      "score": {
+        "per_angle": {
+          "0": {
+            "tp": 17,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.85,
+            "recall": 0.8095,
+            "f1": 0.8293
+          },
+          "45": {
+            "tp": 33,
+            "fp": 6,
+            "fn": 5,
+            "precision": 0.8462,
+            "recall": 0.8684,
+            "f1": 0.8571
+          },
+          "90": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.9394,
+            "f1": 0.9688
+          }
+        },
+        "overall": {
+          "tp": 81,
+          "fp": 9,
+          "fn": 11,
+          "precision": 0.9,
+          "recall": 0.8804,
+          "f1": 0.8901
+        },
+        "f1_by_angle": {
+          "0": 0.8293,
+          "45": 0.8571,
+          "90": 0.9688
+        },
+        "effect_score_75": 66.38,
+        "per_video": [
+          {
+            "tp": 5,
+            "fp": 1,
+            "fn": 1,
+            "n_pred": 6,
+            "n_gt": 6,
+            "n_ignored": 0,
+            "n_invalid_gt": 1,
+            "video_id": "v000001",
+            "angle": "0"
+          },
+          {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "n_pred": 3,
+            "n_gt": 3,
+            "n_ignored": 0,
+            "n_invalid_gt": 2,
+            "video_id": "v000010",
+            "angle": "0"
+          },
+          {
+            "tp": 5,
+            "fp": 0,
+            "fn": 1,
+            "n_pred": 5,
+            "n_gt": 6,
+            "n_ignored": 0,
+            "n_invalid_gt": 1,
+            "video_id": "v000019",
+            "angle": "0"
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "n_pred": 2,
+            "n_gt": 2,
+            "n_ignored": 0,
+            "n_invalid_gt": 1,
+            "video_id": "v000028",
+            "angle": "0"
+          },
+          {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "n_pred": 4,
+            "n_gt": 4,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000037",
+            "angle": "0"
+          },
+          {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "n_pred": 7,
+            "n_gt": 6,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000038",
+            "angle": "45"
+          },
+          {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "n_pred": 3,
+            "n_gt": 3,
+            "n_ignored": 0,
+            "n_invalid_gt": 2,
+            "video_id": "v000047",
+            "angle": "45"
+          },
+          {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "n_pred": 7,
+            "n_gt": 7,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000057",
+            "angle": "45"
+          },
+          {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "n_pred": 6,
+            "n_gt": 7,
+            "n_ignored": 0,
+            "n_invalid_gt": 1,
+            "video_id": "v000066",
+            "angle": "45"
+          },
+          {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "n_pred": 4,
+            "n_gt": 4,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000075",
+            "angle": "45"
+          },
+          {
+            "tp": 5,
+            "fp": 3,
+            "fn": 1,
+            "n_pred": 8,
+            "n_gt": 6,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000085",
+            "angle": "45"
+          },
+          {
+            "tp": 3,
+            "fp": 1,
+            "fn": 2,
+            "n_pred": 4,
+            "n_gt": 5,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000094",
+            "angle": "45"
+          },
+          {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "n_pred": 15,
+            "n_gt": 15,
+            "n_ignored": 0,
+            "n_invalid_gt": 2,
+            "video_id": "v000095",
+            "angle": "90"
+          },
+          {
+            "tp": 9,
+            "fp": 0,
+            "fn": 2,
+            "n_pred": 9,
+            "n_gt": 11,
+            "n_ignored": 0,
+            "n_invalid_gt": 0,
+            "video_id": "v000106",
+            "angle": "90"
+          },
+          {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "n_pred": 8,
+            "n_gt": 7,
+            "n_ignored": 1,
+            "n_invalid_gt": 2,
+            "video_id": "v000117",
+            "angle": "90"
+          }
+        ]
+      },
+      "precision_score_75": 66.38,
+      "speed_score_25": 25,
+      "estimated_total_100": 91.38,
+      "solution_info": {
+        "gpu_execution": "original_gpu0_reflection_gpu1_parallel",
+        "backend": "tensorrt_cached",
+        "landing_method": "source_calibrated_quadratic_flight_rescue",
+        "runtime": "persistent_buffers",
+        "table_filter": true,
+        "ball_fusion": "reliable_middle_with_original_and_reflected_gap_votes"
+      }
+    },
+    "basketball": {
+      "run_dir": "/participant/dual_eval/runs/basketball-repeat-dmoBSsBN",
+      "performance": {
+        "total_frames": 1500,
+        "infer_sec": 27.0,
+        "infer_fps": 55.5,
+        "avg_video_fps": 55.9,
+        "p50_video_fps": 60.2,
+        "p90_video_fps": 60.2
+      },
+      "score": {
+        "total_gt": 10296,
+        "total_pred": 10895,
+        "tp": 9766,
+        "fn": 530,
+        "fp": 1129,
+        "cap_fp": 0,
+        "idsw": 158,
+        "idtp": 9532,
+        "idfp": 1363,
+        "idfn": 764,
+        "idf1": 0.8996,
+        "mota": 0.8235,
+        "effect_score_75": 65.189,
+        "per_video": {
+          "魔术vs凯尔特人_seg1_main": {
+            "gt": 7152,
+            "pred": 7013,
+            "tp": 6893,
+            "fn": 259,
+            "fp": 120
+          },
+          "魔术vs凯尔特人_seg2_switch": {
+            "gt": 3144,
+            "pred": 3882,
+            "tp": 2873,
+            "fn": 271,
+            "fp": 1009
+          }
+        }
+      },
+      "precision_score_75": 65.189,
+      "speed_score_25": 25,
+      "estimated_total_100": 90.189,
+      "solution_info": {
+        "backend": "tensorrt_cached",
+        "classifier": true,
+        "association": "robust_visual_prototype_active_time_stitch",
+        "scene_threshold_source": "held_out_training_games",
+        "scene_inference": "every_frame_original_and_horizontal_flip_mean",
+        "appearance_stride": 2,
+        "appearance_model": "resnet18_192_half",
+        "appearance_device": "cuda:1",
+        "detector_device": "cuda:0",
+        "gpu_execution": "two_gpu_cross_frame_pipeline"
+      }
+    }
+  },
+  "training": {
+    "architecture_unchanged": true,
+    "seed": 2031,
+    "learning_rate": 5e-06,
+    "additional_updates": 20,
+    "cumulative_updates": 60,
+    "selected_parameters": [
+      "features.12.0.weight",
+      "classifier.3.weight",
+      "classifier.3.bias"
+    ],
+    "parameter_drift_from_original": {
+      "features.12.0.weight": 0.0009380938718095422,
+      "classifier.3.weight": 0.005000000353902578,
+      "classifier.3.bias": 0.0037389476783573627
+    },
+    "max_cumulative_relative_tensor_drift": 0.005000000353902578,
+    "frozen_state_tensors_unchanged": 241,
+    "batch_norm_statistics_unchanged": true,
+    "baseline": {
+      "threshold": 0.0009369032643735388,
+      "non_game_correct": 201,
+      "game_correct": 1573,
+      "non_game_recall": 0.95260663507109,
+      "game_recall": 0.9899307740717432
+    },
+    "source_validation": {
+      "threshold": 0.0009228561772033554,
+      "non_game_correct": 201,
+      "game_correct": 1573,
+      "non_game_recall": 0.95260663507109,
+      "game_recall": 0.9899307740717432
+    },
+    "baseline_probability_max_error": 0.0,
+    "onnx_equivalence_verified": true,
+    "eligible_for_full_evaluation": true,
+    "onnx_sha256": "7834c4caa54e1263dfd3068b3895ff68598d6104a833de7dea704a6daf55c8ad",
+    "checkpoint_sha256": "284b6bc3191bcde2356743a92d141b6747987dc5ec89b7eefa28597f6164ee8d"
+  },
+  "adopted_candidate": "r11_bb_scene_extra20",
+  "original_model_anchor_retained": true,
+  "files": {
+    "participant/pingpang/participant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "participant/pingpang/participant/ball_detector.py": "a5930cf78b16ead446b7c0c6dae2377c9b807274f7f202e24cec434278dac1b6",
+    "participant/pingpang/participant/ball_vote_detector.py": "09b36f1dc359d8e4caa9bae92e7d7b6b43921780ec840d023021ab1fe01c87f2",
+    "participant/pingpang/participant/ballistic_contact_events.py": "5315058b1d16f93a89cdd45c966e2c40d49fdb3bd5213b5e6e1a5592b3af2cac",
+    "participant/pingpang/participant/base_solution.py": "b62654aeb39d96c63ee237cc9fba342d060530066fd5c3512909f5a0689b6dc3",
+    "participant/pingpang/participant/configs/contact.json": "6b2f9af9953f60740a16417bc2c35a7041a8ba5d85384257dccebe7f4d4c38f2",
+    "participant/pingpang/participant/configs/table.json": "19969a11098c0bb0ef1fa234ce00896d48cdf64593be4778f2493f6a7445f834",
+    "participant/pingpang/participant/contact_motion_events.py": "24d50e09f9538140de54b75cf2239c5a4338b1df1d2d31429ddea30a70dfe309",
+    "participant/pingpang/participant/dual_ball_vote_detector.py": "1e39cfc95e8f4f9f86d8200e82d0351ab5e1d7973bbf8a8f9580cb7efc7f8bd2",
+    "participant/pingpang/participant/flip_ball_vote_detector.py": "7021e0d3b15639c69df6af5b0e7f48646c91d1a5b52fdfba7e9cf7bcfb058f3e",
+    "participant/pingpang/participant/landing_events.py": "25da24a61e889c63c32c1d4d4bcdda71ece37ebfa886e0c3755c038d04d9cadd",
+    "participant/pingpang/participant/runtime.py": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+    "participant/pingpang/participant/solution.py": "4bdc000d2b05d73214b26150462a5c0c0f89a822be9bac846e8185cb5472b21a",
+    "participant/pingpang/participant/table_box_decoder.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+    "participant/pingpang/participant/table_locator.py": "8af217b09c150a819c67361e95a52d2a92ca341ee6c43985d693d21563f4afb7",
+    "participant/pingpang/participant/weights/ball.onnx": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+    "participant/pingpang/participant/weights/table.onnx": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+    "participant/basketball/participant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "participant/basketball/participant/base_solution.py": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
+    "participant/basketball/participant/baseline.py": "8ae49a3577b8944a305b63cb8f04e213bc9cf8d3d622472ca72197709b0cb9b9",
+    "participant/basketball/participant/configs/detector.json": "bcd0fabf1954d56eb39964e1bd3361b710442a574f40364ca0fb331589a0781d",
+    "participant/basketball/participant/configs/sequence.json": "736f4e743c566adebce92cd0ffc55b67f7758d7ec1ff048fc551f9b313a40a5f",
+    "participant/basketball/participant/half_reid_encoder.py": "7e37c538450e7e208a66d463ff58c702c96bcab92167148e5900314c457d59ce",
+    "participant/basketball/participant/online_appearance_tracker.py": "955601d48e6558ee0d2014c23bac7e66432a5922ee30dffc7323939928a7ebcd",
+    "participant/basketball/participant/player_detector.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+    "participant/basketball/participant/reid_encoder.py": "e248919f4a760e570e80ee8349f5ddb00e7b48f47634cbfb395fbed8c3745c9e",
+    "participant/basketball/participant/robust_sequence_tracker.py": "90e5a010dfb4705d5f7992399a70e19db2fa7467c465fe8bd2a01bf47d1afb00",
+    "participant/basketball/participant/runtime.py": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+    "participant/basketball/participant/scene_sequence_tracker.py": "742741a7ce1094d7d23d50314c2642b12b59fc7515f8a92f7702e4e2bbb4bb50",
+    "participant/basketball/participant/sequence_tracker.py": "73303279eda9eca22f8ebaa5d1982869c2d641aba791ed93186195c940f95949",
+    "participant/basketball/participant/single_gpu_solution.py": "6bc122b9df2f6c3714e14973ac6eaa4342c9fa030d8ee76be74582267f033956",
+    "participant/basketball/participant/solution.py": "4eb1d879d5146efa8800d8803327fcb8f05a8d69f4161431c3e9ecb1e77978a7",
+    "participant/basketball/participant/tracker.py": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
+    "participant/basketball/participant/weights/README.md": "92a78a9475201e8e5d37a55b225832c3d09c788ff0e2b91ce68cf4450254f6ce",
+    "participant/basketball/participant/weights/clf.onnx": "7834c4caa54e1263dfd3068b3895ff68598d6104a833de7dea704a6daf55c8ad",
+    "participant/basketball/participant/weights/player.onnx": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+    "participant/basketball/participant/weights/reid.onnx": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+    "participant/basketball/participant/weights/reid_half.onnx": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b"
+  },
+  "changed_files": [
+    "participant/basketball/participant/configs/sequence.json",
+    "participant/basketball/participant/weights/clf.onnx"
+  ],
+  "submission_type": "participant code and weights patch; not a platform submission",
+  "actual_two_gpu_compute": [
+    1240,
+    1240
+  ],
+  "archive_sha256": "d441a9c228a88e9e07bcf28c4cea5e88e641d4e287a9af3f32ea9fa7cece1b42",
+  "archive_bytes": 51691968
+}

@@ -4,8 +4,12 @@ import json, time
 import cv2, numpy as np
 import onnxruntime as ort
 
-BASE = Path(__file__).resolve().parent
-REPO = BASE.parent / 'ChinaMobile_pingpong'
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument('--analysis-root', type=Path, required=True)
+ap.add_argument('--repo', type=Path, required=True)
+args = ap.parse_args()
+BASE, REPO = args.analysis_root, args.repo
 OUT = BASE / 'round11_small_changes'
 OUT.mkdir(exist_ok=True)
 DATA = BASE.parent / 'tools/bb/clf_data'

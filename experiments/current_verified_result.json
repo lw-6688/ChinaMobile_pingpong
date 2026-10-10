@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-10-10T16:26:39.849062+00:00",
-  "stage": "round10_bounded_scene_fine_tuning",
+  "created_at": "2026-10-10T16:54:06.621193+00:00",
+  "stage": "round11_bounded_scene_continuation",
   "representative_run_rule": "slower of two complete formal repetitions; unchanged pingpang reuses verified round8 measurements",
   "formal_repetitions": {
     "pingpang": {
@@ -719,32 +719,32 @@
           "task": "basketball",
           "variant": "formal",
           "solution": "participant.solution:Solution",
-          "output_dir": "/participant/dual_eval/runs/basketball-formal-X5mwJ0iu",
+          "output_dir": "/participant/dual_eval/runs/basketball-formal-ANYekaeT",
           "performance": {
             "total_frames": 1500,
-            "infer_sec": 22.4,
-            "infer_fps": 67.0,
-            "avg_video_fps": 67.3,
-            "p50_video_fps": 71.5,
-            "p90_video_fps": 71.5
+            "infer_sec": 21.5,
+            "infer_fps": 69.7,
+            "avg_video_fps": 69.7,
+            "p50_video_fps": 71.2,
+            "p90_video_fps": 71.2
           },
-          "precision_score_75": 65.141,
+          "precision_score_75": 65.189,
           "speed_score_25": 25,
-          "estimated_total_100": 90.141,
+          "estimated_total_100": 90.189,
           "score": {
             "total_gt": 10296,
-            "total_pred": 10905,
+            "total_pred": 10895,
             "tp": 9766,
             "fn": 530,
-            "fp": 1139,
+            "fp": 1129,
             "cap_fp": 0,
             "idsw": 158,
             "idtp": 9532,
-            "idfp": 1373,
+            "idfp": 1363,
             "idfn": 764,
-            "idf1": 0.8992,
-            "mota": 0.8226,
-            "effect_score_75": 65.141,
+            "idf1": 0.8996,
+            "mota": 0.8235,
+            "effect_score_75": 65.189,
             "per_video": {
               "魔术vs凯尔特人_seg1_main": {
                 "gt": 7152,
@@ -755,71 +755,14 @@
               },
               "魔术vs凯尔特人_seg2_switch": {
                 "gt": 3144,
-                "pred": 3892,
+                "pred": 3882,
                 "tp": 2873,
                 "fn": 271,
-                "fp": 1019
+                "fp": 1009
               }
             }
           },
-          "predictions_sha256": "7034f29b882c1a25f3338aec104249e5d1be5ecb192c6a9088cea3a9f5aaf5ce",
-          "gpu_peak_memory_mib": {
-            "0": 855.0,
-            "1": 1082.0
-          },
-          "gpu_active_samples": {
-            "0": 21,
-            "1": 19
-          }
-        },
-        {
-          "task": "basketball",
-          "variant": "repeat",
-          "solution": "participant.solution:Solution",
-          "output_dir": "/participant/dual_eval/runs/basketball-repeat-7ORRhAy2",
-          "performance": {
-            "total_frames": 1500,
-            "infer_sec": 22.9,
-            "infer_fps": 65.6,
-            "avg_video_fps": 65.6,
-            "p50_video_fps": 66.0,
-            "p90_video_fps": 66.0
-          },
-          "precision_score_75": 65.141,
-          "speed_score_25": 25,
-          "estimated_total_100": 90.141,
-          "score": {
-            "total_gt": 10296,
-            "total_pred": 10905,
-            "tp": 9766,
-            "fn": 530,
-            "fp": 1139,
-            "cap_fp": 0,
-            "idsw": 158,
-            "idtp": 9532,
-            "idfp": 1373,
-            "idfn": 764,
-            "idf1": 0.8992,
-            "mota": 0.8226,
-            "effect_score_75": 65.141,
-            "per_video": {
-              "魔术vs凯尔特人_seg1_main": {
-                "gt": 7152,
-                "pred": 7013,
-                "tp": 6893,
-                "fn": 259,
-                "fp": 120
-              },
-              "魔术vs凯尔特人_seg2_switch": {
-                "gt": 3144,
-                "pred": 3892,
-                "tp": 2873,
-                "fn": 271,
-                "fp": 1019
-              }
-            }
-          },
-          "predictions_sha256": "7034f29b882c1a25f3338aec104249e5d1be5ecb192c6a9088cea3a9f5aaf5ce",
+          "predictions_sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
           "gpu_peak_memory_mib": {
             "0": 855.0,
             "1": 1638.0
@@ -828,6 +771,63 @@
             "0": 20,
             "1": 18
           }
+        },
+        {
+          "task": "basketball",
+          "variant": "repeat",
+          "solution": "participant.solution:Solution",
+          "output_dir": "/participant/dual_eval/runs/basketball-repeat-dmoBSsBN",
+          "performance": {
+            "total_frames": 1500,
+            "infer_sec": 27.0,
+            "infer_fps": 55.5,
+            "avg_video_fps": 55.9,
+            "p50_video_fps": 60.2,
+            "p90_video_fps": 60.2
+          },
+          "precision_score_75": 65.189,
+          "speed_score_25": 25,
+          "estimated_total_100": 90.189,
+          "score": {
+            "total_gt": 10296,
+            "total_pred": 10895,
+            "tp": 9766,
+            "fn": 530,
+            "fp": 1129,
+            "cap_fp": 0,
+            "idsw": 158,
+            "idtp": 9532,
+            "idfp": 1363,
+            "idfn": 764,
+            "idf1": 0.8996,
+            "mota": 0.8235,
+            "effect_score_75": 65.189,
+            "per_video": {
+              "魔术vs凯尔特人_seg1_main": {
+                "gt": 7152,
+                "pred": 7013,
+                "tp": 6893,
+                "fn": 259,
+                "fp": 120
+              },
+              "魔术vs凯尔特人_seg2_switch": {
+                "gt": 3144,
+                "pred": 3882,
+                "tp": 2873,
+                "fn": 271,
+                "fp": 1009
+              }
+            }
+          },
+          "predictions_sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
+          "gpu_peak_memory_mib": {
+            "0": 855.0,
+            "1": 714.0
+          },
+          "gpu_active_samples": {
+            "0": 24,
+            "1": 22
+          }
         }
       ],
       "predictions_identical": true,
@@ -835,32 +835,32 @@
         "task": "basketball",
         "variant": "repeat",
         "solution": "participant.solution:Solution",
-        "output_dir": "/participant/dual_eval/runs/basketball-repeat-7ORRhAy2",
+        "output_dir": "/participant/dual_eval/runs/basketball-repeat-dmoBSsBN",
         "performance": {
           "total_frames": 1500,
-          "infer_sec": 22.9,
-          "infer_fps": 65.6,
-          "avg_video_fps": 65.6,
-          "p50_video_fps": 66.0,
-          "p90_video_fps": 66.0
+          "infer_sec": 27.0,
+          "infer_fps": 55.5,
+          "avg_video_fps": 55.9,
+          "p50_video_fps": 60.2,
+          "p90_video_fps": 60.2
         },
-        "precision_score_75": 65.141,
+        "precision_score_75": 65.189,
         "speed_score_25": 25,
-        "estimated_total_100": 90.141,
+        "estimated_total_100": 90.189,
         "score": {
           "total_gt": 10296,
-          "total_pred": 10905,
+          "total_pred": 10895,
           "tp": 9766,
           "fn": 530,
-          "fp": 1139,
+          "fp": 1129,
           "cap_fp": 0,
           "idsw": 158,
           "idtp": 9532,
-          "idfp": 1373,
+          "idfp": 1363,
           "idfn": 764,
-          "idf1": 0.8992,
-          "mota": 0.8226,
-          "effect_score_75": 65.141,
+          "idf1": 0.8996,
+          "mota": 0.8235,
+          "effect_score_75": 65.189,
           "per_video": {
             "魔术vs凯尔特人_seg1_main": {
               "gt": 7152,
@@ -871,21 +871,21 @@
             },
             "魔术vs凯尔特人_seg2_switch": {
               "gt": 3144,
-              "pred": 3892,
+              "pred": 3882,
               "tp": 2873,
               "fn": 271,
-              "fp": 1019
+              "fp": 1009
             }
           }
         },
-        "predictions_sha256": "7034f29b882c1a25f3338aec104249e5d1be5ecb192c6a9088cea3a9f5aaf5ce",
+        "predictions_sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
         "gpu_peak_memory_mib": {
           "0": 855.0,
-          "1": 1638.0
+          "1": 714.0
         },
         "gpu_active_samples": {
-          "0": 20,
-          "1": 18
+          "0": 24,
+          "1": 22
         }
       }
     }
@@ -1123,29 +1123,29 @@
       }
     },
     "basketball": {
-      "run_dir": "/participant/dual_eval/runs/basketball-repeat-7ORRhAy2",
+      "run_dir": "/participant/dual_eval/runs/basketball-repeat-dmoBSsBN",
       "performance": {
         "total_frames": 1500,
-        "infer_sec": 22.9,
-        "infer_fps": 65.6,
-        "avg_video_fps": 65.6,
-        "p50_video_fps": 66.0,
-        "p90_video_fps": 66.0
+        "infer_sec": 27.0,
+        "infer_fps": 55.5,
+        "avg_video_fps": 55.9,
+        "p50_video_fps": 60.2,
+        "p90_video_fps": 60.2
       },
       "score": {
         "total_gt": 10296,
-        "total_pred": 10905,
+        "total_pred": 10895,
         "tp": 9766,
         "fn": 530,
-        "fp": 1139,
+        "fp": 1129,
         "cap_fp": 0,
         "idsw": 158,
         "idtp": 9532,
-        "idfp": 1373,
+        "idfp": 1363,
         "idfn": 764,
-        "idf1": 0.8992,
-        "mota": 0.8226,
-        "effect_score_75": 65.141,
+        "idf1": 0.8996,
+        "mota": 0.8235,
+        "effect_score_75": 65.189,
         "per_video": {
           "魔术vs凯尔特人_seg1_main": {
             "gt": 7152,
@@ -1156,16 +1156,16 @@
           },
           "魔术vs凯尔特人_seg2_switch": {
             "gt": 3144,
-            "pred": 3892,
+            "pred": 3882,
             "tp": 2873,
             "fn": 271,
-            "fp": 1019
+            "fp": 1009
           }
         }
       },
-      "precision_score_75": 65.141,
+      "precision_score_75": 65.189,
       "speed_score_25": 25,
-      "estimated_total_100": 90.141,
+      "estimated_total_100": 90.189,
       "solution_info": {
         "backend": "tensorrt_cached",
         "classifier": true,
@@ -1181,46 +1181,46 @@
     }
   },
   "training": {
-    "source": "8400 official training frames; 1800 validation frames from six disjoint games; public unused",
     "architecture_unchanged": true,
-    "learning_rate": 1e-05,
-    "updates": 40,
+    "seed": 2031,
+    "learning_rate": 5e-06,
+    "additional_updates": 20,
+    "cumulative_updates": 60,
     "selected_parameters": [
       "features.12.0.weight",
       "classifier.3.weight",
       "classifier.3.bias"
     ],
-    "selected_parameter_count": 57346,
-    "total_parameter_count": 1519906,
-    "max_relative_tensor_drift": 0.005000000819563866,
-    "parameter_drift": {
-      "features.12.0.weight": 0.0008391157607547939,
-      "classifier.3.weight": 0.004999999888241291,
-      "classifier.3.bias": 0.005000000819563866
+    "parameter_drift_from_original": {
+      "features.12.0.weight": 0.0009380938718095422,
+      "classifier.3.weight": 0.005000000353902578,
+      "classifier.3.bias": 0.0037389476783573627
     },
+    "max_cumulative_relative_tensor_drift": 0.005000000353902578,
     "frozen_state_tensors_unchanged": 241,
     "batch_norm_statistics_unchanged": true,
     "baseline": {
-      "threshold": 0.0010636204015463586,
-      "game_recall": 0.9899307740717432,
-      "non_game_recall": 0.95260663507109,
+      "threshold": 0.0009369032643735388,
       "non_game_correct": 201,
-      "game_correct": 1573
+      "game_correct": 1573,
+      "non_game_recall": 0.95260663507109,
+      "game_recall": 0.9899307740717432
     },
     "source_validation": {
-      "threshold": 0.0009369032643735388,
-      "game_recall": 0.9899307740717432,
-      "non_game_recall": 0.95260663507109,
+      "threshold": 0.0009228561772033554,
       "non_game_correct": 201,
-      "game_correct": 1573
+      "game_correct": 1573,
+      "non_game_recall": 0.95260663507109,
+      "game_recall": 0.9899307740717432
     },
-    "baseline_probability_max_error": 2.6655616238713264e-06,
-    "training_seconds": 6.414672652259469,
+    "baseline_probability_max_error": 0.0,
     "onnx_equivalence_verified": true,
-    "onnx_sha256": "30adba4db0fa302925814f9e6f260cb0f0c7aeef0e98ca2ad27295a876390b90",
-    "checkpoint_sha256": "c31a9bf5a2993d564fcb647f74e5e75b464924714e43df5d303d40f2b1a59b51",
-    "eligible_for_full_evaluation": true
+    "eligible_for_full_evaluation": true,
+    "onnx_sha256": "7834c4caa54e1263dfd3068b3895ff68598d6104a833de7dea704a6daf55c8ad",
+    "checkpoint_sha256": "284b6bc3191bcde2356743a92d141b6747987dc5ec89b7eefa28597f6164ee8d"
   },
+  "adopted_candidate": "r11_bb_scene_extra20",
+  "original_model_anchor_retained": true,
   "files": {
     "participant/pingpang/participant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "participant/pingpang/participant/ball_detector.py": "a5930cf78b16ead446b7c0c6dae2377c9b807274f7f202e24cec434278dac1b6",
@@ -1243,7 +1243,7 @@
     "participant/basketball/participant/base_solution.py": "447dd39a4f8adfea834759a1c29a29d0d711537dfdbb195eb72b0d66e097fdac",
     "participant/basketball/participant/baseline.py": "8ae49a3577b8944a305b63cb8f04e213bc9cf8d3d622472ca72197709b0cb9b9",
     "participant/basketball/participant/configs/detector.json": "bcd0fabf1954d56eb39964e1bd3361b710442a574f40364ca0fb331589a0781d",
-    "participant/basketball/participant/configs/sequence.json": "ccc37545a9e14bb66a1cc489374ffa8671ab2e15d7bbdcbf9902850f6c30de43",
+    "participant/basketball/participant/configs/sequence.json": "736f4e743c566adebce92cd0ffc55b67f7758d7ec1ff048fc551f9b313a40a5f",
     "participant/basketball/participant/half_reid_encoder.py": "7e37c538450e7e208a66d463ff58c702c96bcab92167148e5900314c457d59ce",
     "participant/basketball/participant/online_appearance_tracker.py": "955601d48e6558ee0d2014c23bac7e66432a5922ee30dffc7323939928a7ebcd",
     "participant/basketball/participant/player_detector.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
@@ -1256,7 +1256,7 @@
     "participant/basketball/participant/solution.py": "4eb1d879d5146efa8800d8803327fcb8f05a8d69f4161431c3e9ecb1e77978a7",
     "participant/basketball/participant/tracker.py": "14c64539e9c6bb48c00fb85f81d36683a1f86b7a0c0d92dd34141e6b27716587",
     "participant/basketball/participant/weights/README.md": "92a78a9475201e8e5d37a55b225832c3d09c788ff0e2b91ce68cf4450254f6ce",
-    "participant/basketball/participant/weights/clf.onnx": "30adba4db0fa302925814f9e6f260cb0f0c7aeef0e98ca2ad27295a876390b90",
+    "participant/basketball/participant/weights/clf.onnx": "7834c4caa54e1263dfd3068b3895ff68598d6104a833de7dea704a6daf55c8ad",
     "participant/basketball/participant/weights/player.onnx": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
     "participant/basketball/participant/weights/reid.onnx": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
     "participant/basketball/participant/weights/reid_half.onnx": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b"
@@ -1270,6 +1270,6 @@
     1240,
     1240
   ],
-  "archive_sha256": "757aafb19c1126af6b1acb5c65dab7fe1079d6f887aebe020694d037e6cda80a",
-  "archive_bytes": 51691970
+  "archive_sha256": "d441a9c228a88e9e07bcf28c4cea5e88e641d4e287a9af3f32ea9fa7cece1b42",
+  "archive_bytes": 51691968
 }

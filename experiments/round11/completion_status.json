@@ -1,0 +1,14 @@
+{
+  "status": "training_evaluation_deployment_and_two_formal_repetitions_verified",
+  "adopted": "r11_bb_scene_extra20",
+  "previous_total": 90.141,
+  "current_total": 90.189,
+  "gain": 0.048,
+  "preparation_commit": "4a16c06a55da46a7ed8845d47497e7817bc19999",
+  "candidate_predictions_identical": true,
+  "formal_predictions_identical": true,
+  "new_video_generated": false,
+  "backups_preserved": true,
+  "training_report": "training_report.json",
+  "verified_release": "verified_release.json"
+}

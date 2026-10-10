@@ -24,7 +24,7 @@ for step,trial in report['candidates'].items():
 print('ROUND11_ELIGIBLE_CANDIDATES',eligible,flush=True)
 PY
 while IFS= read -r CANDIDATE; do
-    DUAL_TASK=basketball DUAL_VARIANT=candidate DUAL_SOLUTION="${CANDIDATE}.solution:Solution" bash /root/contest_staging/run_same_task_gpu_eval.sh
+    DUAL_TASK=basketball DUAL_VARIANT=candidate DUAL_SOLUTION="${CANDIDATE}.solution:Solution" bash /root/contest_staging/run_same_task_gpu_eval.sh < /dev/null
     cp /participant/dual_eval/latest_basketball_candidate.txt "/participant/small_changes_round11/${CANDIDATE}_run.txt"
 done < /participant/small_changes_round11/eligible_candidates.txt
 printf 'ROUND11_CONTINUATION_EVALUATION_COMPLETE\n'
