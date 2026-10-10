@@ -1,0 +1,211 @@
+{
+  "source": "7230 source validation crops from six held-out training games; ground-truth boxes are a tracking proxy, not full detector validation",
+  "source_games_disjoint": true,
+  "public_used_for_calibration": false,
+  "margin_relative_change_max": 0.03333333333333333,
+  "results": {
+    "0.03": {
+      "correct_identity_rows": 6018,
+      "returned_rows": 6878,
+      "identity_accuracy": 0.8749636522244839,
+      "per_video": {
+        "独行侠vs篮网_seg1_main": {
+          "correct": 615,
+          "rows": 634,
+          "links": 8
+        },
+        "独行侠vs篮网_seg2_switch": {
+          "correct": 454,
+          "rows": 556,
+          "links": 7
+        },
+        "猛龙vs国王_seg1_main": {
+          "correct": 607,
+          "rows": 631,
+          "links": 6
+        },
+        "猛龙vs国王_seg3_switch": {
+          "correct": 451,
+          "rows": 502,
+          "links": 1
+        },
+        "老鹰vs骑士_seg2_switch": {
+          "correct": 464,
+          "rows": 539,
+          "links": 6
+        },
+        "老鹰vs骑士_seg3_main": {
+          "correct": 608,
+          "rows": 660,
+          "links": 4
+        },
+        "雷霆vs魔术_seg2_main": {
+          "correct": 608,
+          "rows": 662,
+          "links": 6
+        },
+        "雷霆vs魔术_seg3_switch": {
+          "correct": 294,
+          "rows": 377,
+          "links": 4
+        },
+        "马刺vs勇士_seg2_switch": {
+          "correct": 419,
+          "rows": 544,
+          "links": 7
+        },
+        "马刺vs勇士_seg3_main": {
+          "correct": 534,
+          "rows": 637,
+          "links": 12
+        },
+        "马刺vs活塞_seg2_main": {
+          "correct": 532,
+          "rows": 644,
+          "links": 10
+        },
+        "马刺vs活塞_seg3_switch": {
+          "correct": 432,
+          "rows": 492,
+          "links": 10
+        }
+      }
+    },
+    "0.029": {
+      "correct_identity_rows": 6018,
+      "returned_rows": 6878,
+      "identity_accuracy": 0.8749636522244839,
+      "per_video": {
+        "独行侠vs篮网_seg1_main": {
+          "correct": 615,
+          "rows": 634,
+          "links": 8
+        },
+        "独行侠vs篮网_seg2_switch": {
+          "correct": 454,
+          "rows": 556,
+          "links": 7
+        },
+        "猛龙vs国王_seg1_main": {
+          "correct": 607,
+          "rows": 631,
+          "links": 6
+        },
+        "猛龙vs国王_seg3_switch": {
+          "correct": 451,
+          "rows": 502,
+          "links": 1
+        },
+        "老鹰vs骑士_seg2_switch": {
+          "correct": 464,
+          "rows": 539,
+          "links": 6
+        },
+        "老鹰vs骑士_seg3_main": {
+          "correct": 608,
+          "rows": 660,
+          "links": 4
+        },
+        "雷霆vs魔术_seg2_main": {
+          "correct": 608,
+          "rows": 662,
+          "links": 6
+        },
+        "雷霆vs魔术_seg3_switch": {
+          "correct": 294,
+          "rows": 377,
+          "links": 4
+        },
+        "马刺vs勇士_seg2_switch": {
+          "correct": 419,
+          "rows": 544,
+          "links": 7
+        },
+        "马刺vs勇士_seg3_main": {
+          "correct": 534,
+          "rows": 637,
+          "links": 12
+        },
+        "马刺vs活塞_seg2_main": {
+          "correct": 532,
+          "rows": 644,
+          "links": 10
+        },
+        "马刺vs活塞_seg3_switch": {
+          "correct": 432,
+          "rows": 492,
+          "links": 10
+        }
+      }
+    },
+    "0.031": {
+      "correct_identity_rows": 6018,
+      "returned_rows": 6878,
+      "identity_accuracy": 0.8749636522244839,
+      "per_video": {
+        "独行侠vs篮网_seg1_main": {
+          "correct": 615,
+          "rows": 634,
+          "links": 8
+        },
+        "独行侠vs篮网_seg2_switch": {
+          "correct": 454,
+          "rows": 556,
+          "links": 7
+        },
+        "猛龙vs国王_seg1_main": {
+          "correct": 607,
+          "rows": 631,
+          "links": 6
+        },
+        "猛龙vs国王_seg3_switch": {
+          "correct": 451,
+          "rows": 502,
+          "links": 1
+        },
+        "老鹰vs骑士_seg2_switch": {
+          "correct": 464,
+          "rows": 539,
+          "links": 6
+        },
+        "老鹰vs骑士_seg3_main": {
+          "correct": 608,
+          "rows": 660,
+          "links": 4
+        },
+        "雷霆vs魔术_seg2_main": {
+          "correct": 608,
+          "rows": 662,
+          "links": 6
+        },
+        "雷霆vs魔术_seg3_switch": {
+          "correct": 294,
+          "rows": 377,
+          "links": 4
+        },
+        "马刺vs勇士_seg2_switch": {
+          "correct": 419,
+          "rows": 544,
+          "links": 7
+        },
+        "马刺vs勇士_seg3_main": {
+          "correct": 534,
+          "rows": 637,
+          "links": 12
+        },
+        "马刺vs活塞_seg2_main": {
+          "correct": 532,
+          "rows": 644,
+          "links": 10
+        },
+        "马刺vs活塞_seg3_switch": {
+          "correct": 432,
+          "rows": 492,
+          "links": 10
+        }
+      }
+    }
+  },
+  "eligible_margins": [],
+  "incumbent_scene_model_unchanged": true
+}

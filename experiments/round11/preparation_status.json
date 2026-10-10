@@ -1,0 +1,27 @@
+{
+  "status": "source_research_complete_gpu_training_pending_instance_queue",
+  "incumbent_round": 10,
+  "basketball_current_total_100": 90.141,
+  "pingpang_current_total_100": 91.38,
+  "new_model_trained": false,
+  "new_candidate_deployed": false,
+  "additional_updates_predeclared": [
+    20,
+    40
+  ],
+  "learning_rate": 5e-06,
+  "seed": 2031,
+  "cumulative_drift_limit_from_original_model": 0.005,
+  "selected_parameters": [
+    "features.12.0.weight",
+    "classifier.3.weight",
+    "classifier.3.bias"
+  ],
+  "frozen_state_tensors_expected": 241,
+  "training_source_frame_counts": {
+    "train": 8400,
+    "validation": 1800
+  },
+  "source_games_disjoint": true,
+  "no_new_video_requested": true
+}

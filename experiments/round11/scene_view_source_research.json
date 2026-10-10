@@ -1,0 +1,21 @@
+{
+  "source": "1800 official source validation frames from six held-out games; no public frames or annotations used for calibration",
+  "predefined_crop_removed_each_border_fraction": 0.01,
+  "predefined_crop_probability_weight": 0.1,
+  "model_weights_unchanged": true,
+  "original_and_reflection_views_each_crop": true,
+  "extra_classifier_passes_per_frame": 2,
+  "baseline": {
+    "threshold": 0.0009369064727798083,
+    "game_correct": 1573,
+    "non_game_correct": 201
+  },
+  "source_validation": {
+    "threshold": 0.0010613097840104948,
+    "game_correct": 1573,
+    "non_game_correct": 201
+  },
+  "baseline_probability_max_error": 2.8632348403334618e-06,
+  "eligible_for_full_evaluation": false,
+  "seconds": 7.79700000000048
+}

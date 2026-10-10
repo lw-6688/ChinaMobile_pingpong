@@ -1,0 +1,127 @@
+{
+  "diagnostic_only": true,
+  "gt_derived_outputs_never_used_for_inference_or_training": true,
+  "public_validation_not_hidden_test_prediction": true,
+  "public_error_counts": {
+    "魔术vs凯尔特人_seg1_main": {
+      "non_game_false_boxes": 0,
+      "game_false_boxes": 120,
+      "missed_boxes": 259,
+      "matched_boxes": 6893
+    },
+    "魔术vs凯尔特人_seg2_switch": {
+      "non_game_false_boxes": 877,
+      "game_false_boxes": 142,
+      "missed_boxes": 271,
+      "matched_boxes": 2873
+    }
+  },
+  "gt_oracle_scenarios": {
+    "incumbent": {
+      "tp": 9766,
+      "fp": 1139,
+      "fn": 530,
+      "idsw": 158,
+      "idtp": 9532,
+      "idf1": 0.8992,
+      "mota": 0.8226,
+      "effect_score_75": 65.141
+    },
+    "diagnostic_perfect_non_game_gate": {
+      "tp": 9766,
+      "fp": 262,
+      "fn": 530,
+      "idsw": 158,
+      "idtp": 9532,
+      "idf1": 0.938,
+      "mota": 0.9077,
+      "effect_score_75": 69.442
+    },
+    "diagnostic_perfect_identity": {
+      "tp": 9766,
+      "fp": 1139,
+      "fn": 530,
+      "idsw": 0,
+      "idtp": 9766,
+      "idf1": 0.9213,
+      "mota": 0.8379,
+      "effect_score_75": 66.594
+    }
+  },
+  "source_game_holdout_errors": {
+    "独行侠vs篮网_seg1_main": {
+      "game_errors": 1,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "独行侠vs篮网_seg2_switch": {
+      "game_errors": 2,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "猛龙vs国王_seg1_main": {
+      "game_errors": 1,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "猛龙vs国王_seg3_switch": {
+      "game_errors": 5,
+      "non_game_errors": 2,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "老鹰vs骑士_seg2_switch": {
+      "game_errors": 1,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "老鹰vs骑士_seg3_main": {
+      "game_errors": 2,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "雷霆vs魔术_seg2_main": {
+      "game_errors": 0,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "雷霆vs魔术_seg3_switch": {
+      "game_errors": 0,
+      "non_game_errors": 1,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "马刺vs勇士_seg2_switch": {
+      "game_errors": 0,
+      "non_game_errors": 7,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "马刺vs勇士_seg3_main": {
+      "game_errors": 0,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "马刺vs活塞_seg2_main": {
+      "game_errors": 4,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    },
+    "马刺vs活塞_seg3_switch": {
+      "game_errors": 0,
+      "non_game_errors": 0,
+      "frames": 150,
+      "decision_changes": 0
+    }
+  },
+  "source_decision_changes_from_round10": 0,
+  "next_trial": "Continue the same final three parameter tensors with half learning rate and unchanged original-anchor cumulative 0.5% bound."
+}
