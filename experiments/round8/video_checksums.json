@@ -1,0 +1,15 @@
+{
+  "fps_type": "measured rolling one-second processing throughput; overall FPS includes finish_video",
+  "source": "two full same-task dual RTX4090 public inference candidate runs",
+  "ground_truth_used_for_drawing": false,
+  "files": {
+    "乒乓球落点_双卡_实时FPS.mp4": {
+      "bytes": 15630375,
+      "sha256": "cbd32217a4989ae6d3f61e4ea5c2fd5ac70e80ae7f3bd387eed1192fa4b68c5c"
+    },
+    "篮球跟踪_双卡_实时FPS.mp4": {
+      "bytes": 37051342,
+      "sha256": "281242d93edfad621110440b207371018778069371a21eed6996fcfed700f34a"
+    }
+  }
+}

@@ -10,7 +10,7 @@ TASK=${DUAL_TASK:?Specify DUAL_TASK}
 VARIANT=${DUAL_VARIANT:?Specify DUAL_VARIANT}
 SOLUTION=${DUAL_SOLUTION:?Specify DUAL_SOLUTION}
 ENTRY=$SOLUTION
-if test "$VARIANT" != baseline; then
+if test "$VARIANT" = candidate; then
   export DUAL_TARGET=$SOLUTION
   ENTRY=dual_telemetry:Solution
 fi

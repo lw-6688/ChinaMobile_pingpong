@@ -1,10 +1,10 @@
 """Half precision appearance extraction with float32 normalized features."""
 import cv2,numpy as np,onnxruntime as ort
 class Encoder:
- def __init__(self,path,flip=False):
+ def __init__(self,path,flip=False,device_id=0):
   opts=ort.SessionOptions();opts.intra_op_num_threads=4;opts.inter_op_num_threads=1
   opts.add_session_config_entry('session.intra_op.allow_spinning','0');opts.add_session_config_entry('session.inter_op.allow_spinning','0')
-  self.session=ort.InferenceSession(str(path),sess_options=opts,providers=[('CUDAExecutionProvider',{'device_id':0}),'CPUExecutionProvider'])
+  self.session=ort.InferenceSession(str(path),sess_options=opts,providers=[('CUDAExecutionProvider',{'device_id':device_id}),'CPUExecutionProvider'])
   assert self.session.get_providers()[0]=='CUDAExecutionProvider','CUDA appearance backend unavailable'
   self.input=self.session.get_inputs()[0].name;assert self.session.get_inputs()[0].type=='tensor(float16)'
   self.height,self.width=map(int,self.session.get_inputs()[0].shape[-2:]);self.dim=int(self.session.get_outputs()[0].shape[-1]);self.flip=flip

@@ -7,7 +7,7 @@ import numpy as np
 from core.types import Landing
 from .base_solution import BaseSolution
 from .ball_detector import IN_H, IN_W
-from .flip_ball_vote_detector import FlipBallDetector as VotingBallDetector
+from .dual_ball_vote_detector import DualBallDetector as VotingBallDetector
 from .ballistic_contact_events import detect_events
 from .runtime import BufferedTrtInfer
 from .table_locator import TableLocator
@@ -22,7 +22,13 @@ class Solution(BaseSolution):
             onnx, Path(context.output_dir) / "trt_cache", input_name="input",
             shape=(1, 9, IN_H, IN_W), log=print)
         self._infer = BufferedTrtInfer(model)
-        self.detector = VotingBallDetector(self._infer, onnx, input_buffer=self._infer.input_array, mode="gap_fill")
+        import torch
+        assert torch.cuda.device_count() == 2
+        with torch.cuda.device(1):
+            reflected_model, _ = load_or_build(onnx, Path(context.output_dir) / "trt_cache", input_name="input", shape=(1, 9, IN_H, IN_W), log=print)
+            self._reflected_infer = BufferedTrtInfer(reflected_model)
+        context.info["gpu_execution"] = "original_gpu0_reflection_gpu1_parallel"
+        self.detector = VotingBallDetector(self._infer, onnx, input_buffer=self._infer.input_array, mode="gap_fill", reflected_infer=self._reflected_infer)
         self.detector.detect(np.zeros((IN_H, IN_W, 3), np.uint8), IN_W, IN_H)
         self.trajectory = []
         self.table_boxes = []

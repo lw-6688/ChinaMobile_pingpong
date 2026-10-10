@@ -5,7 +5,7 @@ import json,cv2,numpy as np,subprocess,argparse
 from PIL import Image,ImageDraw,ImageFont
 
 parser=argparse.ArgumentParser();parser.add_argument('--task',choices=['pingpang','basketball'],required=True)
-parser.add_argument('--run',required=True);parser.add_argument('--output',required=True);parser.add_argument('--data');parser.add_argument('--presentation',action='store_true');args=parser.parse_args()
+parser.add_argument('--run',required=True);parser.add_argument('--output',required=True);parser.add_argument('--data');parser.add_argument('--presentation',action='store_true');parser.add_argument('--font');args=parser.parse_args()
 root=Path(args.data) if args.data else Path('/participant')/args.task/'public_data';manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
 status=json.loads((Path(args.run)/'run_status.json').read_text(encoding='utf-8')) if args.presentation else None
 timings={row['video_id']:row for row in status['videos']} if status else {}
@@ -29,7 +29,9 @@ for video in manifest['videos']:
  if args.presentation:
   timing=timings[video['video_id']]
   hud=Image.new('RGB',(width,height),(13,20,31));draw=ImageDraw.Draw(hud)
-  font=lambda size:ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',size)
+  font_path=args.font or next((p for p in ['C:/Windows/Fonts/msyh.ttc','/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'] if Path(p).is_file()),None)
+  assert font_path,'Presentation requires a Chinese font; pass --font /path/to/font.ttf'
+  font=lambda size:ImageFont.truetype(font_path,size)
   task_title='多视角乒乓球落点检测' if args.task=='pingpang' else '篮球球员检测与身份跟踪'
   draw.text((24,12),task_title,font=font(29),fill=(242,245,250))
   if not realtime:draw.text((24,57),f"本片段实测推理速度（平均）  {timing['fps']:.1f} FPS",font=font(29),fill=(77,225,195))
@@ -54,7 +56,9 @@ for video in manifest['videos']:
    for row in by_frame[fid]:
     tid=int(row['track_id']);x1,y1,x2,y2=row['bbox'];color=tuple(int(x) for x in np.array([(tid*47)%180+60,(tid*83)%180+60,(tid*131)%180+60]))
     left,top=round(ox+x1*scale),round(oy+y1*scale);right,bottom=round(ox+x2*scale),round(oy+y2*scale)
-    cv2.rectangle(image,(left,top),(right,bottom),color,2);cv2.putText(image,'ID '+str(tid),(left,max(22,top-5)),cv2.FONT_HERSHEY_SIMPLEX,.6,color,2)
+    cv2.rectangle(image,(left,top),(right,bottom),color,2)
+    label_y=max(view_top+22,top-5);cv2.rectangle(image,(left,label_y-22),(left+76,label_y+4),(12,16,22),-1)
+    cv2.putText(image,'ID '+str(tid),(left+3,label_y),cv2.FONT_HERSHEY_SIMPLEX,.6,color,2)
    label=f"BASKETBALL | clip {manifest['videos'].index(video)+1} | frame {fid} | predicted players {len(by_frame[fid])}"
   else:
    for row in events:
