@@ -1,0 +1,9 @@
+BOUNDED_FINE_TUNED_SCENE_CANDIDATE_READY
+2026-10-10T16:22:54 [INFO] manifest=/participant/basketball/public_data/manifest.json videos=2 decoder=gpu solution=dual_telemetry:Solution
+2026-10-10T16:22:56 [INFO] prepare 完成（2.1s）
+2026-10-10T16:23:10 [INFO] 魔术vs凯尔特人_seg1_main [魔术vs凯尔特人/main] ok: 750 帧 / 7013 框 / 14.1s
+2026-10-10T16:23:23 [INFO] 魔术vs凯尔特人_seg2_switch [魔术vs凯尔特人/switch] ok: 750 帧 / 3892 框 / 12.8s
+2026-10-10T16:23:23 [INFO] validate: 10905 行, 0 非法, 0 超每帧上限警告
+2026-10-10T16:23:23 [INFO] 完成 status=ok -> /participant/dual_eval/runs/basketball-candidate-Ao41tGP1
+SAME_TASK_FULL_GPU_EVALUATION {"task": "basketball", "variant": "candidate", "solution": "r10_bb_scene_finetune.solution:Solution", "output_dir": "/participant/dual_eval/runs/basketball-candidate-Ao41tGP1", "performance": {"total_frames": 1500, "infer_sec": 26.9, "infer_fps": 55.8, "avg_video_fps": 55.9, "p50_video_fps": 58.5, "p90_video_fps": 58.5}, "precision_score_75": 65.141, "speed_score_25": 25, "estimated_total_100": 90.141, "predictions_sha256": "7034f29b882c1a25f3338aec104249e5d1be5ecb192c6a9088cea3a9f5aaf5ce", "gpu_peak_memory_mib": {"0": 855.0, "1": 564.0}, "gpu_active_samples": {"0": 25, "1": 23}}
+ROUND10_BOUNDED_FINE_TUNING_FULL_EVALUATION_FINISHED

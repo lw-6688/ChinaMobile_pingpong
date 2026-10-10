@@ -1,0 +1,41 @@
+{
+  "source": "8400 official training frames; 1800 validation frames from six disjoint games; public unused",
+  "architecture_unchanged": true,
+  "learning_rate": 1e-05,
+  "updates": 40,
+  "selected_parameters": [
+    "features.12.0.weight",
+    "classifier.3.weight",
+    "classifier.3.bias"
+  ],
+  "selected_parameter_count": 57346,
+  "total_parameter_count": 1519906,
+  "max_relative_tensor_drift": 0.005000000819563866,
+  "parameter_drift": {
+    "features.12.0.weight": 0.0008391157607547939,
+    "classifier.3.weight": 0.004999999888241291,
+    "classifier.3.bias": 0.005000000819563866
+  },
+  "frozen_state_tensors_unchanged": 241,
+  "batch_norm_statistics_unchanged": true,
+  "baseline": {
+    "threshold": 0.0010636204015463586,
+    "game_recall": 0.9899307740717432,
+    "non_game_recall": 0.95260663507109,
+    "non_game_correct": 201,
+    "game_correct": 1573
+  },
+  "source_validation": {
+    "threshold": 0.0009369032643735388,
+    "game_recall": 0.9899307740717432,
+    "non_game_recall": 0.95260663507109,
+    "non_game_correct": 201,
+    "game_correct": 1573
+  },
+  "baseline_probability_max_error": 2.6655616238713264e-06,
+  "training_seconds": 6.414672652259469,
+  "onnx_equivalence_verified": true,
+  "onnx_sha256": "30adba4db0fa302925814f9e6f260cb0f0c7aeef0e98ca2ad27295a876390b90",
+  "checkpoint_sha256": "c31a9bf5a2993d564fcb647f74e5e75b464924714e43df5d303d40f2b1a59b51",
+  "eligible_for_full_evaluation": true
+}
