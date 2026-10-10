@@ -1,0 +1,6 @@
+2026-10-10T15:51:06 [INFO] manifest=/participant/basketball/public_data/manifest.json videos=2 decoder=gpu solution=dual_telemetry:Solution
+2026-10-10T15:51:08 [INFO] prepare 完成（2.0s）
+2026-10-10T15:51:21 [INFO] 魔术vs凯尔特人_seg1_main [魔术vs凯尔特人/main] ok: 750 帧 / 7012 框 / 12.2s
+2026-10-10T15:51:33 [INFO] 魔术vs凯尔特人_seg2_switch [魔术vs凯尔特人/switch] ok: 750 帧 / 3908 框 / 12.0s
+2026-10-10T15:51:33 [INFO] validate: 10920 行, 0 非法, 0 超每帧上限警告
+2026-10-10T15:51:33 [INFO] 完成 status=ok -> /participant/dual_eval/runs/basketball-candidate-xcmeJ6cV

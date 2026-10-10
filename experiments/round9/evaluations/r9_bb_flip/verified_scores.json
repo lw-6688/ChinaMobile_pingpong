@@ -1,0 +1,57 @@
+{
+  "task": "basketball",
+  "variant": "candidate",
+  "solution": "r9_bb_flip.solution:Solution",
+  "output_dir": "/participant/dual_eval/runs/basketball-candidate-yY2Zln6J",
+  "performance": {
+    "total_frames": 1500,
+    "infer_sec": 25.2,
+    "infer_fps": 59.6,
+    "avg_video_fps": 59.7,
+    "p50_video_fps": 61.8,
+    "p90_video_fps": 61.8
+  },
+  "precision_score_75": 61.304,
+  "speed_score_25": 25,
+  "estimated_total_100": 86.304,
+  "score": {
+    "total_gt": 10296,
+    "total_pred": 10917,
+    "tp": 9768,
+    "fn": 528,
+    "fp": 1149,
+    "cap_fp": 0,
+    "idsw": 166,
+    "idtp": 8644,
+    "idfp": 2273,
+    "idfn": 1652,
+    "idf1": 0.815,
+    "mota": 0.821,
+    "effect_score_75": 61.304,
+    "per_video": {
+      "魔术vs凯尔特人_seg1_main": {
+        "gt": 7152,
+        "pred": 7012,
+        "tp": 6895,
+        "fn": 257,
+        "fp": 117
+      },
+      "魔术vs凯尔特人_seg2_switch": {
+        "gt": 3144,
+        "pred": 3905,
+        "tp": 2873,
+        "fn": 271,
+        "fp": 1032
+      }
+    }
+  },
+  "predictions_sha256": "caa317f3cfecc9dd0042c84ddaa5845a4b3218332ad4e9b28fdd3788abeefdc4",
+  "gpu_peak_memory_mib": {
+    "0": 855.0,
+    "1": 564.0
+  },
+  "gpu_active_samples": {
+    "0": 23,
+    "1": 21
+  }
+}
