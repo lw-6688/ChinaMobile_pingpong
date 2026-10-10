@@ -1,0 +1,16 @@
+{
+  "version": "round7 verified predictions",
+  "source": "official public videos",
+  "annotation": "predictions only; ground truth unused",
+  "native_clip_timing_preserved": true,
+  "files": {
+    "basketball_verified_predictions.mp4": {
+      "bytes": 36080954,
+      "sha256": "51d630f551baa0b70e340c4c7fcf4728933885614f90825bfb57524e431c8e6d"
+    },
+    "pingpang_verified_predictions.mp4": {
+      "bytes": 14775918,
+      "sha256": "be7948c97c86a79f87acc7093824a6d03518d5487ed05b2f6e0169450be28881"
+    }
+  }
+}
