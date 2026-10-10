@@ -1,0 +1,10 @@
+{
+  "round8_incumbent_all_inference_files_unchanged": true,
+  "inference_file_count": 38,
+  "two_gpu_compute_results": [
+    1240,
+    1240
+  ],
+  "current_incumbent": "round8",
+  "new_candidates_deployed": false
+}
