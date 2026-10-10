@@ -1,0 +1,26 @@
+{
+  "updated_at": "2026-10-10T17:13:10.919028+00:00",
+  "scores": {
+    "pingpang": 91.38,
+    "basketball": 90.189
+  },
+  "score_scope": "public validation local estimate; not hidden-test submission score",
+  "report": {
+    "filename": "乒乓球落点检测与篮球球员跟踪技术报告.docx",
+    "github_path": "docs/乒乓球落点检测与篮球球员跟踪技术报告.docx",
+    "huggingface_path": "validation/乒乓球落点检测与篮球球员跟踪技术报告.docx",
+    "bytes": 56295,
+    "sha256": "fe9d7646beeee713eeee20fcd3665e6ccd18bfee51792611e1bec3b98abc439e",
+    "rendered_pages_verified": 16
+  },
+  "overlay": {
+    "filename": "视觉方案覆盖双卡_20261011.zip",
+    "huggingface_path": "releases/视觉方案覆盖双卡_20261011.zip",
+    "bytes": 43398238,
+    "sha256": "5874276467fa49aae29aade44f6b4d0ecc15254ee2824a44a71ecf3e30c46a6a",
+    "patch_files": 26,
+    "active_dependencies_verified": 31,
+    "application": "Overlay onto original official participant project; requires two available GPUs"
+  },
+  "inference_files_unchanged": true
+}
