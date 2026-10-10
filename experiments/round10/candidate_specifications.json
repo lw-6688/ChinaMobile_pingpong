@@ -1,0 +1,39 @@
+[
+  {
+    "name": "r10_bb_pool80",
+    "task": "basketball",
+    "pool": 0.8,
+    "appearance_threshold": 0.6736995577812195
+  },
+  {
+    "name": "r10_pp_flight_tight",
+    "task": "pingpang",
+    "key": "flight_residual",
+    "value": 5.822370063622049
+  },
+  {
+    "name": "r10_pp_flight_loose",
+    "task": "pingpang",
+    "key": "flight_residual",
+    "value": 6.182553338233412
+  },
+  {
+    "name": "r10_pp_motion_tight",
+    "task": "pingpang",
+    "key": "max_motion_ratio",
+    "value": 0.4709699501204249
+  },
+  {
+    "name": "r10_bb_scene_small",
+    "task": "basketball",
+    "scene_threshold": 0.0010897291408618938
+  },
+  {
+    "name": "r10_bb_scene_finetune",
+    "task": "basketball",
+    "scene_threshold": 0.0009369032643735388,
+    "fine_tuning_updates": 40,
+    "learning_rate": 1e-05,
+    "max_parameter_drift": 0.005
+  }
+]

@@ -1,33 +1,18 @@
-# 双卡验收、评分与覆盖包
+# 受限微调后的双卡结果
 
 | 任务 | 精度 /75 | FPS | 总分 /100 |
 |---|---:|---:|---:|
-| 乒乓球落点 | 66.380 | 59.4 | 91.380 |
-| 篮球跟踪，严格计入全部误检 | 63.813 | 61.9 | 88.813 |
+| 乒乓球落点，沿用第八轮 | 66.380 | 59.4 | 91.380 |
+| 篮球跟踪，严格计入全部误检 | 65.141 | 65.6 | 90.141 |
 
-公开集本地估算，两项独立排名；速度分各25，尚非平台隐藏集成绩。每项正式完整复测两次，取较慢一次。乒乓球59.4/65.2 FPS，篮球61.9/62.7 FPS；全部合法、完整覆盖15视频2109帧及2视频1500帧。
+以上是公开集本地估算，两项独立排名，未提交平台。篮球正式入口完整复测两次67.0/65.6 FPS，取较慢者；两次与候选预测逐字节一致。覆盖2视频1500帧、10905行、0非法。乒乓球源码与权重未变，采用第八轮原正式两次完整验收结果。
 
-## 文件对照
+篮球只微调原场景模型末端约3.77%的参数，40次更新、学习率1e-5，每个训练张量相对变化最多0.5%，其余权重和BN统计不变。仅使用官方训练集，验证按比赛隔离；门控阈值由同一训练留出按99%比赛召回重新校准。完整调试、失败候选和速度口径见README第十轮。
 
-原覆盖包：`视觉方案覆盖_20261009.zip`，24个文件与第七轮一致。新覆盖包：`视觉方案覆盖_双卡_20261010.zip`，26个推理文件，43,398,212字节。所有共享模型权重与原包完全一致。
+覆盖包：`视觉方案覆盖_双卡微调_20261011.zip`，26个文件，43,398,187字节，SHA256 `bd72d23db9e45065bfc08790d7877c7b5d8bab765cc519f2449e965aaa049517`。相对第八轮覆盖包只变更篮球`weights/clf.onnx`和`configs/sequence.json`；其余模型和算法文件不变。此包也保留第八轮双卡代码，可覆盖原官方工程，内层目录层级为`participant/{task}/participant/`。需要两张可用GPU，先执行原integrity和check_env，再使用原run_all.sh；包不是完整Docker镜像或平台提交。
 
-修改的3个文件：
+完整38文件备份：`contest_participants_round10_20261011.zip`，51,691,970字节，SHA256 `757aafb19c1126af6b1acb5c65dab7fe1079d6f887aebe020694d037e6cda80a`。当前部署清单为`experiments/current_verified_result.json`，完整旧版本备份为`/participant/small_changes_round10/backup_round8_before_round10`。
 
-- participant/basketball/participant/half_reid_encoder.py
-- participant/basketball/participant/solution.py
-- participant/pingpang/participant/solution.py
+新篮球导师视频`篮球跟踪_微调_实时FPS_20261011.mp4`使用本轮带逐帧计时的完整候选，画面顶部整体55.8 FPS与动态1秒FPS均为实测；候选预测与正式结果一致。正式代表FPS65.6来自另一次完整无包装器运行，不混用两类计时。所有标记来自预测，未读GT补框；视频按原时长60秒播放。旧乒乓球视频继续适用。
 
-新增的2个文件：
-
-- participant/pingpang/participant/dual_ball_vote_detector.py
-- participant/basketball/participant/single_gpu_solution.py
-
-新覆盖包SHA256：`c9691647e65cf316779a759743a09ad531c6d932707b563bdeeb96be83e71966`。完整38文件备份SHA256：`cf308c1a2c79813f0c58c00109bf421842a8e83e988316a8d05514329799d5b5`。解压新覆盖包到原工程根目录，覆盖内层participant；原包没有收录的官方基础文件继续来自原工程。先运行两项`integrity.py --verify`及`check_env.py`，再用原run_all.sh运行。推理需要两张可用GPU，不需要GT、预测缓存或训练数据。
-
-## 对照和视频
-
-同机乒乓球单卡47.3、双卡候选59.6 FPS；篮球59.9、60.6 FPS。每题同机单卡/双卡/正式复测预测逐字节一致。篮球测速增幅小，可落在测量波动内；主要确证第二卡确实执行外观，不能据此声称精度提高。
-
-导师视频采用完整候选的预测和逐帧计时，展示最近1秒处理吞吐，整体FPS为该候选完整任务（乒乓球59.6、篮球60.6）。动态值覆盖解码与逐帧处理；整体另计finish_video融合/关联。视频按原时长播放，所有标记来自预测，未读GT补点或框。视频保存在本机`导师展示/`，共84.4秒和60秒；GPU利用率、预测、评分和计时证据在`experiments/round8/evaluations/`。
-
-算法和训练的第七轮细节保留于[上一轮结果](FINAL_RESULT_ROUND7.md)，本轮环境及调试细节直接见README。当前清单为`experiments/current_verified_result.json`。
+第八轮详情保留于[双卡基线记录](FINAL_RESULT_ROUND8.md)，第七轮算法详情保留于[历史结果](FINAL_RESULT_ROUND7.md)。

@@ -1,0 +1,16 @@
+{
+  "video": "篮球跟踪_微调_实时FPS_20261011.mp4",
+  "duration_sec": 60,
+  "frames": 1800,
+  "width": 1280,
+  "height": 900,
+  "codec": "h264",
+  "source_run": "/participant/dual_eval/runs/basketball-candidate-Ao41tGP1",
+  "whole_task_measured_fps": 55.8,
+  "dynamic_fps": "actual per-frame rolling one-second throughput; source decode and processing included",
+  "predictions_sha256": "7034f29b882c1a25f3338aec104249e5d1be5ecb192c6a9088cea3a9f5aaf5ce",
+  "sha256": "5b4f35eafb6957789fe490e3c46cb1c5d34d238e90443a00f0f80157f05198b0",
+  "bytes": 37092884,
+  "preview_frame_verified": true,
+  "gt_used_for_visual_marks": false
+}

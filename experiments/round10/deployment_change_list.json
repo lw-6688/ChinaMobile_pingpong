@@ -1,0 +1,7 @@
+{
+  "changed_files": [
+    "participant/basketball/participant/configs/sequence.json",
+    "participant/basketball/participant/weights/clf.onnx"
+  ],
+  "backup": "/participant/small_changes_round10/backup_round8_before_round10"
+}
