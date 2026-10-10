@@ -1,0 +1,9 @@
+{
+  "source": "1800 frames from six held-out official training games; public unused",
+  "quantile": 0.991,
+  "threshold": 0.0010897291408618938,
+  "game_recall": 0.9905601006922593,
+  "non_game_recall": 0.95260663507109,
+  "baseline_game_recall": 0.9899307740717432,
+  "baseline_non_game_recall": 0.95260663507109
+}

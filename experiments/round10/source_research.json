@@ -1,0 +1,81 @@
+{
+  "source": "official training holdouts only; public unused for all parameter calibration",
+  "change_bound": "online geometry weight <=5%; pool fraction change5 percentage points; flight/motion quantile change0.5 percentage points",
+  "basketball_calibration": {
+    "0.75": {
+      "appearance_threshold": 0.6724333316087723,
+      "positive_accept": 0.8026004728132388,
+      "false_accept": 0.010048601077104952,
+      "positive_pairs": 1692,
+      "negative_pairs": 15226
+    },
+    "0.7": {
+      "appearance_threshold": 0.6727882325649261,
+      "positive_accept": 0.789598108747045,
+      "false_accept": 0.010048601077104952,
+      "positive_pairs": 1692,
+      "negative_pairs": 15226
+    },
+    "0.8": {
+      "appearance_threshold": 0.6736995577812195,
+      "positive_accept": 0.8049645390070922,
+      "false_accept": 0.010048601077104952,
+      "positive_pairs": 1692,
+      "negative_pairs": 15226
+    }
+  },
+  "basketball_source_validation": {
+    "baseline": {
+      "correct_identity_rows": 6018,
+      "returned_rows": 6878,
+      "identity_accuracy": 0.8749636522244839,
+      "online_weight": 1.0,
+      "pool_keep_fraction": 0.75,
+      "appearance_threshold": 0.6724333316087723
+    },
+    "geometry_025": {
+      "correct_identity_rows": 5975,
+      "returned_rows": 6875,
+      "identity_accuracy": 0.8690909090909091,
+      "online_weight": 0.975,
+      "pool_keep_fraction": 0.75,
+      "appearance_threshold": 0.6724333316087723
+    },
+    "geometry_05": {
+      "correct_identity_rows": 5977,
+      "returned_rows": 6875,
+      "identity_accuracy": 0.8693818181818181,
+      "online_weight": 0.95,
+      "pool_keep_fraction": 0.75,
+      "appearance_threshold": 0.6724333316087723
+    },
+    "pool_small": {
+      "correct_identity_rows": 6018,
+      "returned_rows": 6878,
+      "identity_accuracy": 0.8749636522244839,
+      "online_weight": 1.0,
+      "pool_keep_fraction": 0.8,
+      "appearance_threshold": 0.6736995577812195
+    }
+  },
+  "selected_alternate_pool_fraction": 0.8,
+  "pingpang_calibration": {
+    "motion_ratio": {
+      "0.945": 0.4560653095281381,
+      "0.9475": 0.4709699501204249,
+      "0.95": 0.48149980057058467,
+      "0.9525": 0.5085353436909754,
+      "0.955": 0.5335963746052507
+    },
+    "flight_residual": {
+      "0.945": 5.822370063622049,
+      "0.9475": 5.917004196605254,
+      "0.95": 6.012259262698507,
+      "0.9525": 6.182553338233412,
+      "0.955": 6.410951659300066
+    },
+    "annotated_windows": 2357,
+    "annotated_motion_triples": 2510,
+    "source": "28 official training holdout clips; geometry only, no contact labels"
+  }
+}
