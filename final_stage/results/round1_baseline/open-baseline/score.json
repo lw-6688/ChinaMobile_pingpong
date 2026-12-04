@@ -1,0 +1,140 @@
+{
+ "per_angle": {
+  "OpenTTGames": {
+   "tp": 48,
+   "fp": 17,
+   "fn": 6,
+   "precision": 0.7385,
+   "recall": 0.8889,
+   "f1": 0.8067
+  },
+  "0": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "45": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "90": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  }
+ },
+ "overall": {
+  "tp": 48,
+  "fp": 17,
+  "fn": 6,
+  "precision": 0.7385,
+  "recall": 0.8889,
+  "f1": 0.8067
+ },
+ "f1_by_angle": {
+  "0": 0.0,
+  "45": 0.0,
+  "90": 0.0
+ },
+ "effect_score_75": 0.0,
+ "per_video": [
+  {
+   "tp": 8,
+   "fp": 3,
+   "fn": 0,
+   "n_pred": 11,
+   "n_gt": 8,
+   "n_ignored": 0,
+   "n_invalid_gt": 0,
+   "video_id": "openttgames-test2-25fps",
+   "angle": "OpenTTGames"
+  },
+  {
+   "tp": 10,
+   "fp": 2,
+   "fn": 0,
+   "n_pred": 12,
+   "n_gt": 10,
+   "n_ignored": 0,
+   "n_invalid_gt": 0,
+   "video_id": "test_1_30fps",
+   "angle": "OpenTTGames"
+  },
+  {
+   "tp": 11,
+   "fp": 5,
+   "fn": 2,
+   "n_pred": 16,
+   "n_gt": 13,
+   "n_ignored": 0,
+   "n_invalid_gt": 0,
+   "video_id": "test_1_s1440_30fps",
+   "angle": "OpenTTGames"
+  },
+  {
+   "tp": 9,
+   "fp": 2,
+   "fn": 1,
+   "n_pred": 11,
+   "n_gt": 10,
+   "n_ignored": 0,
+   "n_invalid_gt": 0,
+   "video_id": "test_2_s2160_30fps",
+   "angle": "OpenTTGames"
+  },
+  {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "n_pred": 0,
+   "n_gt": 0,
+   "n_ignored": 0,
+   "n_invalid_gt": 0,
+   "video_id": "test_4_30fps",
+   "angle": "OpenTTGames"
+  },
+  {
+   "tp": 2,
+   "fp": 0,
+   "fn": 1,
+   "n_pred": 2,
+   "n_gt": 3,
+   "n_ignored": 0,
+   "n_invalid_gt": 0,
+   "video_id": "test_4_s0720_30fps",
+   "angle": "OpenTTGames"
+  },
+  {
+   "tp": 5,
+   "fp": 0,
+   "fn": 1,
+   "n_pred": 5,
+   "n_gt": 6,
+   "n_ignored": 0,
+   "n_invalid_gt": 0,
+   "video_id": "test_5_s1680_30fps",
+   "angle": "OpenTTGames"
+  },
+  {
+   "tp": 3,
+   "fp": 5,
+   "fn": 1,
+   "n_pred": 8,
+   "n_gt": 4,
+   "n_ignored": 0,
+   "n_invalid_gt": 0,
+   "video_id": "test_7_s2160_30fps",
+   "angle": "OpenTTGames"
+  }
+ ]
+}

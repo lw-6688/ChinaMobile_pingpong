@@ -1,0 +1,12 @@
+2026-12-04T02:10:53 [INFO] manifest=/root/pingpong-finals/openttgames/manifest.json videos=8 decoder=gpu solution=participant.box_occlusion:Solution
+2026-12-04T02:10:55 [INFO] prepare 完成（1.5s）
+2026-12-04T02:10:57 [INFO] openttgames-test2-25fps [OpenTTGames] ok: 150 帧 / 11 落点 / 2.3s
+2026-12-04T02:11:00 [INFO] test_1_30fps [OpenTTGames] ok: 180 帧 / 12 落点 / 2.6s
+2026-12-04T02:11:02 [INFO] test_1_s1440_30fps [OpenTTGames] ok: 180 帧 / 16 落点 / 2.7s
+2026-12-04T02:11:05 [INFO] test_2_s2160_30fps [OpenTTGames] ok: 180 帧 / 11 落点 / 2.7s
+2026-12-04T02:11:08 [INFO] test_4_30fps [OpenTTGames] ok: 180 帧 / 0 落点 / 2.7s
+2026-12-04T02:11:10 [INFO] test_4_s0720_30fps [OpenTTGames] ok: 180 帧 / 2 落点 / 2.7s
+2026-12-04T02:11:13 [INFO] test_5_s1680_30fps [OpenTTGames] ok: 180 帧 / 5 落点 / 2.7s
+2026-12-04T02:11:16 [INFO] test_7_s2160_30fps [OpenTTGames] ok: 180 帧 / 7 落点 / 2.6s
+2026-12-04T02:11:16 [INFO] validate: 64 行, 0 非法, 0 近邻重复警告
+2026-12-04T02:11:16 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r4-box-open

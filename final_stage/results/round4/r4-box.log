@@ -1,0 +1,140 @@
+完整性校验通过
+2026-12-04T02:07:22 [INFO] manifest=/root/pingpong-finals/release-r3-paddle/pingpang/public_data/manifest.json videos=15 decoder=gpu solution=participant.box_occlusion:Solution
+2026-12-04T02:07:24 [INFO] prepare 完成（1.5s）
+2026-12-04T02:07:25 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 1.8s
+2026-12-04T02:07:27 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 1.8s
+2026-12-04T02:07:30 [INFO] v000019 [0度] ok: 178 帧 / 6 落点 / 2.7s
+2026-12-04T02:07:32 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 1.7s
+2026-12-04T02:07:33 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.7s
+2026-12-04T02:07:36 [INFO] v000038 [45度] ok: 197 帧 / 7 落点 / 3.1s
+2026-12-04T02:07:38 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.5s
+2026-12-04T02:07:40 [INFO] v000057 [45度] ok: 131 帧 / 7 落点 / 2.1s
+2026-12-04T02:07:42 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 1.9s
+2026-12-04T02:07:43 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.2s
+2026-12-04T02:07:46 [INFO] v000085 [45度] ok: 208 帧 / 8 落点 / 2.9s
+2026-12-04T02:07:48 [INFO] v000094 [45度] ok: 98 帧 / 3 落点 / 1.5s
+2026-12-04T02:07:50 [INFO] v000095 [90度] ok: 221 帧 / 15 落点 / 2.9s
+2026-12-04T02:07:53 [INFO] v000106 [90度] ok: 191 帧 / 9 落点 / 2.6s
+2026-12-04T02:07:56 [INFO] v000117 [90度] ok: 178 帧 / 8 落点 / 2.4s
+2026-12-04T02:07:56 [INFO] validate: 91 行, 0 非法, 0 近邻重复警告
+2026-12-04T02:07:56 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r4-box-public
+9e38020f9c1a73e794ee959ed09f9d1a53ea1e7ae42e2fe86f23717c79388159  /root/pingpong-finals/runs/r4-box-public/predictions.jsonl
+完整性校验通过
+2026-12-04T02:07:56 [INFO] manifest=/root/pingpong-finals/stress-dark/manifest.json videos=15 decoder=gpu solution=participant.box_occlusion:Solution
+2026-12-04T02:07:58 [INFO] prepare 完成（1.5s）
+2026-12-04T02:08:00 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 1.8s
+2026-12-04T02:08:02 [INFO] v000010 [0度] ok: 116 帧 / 2 落点 / 1.8s
+2026-12-04T02:08:04 [INFO] v000019 [0度] ok: 178 帧 / 4 落点 / 2.9s
+2026-12-04T02:08:06 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 1.7s
+2026-12-04T02:08:08 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.6s
+2026-12-04T02:08:11 [INFO] v000038 [45度] ok: 197 帧 / 6 落点 / 2.9s
+2026-12-04T02:08:12 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.5s
+2026-12-04T02:08:14 [INFO] v000057 [45度] ok: 131 帧 / 8 落点 / 1.9s
+2026-12-04T02:08:16 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 1.7s
+2026-12-04T02:08:17 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.1s
+2026-12-04T02:08:20 [INFO] v000085 [45度] ok: 208 帧 / 6 落点 / 2.9s
+2026-12-04T02:08:21 [INFO] v000094 [45度] ok: 98 帧 / 3 落点 / 1.5s
+2026-12-04T02:08:24 [INFO] v000095 [90度] ok: 221 帧 / 15 落点 / 2.9s
+2026-12-04T02:08:27 [INFO] v000106 [90度] ok: 191 帧 / 8 落点 / 2.6s
+2026-12-04T02:08:29 [INFO] v000117 [90度] ok: 178 帧 / 8 落点 / 2.4s
+2026-12-04T02:08:29 [INFO] validate: 85 行, 0 非法, 0 近邻重复警告
+2026-12-04T02:08:29 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r4-box-dark
+81f843650fb5b9dbf31abff7c40b2856e9f7346466ed4c15a5892c32eeeb322e  /root/pingpong-finals/runs/r4-box-dark/predictions.jsonl
+完整性校验通过
+2026-12-04T02:08:30 [INFO] manifest=/root/pingpong-finals/stress-occlusion/manifest.json videos=15 decoder=gpu solution=participant.box_occlusion:Solution
+2026-12-04T02:08:32 [INFO] prepare 完成（1.5s）
+2026-12-04T02:08:34 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 2.0s
+2026-12-04T02:08:36 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 1.9s
+2026-12-04T02:08:38 [INFO] v000019 [0度] ok: 178 帧 / 4 落点 / 2.7s
+2026-12-04T02:08:40 [INFO] v000028 [0度] ok: 101 帧 / 3 落点 / 1.7s
+2026-12-04T02:08:41 [INFO] v000037 [0度] ok: 95 帧 / 3 落点 / 1.6s
+2026-12-04T02:08:44 [INFO] v000038 [45度] ok: 197 帧 / 6 落点 / 2.8s
+2026-12-04T02:08:46 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.5s
+2026-12-04T02:08:48 [INFO] v000057 [45度] ok: 131 帧 / 4 落点 / 2.1s
+2026-12-04T02:08:50 [INFO] v000066 [45度] ok: 113 帧 / 5 落点 / 1.9s
+2026-12-04T02:08:51 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.2s
+2026-12-04T02:08:54 [INFO] v000085 [45度] ok: 208 帧 / 7 落点 / 3.1s
+2026-12-04T02:08:56 [INFO] v000094 [45度] ok: 98 帧 / 3 落点 / 1.7s
+2026-12-04T02:08:59 [INFO] v000095 [90度] ok: 221 帧 / 13 落点 / 3.0s
+2026-12-04T02:09:01 [INFO] v000106 [90度] ok: 191 帧 / 8 落点 / 2.6s
+2026-12-04T02:09:04 [INFO] v000117 [90度] ok: 178 帧 / 6 落点 / 2.5s
+2026-12-04T02:09:04 [INFO] validate: 78 行, 0 非法, 0 近邻重复警告
+2026-12-04T02:09:04 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r4-box-occlusion
+3fb1da50733bf2eeb6aa8b1aecc29ce658981b48ec203e07a6dd10e6dcc0cf8b  /root/pingpong-finals/runs/r4-box-occlusion/predictions.jsonl
+完整性校验通过
+2026-12-04T02:09:05 [INFO] manifest=/root/pingpong-finals/stress-occlusion-holdout/manifest.json videos=15 decoder=gpu solution=participant.box_occlusion:Solution
+2026-12-04T02:09:06 [INFO] prepare 完成（1.5s）
+2026-12-04T02:09:08 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 2.0s
+2026-12-04T02:09:10 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 1.9s
+2026-12-04T02:09:13 [INFO] v000019 [0度] ok: 178 帧 / 4 落点 / 3.0s
+2026-12-04T02:09:15 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 1.9s
+2026-12-04T02:09:17 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.7s
+2026-12-04T02:09:20 [INFO] v000038 [45度] ok: 197 帧 / 7 落点 / 3.1s
+2026-12-04T02:09:21 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.5s
+2026-12-04T02:09:23 [INFO] v000057 [45度] ok: 131 帧 / 5 落点 / 2.1s
+2026-12-04T02:09:25 [INFO] v000066 [45度] ok: 113 帧 / 5 落点 / 1.8s
+2026-12-04T02:09:26 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.2s
+2026-12-04T02:09:30 [INFO] v000085 [45度] ok: 208 帧 / 6 落点 / 3.1s
+2026-12-04T02:09:31 [INFO] v000094 [45度] ok: 98 帧 / 4 落点 / 1.6s
+2026-12-04T02:09:34 [INFO] v000095 [90度] ok: 221 帧 / 14 落点 / 3.3s
+2026-12-04T02:09:37 [INFO] v000106 [90度] ok: 191 帧 / 10 落点 / 3.0s
+2026-12-04T02:09:40 [INFO] v000117 [90度] ok: 178 帧 / 8 落点 / 2.7s
+2026-12-04T02:09:40 [INFO] validate: 85 行, 0 非法, 0 近邻重复警告
+2026-12-04T02:09:40 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r4-box-occlusion-holdout
+6d0dda8b187a459b6c04dc5f2c0b7fb7863f88e41c02115804e857ddfe3a61ea  /root/pingpong-finals/runs/r4-box-occlusion-holdout/predictions.jsonl
+完整性校验通过
+2026-12-04T02:09:41 [INFO] manifest=/root/pingpong-finals/stress-blur/manifest.json videos=15 decoder=gpu solution=participant.box_occlusion:Solution
+2026-12-04T02:09:42 [INFO] prepare 完成（1.5s）
+2026-12-04T02:09:45 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 2.1s
+2026-12-04T02:09:46 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 1.9s
+2026-12-04T02:09:49 [INFO] v000019 [0度] ok: 178 帧 / 5 落点 / 2.8s
+2026-12-04T02:09:51 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 1.8s
+2026-12-04T02:09:53 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.7s
+2026-12-04T02:09:56 [INFO] v000038 [45度] ok: 197 帧 / 8 落点 / 3.2s
+2026-12-04T02:09:58 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.6s
+2026-12-04T02:10:00 [INFO] v000057 [45度] ok: 131 帧 / 7 落点 / 2.1s
+2026-12-04T02:10:01 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 1.8s
+2026-12-04T02:10:03 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.2s
+2026-12-04T02:10:06 [INFO] v000085 [45度] ok: 208 帧 / 7 落点 / 3.1s
+2026-12-04T02:10:07 [INFO] v000094 [45度] ok: 98 帧 / 4 落点 / 1.6s
+2026-12-04T02:10:10 [INFO] v000095 [90度] ok: 221 帧 / 15 落点 / 3.1s
+2026-12-04T02:10:13 [INFO] v000106 [90度] ok: 191 帧 / 9 落点 / 2.8s
+2026-12-04T02:10:16 [INFO] v000117 [90度] ok: 178 帧 / 8 落点 / 2.6s
+2026-12-04T02:10:16 [INFO] validate: 91 行, 0 非法, 0 近邻重复警告
+2026-12-04T02:10:16 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r4-box-blur
+b939ce374ca5e1ed47dea23c54137d2b4b1c41b8ed3fb203667f3f22a15e3ea5  /root/pingpong-finals/runs/r4-box-blur/predictions.jsonl
+完整性校验通过
+2026-12-04T02:10:17 [INFO] manifest=/root/pingpong-finals/stress-compression/manifest.json videos=15 decoder=gpu solution=participant.box_occlusion:Solution
+2026-12-04T02:10:18 [INFO] prepare 完成（1.5s）
+2026-12-04T02:10:20 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 2.4s
+2026-12-04T02:10:22 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 2.0s
+2026-12-04T02:10:25 [INFO] v000019 [0度] ok: 178 帧 / 6 落点 / 3.0s
+2026-12-04T02:10:27 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 1.8s
+2026-12-04T02:10:29 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.6s
+2026-12-04T02:10:32 [INFO] v000038 [45度] ok: 197 帧 / 7 落点 / 3.1s
+2026-12-04T02:10:34 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.5s
+2026-12-04T02:10:36 [INFO] v000057 [45度] ok: 131 帧 / 7 落点 / 2.1s
+2026-12-04T02:10:38 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 1.9s
+2026-12-04T02:10:39 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.2s
+2026-12-04T02:10:42 [INFO] v000085 [45度] ok: 208 帧 / 8 落点 / 3.2s
+2026-12-04T02:10:44 [INFO] v000094 [45度] ok: 98 帧 / 4 落点 / 1.6s
+2026-12-04T02:10:47 [INFO] v000095 [90度] ok: 221 帧 / 15 落点 / 3.1s
+2026-12-04T02:10:50 [INFO] v000106 [90度] ok: 191 帧 / 10 落点 / 2.9s
+2026-12-04T02:10:52 [INFO] v000117 [90度] ok: 178 帧 / 7 落点 / 2.6s
+2026-12-04T02:10:52 [INFO] validate: 92 行, 0 非法, 0 近邻重复警告
+2026-12-04T02:10:52 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r4-box-compression
+865210ab16af194b857c8c3f3494da5bccd8d2050c864091a0ad27eeba70e64b  /root/pingpong-finals/runs/r4-box-compression/predictions.jsonl
+完整性校验通过
+2026-12-04T02:10:53 [INFO] manifest=/root/pingpong-finals/openttgames/manifest.json videos=8 decoder=gpu solution=participant.box_occlusion:Solution
+2026-12-04T02:10:55 [INFO] prepare 完成（1.5s）
+2026-12-04T02:10:57 [INFO] openttgames-test2-25fps [OpenTTGames] ok: 150 帧 / 11 落点 / 2.3s
+2026-12-04T02:11:00 [INFO] test_1_30fps [OpenTTGames] ok: 180 帧 / 12 落点 / 2.6s
+2026-12-04T02:11:02 [INFO] test_1_s1440_30fps [OpenTTGames] ok: 180 帧 / 16 落点 / 2.7s
+2026-12-04T02:11:05 [INFO] test_2_s2160_30fps [OpenTTGames] ok: 180 帧 / 11 落点 / 2.7s
+2026-12-04T02:11:08 [INFO] test_4_30fps [OpenTTGames] ok: 180 帧 / 0 落点 / 2.7s
+2026-12-04T02:11:10 [INFO] test_4_s0720_30fps [OpenTTGames] ok: 180 帧 / 2 落点 / 2.7s
+2026-12-04T02:11:13 [INFO] test_5_s1680_30fps [OpenTTGames] ok: 180 帧 / 5 落点 / 2.7s
+2026-12-04T02:11:16 [INFO] test_7_s2160_30fps [OpenTTGames] ok: 180 帧 / 7 落点 / 2.6s
+2026-12-04T02:11:16 [INFO] validate: 64 行, 0 非法, 0 近邻重复警告
+2026-12-04T02:11:16 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r4-box-open
+0cf9dc99b69a4bc6a7fe7cfedb125ba70d12727491a075fad2814fd49cd32600  /root/pingpong-finals/runs/r4-box-open/predictions.jsonl

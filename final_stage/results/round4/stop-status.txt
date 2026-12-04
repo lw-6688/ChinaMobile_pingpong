@@ -1,0 +1,8 @@
+Stopped 2 experiment queues and 5 descendant processes.
+232896 bash r4/dim_queue.sh
+256224 bash r4/box_release_queue.sh
+270814 bash run_release.sh r4-dim-dark participant.dim_vote:Solution
+270820 /opt/conda/envs/conda_env/bin/python -u run.py --input /root/pingpong-finals/stress-dark --output /root/pingpong-finals/runs/r4-dim-dark --solution participant.dim_vote:Solution --decoder gpu
+270821 tee /root/pingpong-finals/runs/r4-dim-dark/log.txt
+271638 ffmpeg -hide_banner -loglevel error -hwaccel cuda -i /root/pingpong-finals/stress-dark/videos/45度/2021_WTT系列_八分之一决赛_女单_5103535987_[WTT休斯顿世乒赛女单八分之一决赛回放-王艺迪4-2早田希娜]_32707-47707_037__seg01.mp4 -f rawvideo -pix_fmt rgb24 -
+271794 sleep 2

@@ -1,0 +1,34 @@
+2026-12-04T01:43:36 [INFO] manifest=/root/pingpong-finals/stress-dark/manifest.json videos=15 decoder=gpu solution=participant.extra_exposure:Solution
+2026-12-04T01:43:38 [INFO] prepare 完成（1.5s）
+extra exposure v000001: 123 attempts total
+2026-12-04T01:43:40 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 2.5s
+extra exposure v000010: 237 attempts total
+2026-12-04T01:43:43 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 2.4s
+extra exposure v000019: 413 attempts total
+2026-12-04T01:43:46 [INFO] v000019 [0度] ok: 178 帧 / 5 落点 / 3.5s
+extra exposure v000028: 512 attempts total
+2026-12-04T01:43:48 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 2.1s
+extra exposure v000037: 605 attempts total
+2026-12-04T01:43:50 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 2.0s
+extra exposure v000038: 800 attempts total
+2026-12-04T01:43:54 [INFO] v000038 [45度] ok: 197 帧 / 6 落点 / 3.9s
+extra exposure v000047: 887 attempts total
+2026-12-04T01:43:56 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.7s
+extra exposure v000057: 1016 attempts total
+2026-12-04T01:43:58 [INFO] v000057 [45度] ok: 131 帧 / 8 落点 / 2.3s
+extra exposure v000066: 1127 attempts total
+2026-12-04T01:44:00 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 2.0s
+extra exposure v000075: 1193 attempts total
+2026-12-04T01:44:02 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.3s
+extra exposure v000085: 1399 attempts total
+2026-12-04T01:44:05 [INFO] v000085 [45度] ok: 208 帧 / 6 落点 / 3.6s
+extra exposure v000094: 1495 attempts total
+2026-12-04T01:44:07 [INFO] v000094 [45度] ok: 98 帧 / 3 落点 / 1.8s
+extra exposure v000095: 1714 attempts total
+2026-12-04T01:44:11 [INFO] v000095 [90度] ok: 221 帧 / 15 落点 / 3.7s
+extra exposure v000106: 1903 attempts total
+2026-12-04T01:44:14 [INFO] v000106 [90度] ok: 191 帧 / 9 落点 / 3.2s
+extra exposure v000117: 2079 attempts total
+2026-12-04T01:44:17 [INFO] v000117 [90度] ok: 178 帧 / 9 落点 / 3.0s
+2026-12-04T01:44:17 [INFO] validate: 89 行, 0 非法, 0 近邻重复警告
+2026-12-04T01:44:17 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r3-extra-dark

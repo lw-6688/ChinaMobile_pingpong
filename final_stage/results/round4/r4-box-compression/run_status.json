@@ -1,0 +1,212 @@
+{
+ "status": "ok",
+ "started_at": "2026-12-04T02:10:17",
+ "videos": [
+  {
+   "video_id": "v000001",
+   "status": "ok",
+   "frames": 125,
+   "predictions": 6,
+   "sec": 2.38,
+   "fps": 52.5,
+   "decode_sec": 0.64,
+   "solution_sec": 1.67,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000010",
+   "status": "ok",
+   "frames": 116,
+   "predictions": 3,
+   "sec": 2.03,
+   "fps": 57.1,
+   "decode_sec": 0.62,
+   "solution_sec": 1.33,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000019",
+   "status": "ok",
+   "frames": 178,
+   "predictions": 6,
+   "sec": 2.97,
+   "fps": 59.9,
+   "decode_sec": 0.84,
+   "solution_sec": 2.06,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000028",
+   "status": "ok",
+   "frames": 101,
+   "predictions": 2,
+   "sec": 1.81,
+   "fps": 55.8,
+   "decode_sec": 0.57,
+   "solution_sec": 1.17,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000037",
+   "status": "ok",
+   "frames": 95,
+   "predictions": 4,
+   "sec": 1.59,
+   "fps": 59.7,
+   "decode_sec": 0.5,
+   "solution_sec": 1.03,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000038",
+   "status": "ok",
+   "frames": 197,
+   "predictions": 7,
+   "sec": 3.14,
+   "fps": 62.7,
+   "decode_sec": 0.91,
+   "solution_sec": 2.17,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000047",
+   "status": "ok",
+   "frames": 89,
+   "predictions": 3,
+   "sec": 1.53,
+   "fps": 58.2,
+   "decode_sec": 0.48,
+   "solution_sec": 0.98,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000057",
+   "status": "ok",
+   "frames": 131,
+   "predictions": 7,
+   "sec": 2.13,
+   "fps": 61.5,
+   "decode_sec": 0.66,
+   "solution_sec": 1.37,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000066",
+   "status": "ok",
+   "frames": 113,
+   "predictions": 6,
+   "sec": 1.9,
+   "fps": 59.5,
+   "decode_sec": 0.59,
+   "solution_sec": 1.24,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000075",
+   "status": "ok",
+   "frames": 68,
+   "predictions": 4,
+   "sec": 1.22,
+   "fps": 55.7,
+   "decode_sec": 0.42,
+   "solution_sec": 0.73,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000085",
+   "status": "ok",
+   "frames": 208,
+   "predictions": 8,
+   "sec": 3.25,
+   "fps": 64.0,
+   "decode_sec": 0.93,
+   "solution_sec": 2.24,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000094",
+   "status": "ok",
+   "frames": 98,
+   "predictions": 4,
+   "sec": 1.61,
+   "fps": 60.9,
+   "decode_sec": 0.5,
+   "solution_sec": 1.01,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000095",
+   "status": "ok",
+   "frames": 221,
+   "predictions": 15,
+   "sec": 3.14,
+   "fps": 70.4,
+   "decode_sec": 0.94,
+   "solution_sec": 2.13,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000106",
+   "status": "ok",
+   "frames": 191,
+   "predictions": 10,
+   "sec": 2.89,
+   "fps": 66.1,
+   "decode_sec": 0.85,
+   "solution_sec": 1.95,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000117",
+   "status": "ok",
+   "frames": 178,
+   "predictions": 7,
+   "sec": 2.61,
+   "fps": 68.2,
+   "decode_sec": 0.79,
+   "solution_sec": 1.74,
+   "write_sec": 0.0
+  }
+ ],
+ "totals": {
+  "videos": 15,
+  "ok": 15,
+  "failed": 0,
+  "skipped": 0,
+  "cpu_fallback": 0,
+  "frames": 2109,
+  "predictions": 92
+ },
+ "finished_at": "2026-12-04T02:10:52",
+ "solution_info": {
+  "gpu_execution": "original_gpu0_reflection_gpu1_parallel",
+  "backend": "tensorrt_cached",
+  "landing_method": "source_calibrated_quadratic_flight_rescue",
+  "runtime": "persistent_buffers",
+  "table_filter": true,
+  "ball_fusion": "reliable_middle_with_original_and_reflected_gap_votes"
+ },
+ "timing": {
+  "prepare_sec": 1.5,
+  "engine_build_sec": 0.0,
+  "infer_sec": 34.2,
+  "total_sec": 35.7
+ },
+ "performance": {
+  "total_frames": 2109,
+  "infer_sec": 34.2,
+  "infer_fps": 61.6,
+  "avg_video_fps": 60.8,
+  "p50_video_fps": 59.9,
+  "p90_video_fps": 68.2
+ },
+ "validation": {
+  "n_lines": 92,
+  "n_errors": 0,
+  "n_warnings": 0,
+  "errors": [],
+  "near_dup_examples": [],
+  "videos_with_predictions": 15
+ },
+ "output_size_gb": 0.0
+}

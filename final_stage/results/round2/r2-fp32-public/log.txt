@@ -1,0 +1,23 @@
+2026-12-04T01:01:15 [INFO] manifest=/root/pingpong-finals/release/pingpang/public_data/manifest.json videos=15 decoder=gpu solution=participant.full_precision:Solution
+Building TensorRT model without FP16 tactics: /root/pingpong-finals/no-fp16-cache/8.6.1/NVIDIA GeForce RTX 4090/ball-85e496496855.engine
+[12/04/2026-01:01:20] [TRT] [W] onnx2trt_utils.cpp:374: Your ONNX model has been generated with INT64 weights, while TensorRT does not natively support INT64. Attempting to cast down to INT32.
+[12/04/2026-01:01:20] [TRT] [W] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.
+[12/04/2026-01:01:21] [TRT] [W] Environment variable NVIDIA_TF32_OVERRIDE=0 but BuilderFlag::kTF32 is set. Disabling TF32.
+2026-12-04T01:02:19 [INFO] prepare 完成（64.3s）
+2026-12-04T01:02:21 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 2.1s
+2026-12-04T01:02:23 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 1.9s
+2026-12-04T01:02:26 [INFO] v000019 [0度] ok: 178 帧 / 5 落点 / 2.9s
+2026-12-04T01:02:28 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 1.8s
+2026-12-04T01:02:30 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.7s
+2026-12-04T01:02:33 [INFO] v000038 [45度] ok: 197 帧 / 7 落点 / 3.2s
+2026-12-04T01:02:35 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.6s
+2026-12-04T01:02:37 [INFO] v000057 [45度] ok: 131 帧 / 7 落点 / 2.4s
+2026-12-04T01:02:39 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 2.1s
+2026-12-04T01:02:41 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.4s
+2026-12-04T01:02:44 [INFO] v000085 [45度] ok: 208 帧 / 8 落点 / 3.8s
+2026-12-04T01:02:46 [INFO] v000094 [45度] ok: 98 帧 / 3 落点 / 2.0s
+2026-12-04T01:02:50 [INFO] v000095 [90度] ok: 221 帧 / 15 落点 / 3.8s
+2026-12-04T01:02:53 [INFO] v000106 [90度] ok: 191 帧 / 9 落点 / 3.4s
+2026-12-04T01:02:57 [INFO] v000117 [90度] ok: 178 帧 / 8 落点 / 3.1s
+2026-12-04T01:02:57 [INFO] validate: 90 行, 0 非法, 0 近邻重复警告
+2026-12-04T01:02:57 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r2-fp32-public

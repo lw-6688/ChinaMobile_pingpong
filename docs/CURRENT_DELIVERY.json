@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-10T17:13:10.919028+00:00",
+  "updated_at": "2026-12-04T02:15:00+00:00",
   "scores": {
     "pingpang": 91.38,
     "basketball": 90.189
@@ -22,5 +22,54 @@
     "active_dependencies_verified": 31,
     "application": "Overlay onto original official participant project; requires two available GPUs"
   },
-  "inference_files_unchanged": true
+  "inference_files_unchanged": true,
+  "final_stage": {
+    "stage": "final_stage_round4_plateau_contact",
+    "task": "pingpang_landing",
+    "scope": "official public validation local estimate; slower of two complete repetitions",
+    "dataset": {
+      "name": "官方决赛公开验证集",
+      "videos": 15,
+      "frames": 2109,
+      "scored_landings": 92,
+      "angles_deg": [
+        0,
+        45,
+        90
+      ]
+    },
+    "candidate": "乒乓球决赛候选V4",
+    "overall_f1": 0.9451,
+    "tp": 86,
+    "fp": 4,
+    "fn": 6,
+    "f1_by_angle": {
+      "0": 0.9524,
+      "45": 0.9211,
+      "90": 0.9688
+    },
+    "fps_runs": [
+      69.8,
+      66.6
+    ],
+    "reported_fps": 66.6,
+    "predictions_sha256": "9e38020f9c1a73e794ee959ed09f9d1a53ea1e7ae42e2fe86f23717c79388159",
+    "overlay": {
+      "filename": "乒乓球决赛候选V4-覆盖包.zip",
+      "huggingface_path": "releases/final_stage/乒乓球决赛候选V4-覆盖包.zip",
+      "bytes": 13430,
+      "sha256": "3b4930dbd9f0442811656ab03393571dcbd10f5798f54c1840779cf92da0c82d",
+      "patch_files": 11,
+      "application": "解压覆盖官方决赛工程 participant/pingpang/participant/；需要两张可用 GPU"
+    },
+    "pending_source": {
+      "filename": "乒乓球决赛待续实验源码.zip",
+      "huggingface_path": "releases/final_stage/乒乓球决赛待续实验源码.zip",
+      "bytes": 51525,
+      "sha256": "a750abef318ebeadc2018aa878ad387ba285cd9d4af503b0a7eea831c8260443",
+      "files": 49
+    },
+    "details_github": "final_stage/README.md",
+    "details_huggingface": "validation/final_stage/verified_v4.json"
+  }
 }

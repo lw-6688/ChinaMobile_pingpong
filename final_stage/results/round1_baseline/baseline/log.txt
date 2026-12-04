@@ -1,0 +1,27 @@
+2026-12-04T00:33:53 [INFO] manifest=public_data/manifest.json videos=15 decoder=gpu solution=participant.solution:Solution
+TRT engine 不存在，从 ONNX 构建: /root/pingpong-finals/runs/baseline/trt_cache/8.6.1/NVIDIA GeForce RTX 4090/ball-85e496496855.engine
+  building TensorRT engine, this may take several minutes（约 5 分钟，属正常，勿中断）
+[12/04/2026-00:33:58] [TRT] [W] onnx2trt_utils.cpp:374: Your ONNX model has been generated with INT64 weights, while TensorRT does not natively support INT64. Attempting to cast down to INT32.
+[12/04/2026-00:36:51] [TRT] [W] TensorRT encountered issues when converting weights between types and that could affect accuracy.
+[12/04/2026-00:36:51] [TRT] [W] If this is not the desired behavior, please modify the weights or retrain with regularization to adjust the magnitude of the weights.
+[12/04/2026-00:36:51] [TRT] [W] Check verbose logs for the list of affected weights.
+[12/04/2026-00:36:51] [TRT] [W] - 55 weights are affected by this issue: Detected subnormal FP16 values.
+[12/04/2026-00:36:51] [TRT] [W] - 1 weights are affected by this issue: Detected values less than smallest positive FP16 subnormal value and converted them to the FP16 minimum subnormalized value.
+2026-12-04T00:36:53 [INFO] prepare 完成（180.8s）
+2026-12-04T00:36:55 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 1.9s
+2026-12-04T00:36:57 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 1.8s
+2026-12-04T00:37:00 [INFO] v000019 [0度] ok: 178 帧 / 5 落点 / 2.7s
+2026-12-04T00:37:01 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 1.6s
+2026-12-04T00:37:03 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.5s
+2026-12-04T00:37:06 [INFO] v000038 [45度] ok: 197 帧 / 7 落点 / 2.9s
+2026-12-04T00:37:07 [INFO] v000047 [45度] ok: 89 帧 / 3 落点 / 1.4s
+2026-12-04T00:37:09 [INFO] v000057 [45度] ok: 131 帧 / 7 落点 / 1.9s
+2026-12-04T00:37:11 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 1.8s
+2026-12-04T00:37:12 [INFO] v000075 [45度] ok: 68 帧 / 4 落点 / 1.1s
+2026-12-04T00:37:15 [INFO] v000085 [45度] ok: 208 帧 / 8 落点 / 3.0s
+2026-12-04T00:37:17 [INFO] v000094 [45度] ok: 98 帧 / 4 落点 / 1.6s
+2026-12-04T00:37:20 [INFO] v000095 [90度] ok: 221 帧 / 15 落点 / 3.1s
+2026-12-04T00:37:22 [INFO] v000106 [90度] ok: 191 帧 / 9 落点 / 2.7s
+2026-12-04T00:37:25 [INFO] v000117 [90度] ok: 178 帧 / 8 落点 / 2.6s
+2026-12-04T00:37:25 [INFO] validate: 91 行, 0 非法, 0 近邻重复警告
+2026-12-04T00:37:25 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/baseline

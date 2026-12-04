@@ -1,0 +1,135 @@
+{
+ "status": "ok",
+ "started_at": "2026-12-04T01:00:47",
+ "videos": [
+  {
+   "video_id": "openttgames-test2-25fps",
+   "status": "ok",
+   "frames": 150,
+   "predictions": 11,
+   "sec": 2.81,
+   "fps": 53.4,
+   "decode_sec": 0.55,
+   "solution_sec": 2.18,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "test_1_30fps",
+   "status": "ok",
+   "frames": 180,
+   "predictions": 12,
+   "sec": 3.19,
+   "fps": 56.4,
+   "decode_sec": 0.58,
+   "solution_sec": 2.54,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "test_1_s1440_30fps",
+   "status": "ok",
+   "frames": 180,
+   "predictions": 16,
+   "sec": 3.08,
+   "fps": 58.4,
+   "decode_sec": 0.54,
+   "solution_sec": 2.46,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "test_2_s2160_30fps",
+   "status": "ok",
+   "frames": 180,
+   "predictions": 11,
+   "sec": 3.05,
+   "fps": 59.0,
+   "decode_sec": 0.53,
+   "solution_sec": 2.44,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "test_4_30fps",
+   "status": "ok",
+   "frames": 180,
+   "predictions": 0,
+   "sec": 2.8,
+   "fps": 64.3,
+   "decode_sec": 0.54,
+   "solution_sec": 2.19,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "test_4_s0720_30fps",
+   "status": "ok",
+   "frames": 180,
+   "predictions": 2,
+   "sec": 2.86,
+   "fps": 62.9,
+   "decode_sec": 0.53,
+   "solution_sec": 2.26,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "test_5_s1680_30fps",
+   "status": "ok",
+   "frames": 180,
+   "predictions": 5,
+   "sec": 2.88,
+   "fps": 62.5,
+   "decode_sec": 0.51,
+   "solution_sec": 2.3,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "test_7_s2160_30fps",
+   "status": "ok",
+   "frames": 180,
+   "predictions": 7,
+   "sec": 2.98,
+   "fps": 60.4,
+   "decode_sec": 0.53,
+   "solution_sec": 2.36,
+   "write_sec": 0.0
+  }
+ ],
+ "totals": {
+  "videos": 8,
+  "ok": 8,
+  "failed": 0,
+  "skipped": 0,
+  "cpu_fallback": 0,
+  "frames": 1410,
+  "predictions": 64
+ },
+ "finished_at": "2026-12-04T01:01:13",
+ "solution_info": {
+  "gpu_execution": "original_gpu0_reflection_gpu1_parallel",
+  "backend": "tensorrt_cached",
+  "landing_method": "source_calibrated_quadratic_flight_rescue",
+  "runtime": "persistent_buffers",
+  "table_filter": true,
+  "ball_fusion": "reliable_middle_with_original_and_reflected_gap_votes"
+ },
+ "timing": {
+  "prepare_sec": 1.5,
+  "engine_build_sec": 0.0,
+  "infer_sec": 23.7,
+  "total_sec": 25.2
+ },
+ "performance": {
+  "total_frames": 1410,
+  "infer_sec": 23.7,
+  "infer_fps": 59.6,
+  "avg_video_fps": 59.7,
+  "p50_video_fps": 60.4,
+  "p90_video_fps": 64.3
+ },
+ "validation": {
+  "n_lines": 64,
+  "n_errors": 0,
+  "n_warnings": 0,
+  "errors": [],
+  "near_dup_examples": [],
+  "videos_with_predictions": 7
+ },
+ "output_size_gb": 0.001
+}

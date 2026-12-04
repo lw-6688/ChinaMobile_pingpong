@@ -1,0 +1,8 @@
+{
+ "n_lines": 89,
+ "n_errors": 0,
+ "n_warnings": 0,
+ "errors": [],
+ "near_dup_examples": [],
+ "videos_with_predictions": 15
+}

@@ -1,0 +1,12 @@
+2026-12-04T01:42:24 [INFO] manifest=/root/pingpong-finals/openttgames/manifest.json videos=8 decoder=gpu solution=participant.occlusion_gate:Solution
+2026-12-04T01:42:26 [INFO] prepare 完成（1.6s）
+2026-12-04T01:42:28 [INFO] openttgames-test2-25fps [OpenTTGames] ok: 150 帧 / 11 落点 / 2.4s
+2026-12-04T01:42:31 [INFO] test_1_30fps [OpenTTGames] ok: 180 帧 / 12 落点 / 2.8s
+2026-12-04T01:42:34 [INFO] test_1_s1440_30fps [OpenTTGames] ok: 180 帧 / 16 落点 / 2.8s
+2026-12-04T01:42:37 [INFO] test_2_s2160_30fps [OpenTTGames] ok: 180 帧 / 11 落点 / 2.6s
+2026-12-04T01:42:39 [INFO] test_4_30fps [OpenTTGames] ok: 180 帧 / 0 落点 / 2.6s
+2026-12-04T01:42:42 [INFO] test_4_s0720_30fps [OpenTTGames] ok: 180 帧 / 2 落点 / 2.6s
+2026-12-04T01:42:45 [INFO] test_5_s1680_30fps [OpenTTGames] ok: 180 帧 / 5 落点 / 2.6s
+2026-12-04T01:42:47 [INFO] test_7_s2160_30fps [OpenTTGames] ok: 180 帧 / 7 落点 / 2.6s
+2026-12-04T01:42:47 [INFO] validate: 64 行, 0 非法, 0 近邻重复警告
+2026-12-04T01:42:47 [INFO] 完成 status=ok -> /root/pingpong-finals/runs/r3-gate-open

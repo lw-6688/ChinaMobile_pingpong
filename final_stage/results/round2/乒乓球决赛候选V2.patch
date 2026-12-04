@@ -1,0 +1,251 @@
+--- a/participant/pingpang/participant/solution.py
++++ b/participant/pingpang/participant/solution.py
+@@ -9,7 +9,11 @@
+ from .ball_detector import IN_H, IN_W
+ from .dual_ball_vote_detector import DualBallDetector as VotingBallDetector
+ from .ballistic_contact_events import detect_events
++from .confirmed_peak import restore_supported_peaks
++from .observed_turn import refine_observed_turns
+ from .runtime import BufferedTrtInfer
++from .surface_filter import find_surface, on_visible_surface
++from .stable_surface import on_stable_surface
+ from .table_locator import TableLocator
+ import json
+ 
+@@ -45,11 +49,16 @@
+         self.detector.reset()
+         self.trajectory = []
+         self.table_boxes = []
++        self.surfaces = []
+ 
+     def process_frame(self, frame_rgb, frame_meta):
+         if frame_meta["frame_id"] % 15 == 0:
+             box = self.table.locate(frame_rgb)
+             self.table_boxes.append((frame_meta["frame_id"], box, frame_meta["width"], frame_meta["height"]))
++            if box is not None:
++                hull = find_surface(frame_rgb, box)
++                if hull is not None:
++                    self.surfaces.append((frame_meta["frame_id"], hull))
+         d = self.detector.detect(frame_rgb, frame_meta["width"], frame_meta["height"])
+         if d is not None:
+             # Official ch1 predicts the middle of the three-frame buffer.
+@@ -74,4 +83,9 @@
+                 if not (box[0]-margin_x <= x <= box[2]+margin_x and box[1]-margin_y <= y <= box[3]+margin_y):
+                     continue
+             result.append(Landing(frame_id=f, x=x, y=y))
+-        return result
++        result = refine_observed_turns(result, self.trajectory, video_meta.width)
++        result = [event for event in result if on_visible_surface(event, self.surfaces, video_meta.width)]
++        result = restore_supported_peaks(
++            result, self.trajectory, self.surfaces, video_meta.width, self.motion_params['motion_noise'],
++        )
++        return [event for event in result if on_stable_surface(event, self.surfaces, video_meta.width)]
+--- /dev/null
++++ b/participant/pingpang/participant/observed_turn.py
+@@ -0,0 +1,36 @@
++"""Refine the frame of an accepted event along its observed ball trajectory."""
++from bisect import bisect_left, bisect_right
++
++from .landing_events import PARAMS
++
++
++def refine_observed_turns(events, trajectory, width):
++    track = {int(f): (float(x), float(y)) for f, x, y, conf in trajectory if conf >= PARAMS['min_confidence']}
++    order = sorted(track)
++    max_gap = PARAMS['max_missing_gap']
++    impulse_floor = PARAMS['min_velocity_drop'] * width / 1920
++    horizontal_limit = 50 * width / 1920
++    for event in events:
++        anchor = event.frame_id
++        i0 = max(1, bisect_left(order, anchor - max_gap))
++        i1 = min(len(order)-1, bisect_right(order, anchor + max_gap))
++        candidates = []
++        for i in range(i0, i1):
++            prev, frame, after = order[i-1:i+2]
++            if frame - prev > max_gap or after - frame > max_gap:
++                continue
++            x, y = track[frame]
++            if abs(x - event.x) > horizontal_limit:
++                continue
++            incoming = (y - track[prev][1]) / (frame - prev)
++            outgoing = (track[after][1] - y) / (after - frame)
++            if incoming <= 0 or outgoing >= 0 or incoming - outgoing < impulse_floor:
++                continue
++            step = 1 if frame >= anchor else -1
++            path = [track[f][1] for f in range(anchor, frame + step, step) if f in track]
++            if any(a > b for a, b in zip(path, path[1:])):
++                continue
++            candidates.append((abs(frame-anchor), -(incoming-outgoing), frame, x, y))
++        if candidates:
++            _, _, event.frame_id, event.x, event.y = min(candidates)
++    return events
+--- /dev/null
++++ b/participant/pingpang/participant/surface_filter.py
+@@ -0,0 +1,54 @@
++"""Conservatively reject bounce candidates well outside a visible table surface."""
++import cv2
++import numpy as np
++
++
++
++def find_surface(frame_rgb, box):
++    frame_h, frame_w = frame_rgb.shape[:2]
++    x0, y0, x1, y1 = map(int, box)
++    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(frame_w, x1), min(frame_h, y1)
++    crop_w, crop_h = x1 - x0, y1 - y0
++    if crop_w < 100 or crop_h < 45:
++        return None
++    small_w = min(384, crop_w)
++    small_h = max(20, round(crop_h * small_w / crop_w))
++    reduced = cv2.resize(frame_rgb[y0:y1, x0:x1], (small_w, small_h), interpolation=cv2.INTER_AREA)
++    hsv = cv2.cvtColor(reduced, cv2.COLOR_RGB2HSV)
++    hue, sat, value = (hsv[:, :, i] for i in range(3))
++    saturated = (sat >= 55) & (value >= 40)
++    central = (slice(small_h // 4, small_h - small_h // 4), slice(small_w // 4, small_w - small_w // 4))
++    dominant = np.bincount(hue[central][saturated[central]], minlength=180)
++    # A narrow hue band is common for the blue, green, and purple playing surfaces.
++    neighborhood = sum(np.roll(dominant, shift) for shift in range(-10, 11))
++    peak = int(np.argmax(neighborhood[25:161])) + 25
++    if neighborhood[peak] < .42 * hue[central].size:
++        return None
++    hue_delta = np.abs(hue.astype(np.int16) - peak)
++    mask = ((hue_delta <= 12) & saturated).astype(np.uint8)
++    closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 9), np.uint8))
++    contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
++    if not contours:
++        return None
++    largest = max(contours, key=cv2.contourArea)
++    hull = cv2.convexHull(largest)
++    area = cv2.contourArea(hull)
++    _, _, contour_w, contour_h = cv2.boundingRect(hull)
++    if (area < .48 * small_w * small_h or cv2.contourArea(largest) < .75 * area or
++            contour_w < .82 * small_w or contour_h < .70 * small_h):
++        return None
++    hull = cv2.approxPolyDP(hull, .009 * cv2.arcLength(hull, True), True).astype(np.float32)
++    if len(hull) < 3:
++        return None
++    hull[:, :, 0] = hull[:, :, 0] * crop_w / small_w + x0
++    hull[:, :, 1] = hull[:, :, 1] * crop_h / small_h + y0
++    return hull
++
++
++def on_visible_surface(event, surfaces, width):
++    nearby = [(frame, hull) for frame, hull in surfaces if abs(event.frame_id - frame) <= 18]
++    # Require corroboration across observed frames. A missing or uncertain mask leaves the baseline decision intact.
++    if len(nearby) < 2:
++        return True
++    margin = 50 * width / 1920
++    return any(cv2.pointPolygonTest(hull, (event.x, event.y), True) >= -margin for _, hull in nearby)
+--- /dev/null
++++ b/participant/pingpang/participant/confirmed_peak.py
+@@ -0,0 +1,58 @@
++"""Recover a well-supported table contact hidden by the sequence-level motion gate."""
++import cv2
++
++from core.types import Landing
++from .landing_events import PARAMS
++
++
++def on_table(event, surfaces):
++    candidates = [(abs(f-event.frame_id), hull) for f,hull in surfaces if abs(f-event.frame_id) <= 18]
++    if not candidates:
++        return False
++    _, hull = min(candidates, key=lambda entry: entry[0])
++    return cv2.pointPolygonTest(hull, (event.x,event.y), False) >= 0
++
++
++def restore_supported_peaks(events, trajectory, surfaces, width, motion_noise):
++    points = {int(f):(float(x),float(y)) for f,x,y,conf in trajectory if conf >= PARAMS['min_confidence']}
++    frames = sorted(points)
++    change_limit = PARAMS['min_velocity_drop'] * width / 1920
++    noise = motion_noise * width / 1920
++    index = {f:i for i,f in enumerate(frames)}
++    alternate = []
++    for i in range(2, len(frames) - 2):
++        frame = frames[i]
++        if frames[i+2] - frames[i-2] != 4:
++            continue
++        x,y = points[frame]
++        before_x,before_y = points[frame-1]
++        after_x,after_y = points[frame+1]
++        incoming, outgoing = y-before_y, y-after_y
++        if min(incoming,outgoing) < noise or incoming+outgoing < change_limit:
++            continue
++        if before_y < points[frame-2][1] or after_y < points[frame+2][1]:
++            continue
++        if abs(after_x + before_x - 2*x) > noise + .25*(incoming+outgoing):
++            continue
++        event = Landing(frame,x,y)
++        if on_table(event,surfaces):
++            alternate.append((incoming+outgoing,event))
++    kept=list(events)
++    for _, event in sorted(alternate,key=lambda item: -item[0]):
++        close=[p for p in kept if abs(p.frame_id-event.frame_id)<PARAMS['min_gap_frames']]
++        if not close:
++            kept.append(event)
++            continue
++        if len(close)!=1 or not 2 <= close[0].frame_id-event.frame_id <= PARAMS['min_gap_frames']-1:
++            continue
++        later=close[0]
++        pos=index.get(later.frame_id)
++        if pos is None or pos == 0 or pos+1 >= len(frames):
++            continue
++        a,b,c=frames[pos-1:pos+2]
++        speed_in=(points[b][0]-points[a][0])/(b-a)
++        speed_out=(points[c][0]-points[b][0])/(c-b)
++        if abs(speed_out) > 2*abs(speed_in)+noise and abs(speed_out-speed_in) >= change_limit:
++            kept.remove(later)
++            kept.append(event)
++    return sorted(kept,key=lambda event:event.frame_id)
+--- /dev/null
++++ b/participant/pingpang/participant/stable_surface.py
+@@ -0,0 +1,26 @@
++"""Extend a tabletop silhouette to a clip boundary when it is corroborated."""
++import cv2
++
++
++
++def on_stable_surface(event, surfaces, width):
++    nearby = sorted(((abs(frame-event.frame_id), hull) for frame,hull in surfaces
++                     if abs(frame-event.frame_id) <= 30), key=lambda pair: pair[0])
++    if len(nearby) < 2 or nearby[0][0] > 15:
++        return True
++    anchor = nearby[0][1]
++    anchor_area = cv2.contourArea(anchor)
++    margin = 50 * width / 1920
++    point = (event.x, event.y)
++    if cv2.pointPolygonTest(anchor, point, True) >= -margin:
++        return True
++    corroborated = False
++    for _, hull in nearby[1:]:
++        area, _ = cv2.intersectConvexConvex(anchor, hull)
++        union = anchor_area + cv2.contourArea(hull) - area
++        if union <= 0 or area < .80 * union:
++            continue
++        corroborated = True
++        if cv2.pointPolygonTest(hull, point, True) >= -margin:
++            return True
++    return not corroborated
+--- a/participant/pingpang/participant/ball_detector.py
++++ b/participant/pingpang/participant/ball_detector.py
+@@ -24,6 +24,8 @@
+ IN_H, IN_W = 288, 512
+ _MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+ _STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
++_BYTE_VALUES = np.arange(256, dtype=np.float32)[:, None] / 255.0
++_BYTE_LUT = ((_BYTE_VALUES - _MEAN) / _STD).reshape(256, 1, 3)
+ SCORE_TH = 0.7
+ OUT_CHANNEL = 1  # 3 通道热图对应 buffer 的 [旧, 中, 新] 三帧，取中间帧
+ 
+@@ -44,9 +46,8 @@
+     def _normalize(frame_rgb: np.ndarray) -> np.ndarray:
+         """(H,W,3) uint8 -> (3,288,512) float32 归一化。"""
+         x = cv2.resize(frame_rgb, (IN_W, IN_H), interpolation=cv2.INTER_LINEAR)
+-        x = x.astype(np.float32) / 255.0
+-        x = (x - _MEAN) / _STD
+-        return np.ascontiguousarray(x.transpose(2, 0, 1))
++        normalized = cv2.LUT(x, _BYTE_LUT)
++        return np.ascontiguousarray(normalized.transpose(2, 0, 1))
+ 
+     def reset(self) -> None:
+         self._buf = [self._blank, self._blank]  # 预填 2 帧

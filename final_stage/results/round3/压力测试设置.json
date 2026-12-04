@@ -1,0 +1,22 @@
+{
+  "source": "官方公开验证集，15 段原片、2109 帧、92 个计分落点",
+  "purpose": "模拟画面退化并沿用原帧号和坐标进行对照，另使用独立的 OpenTTGames 片段",
+  "exposure": {"ffmpeg_filter": "eq=brightness=-0.10:contrast=0.85", "codec": "libx264", "crf": 20},
+  "blur": {"ffmpeg_filter": "gblur=sigma=1.2", "codec": "libx264", "crf": 20},
+  "compression": {"codec": "libx264", "crf": 36},
+  "occlusion_a": {
+    "window": "每 23 帧中遮挡 3 帧，按清单序号使用不同相位",
+    "phase": "(7 * clip_index) % 23",
+    "rectangle_fraction": [0.34, 0.34, 0.24, 0.45],
+    "color": "#34323a"
+  },
+  "occlusion_b": {
+    "window": "每 29 帧中遮挡 2 帧，位置、相位、区域尺寸与 A 组不同",
+    "phase": "(11 * clip_index + 5) % 29",
+    "left_fractions": [0.33, 0.47, 0.42],
+    "top_fractions": [0.29, 0.37],
+    "size_fractions": [0.17, 0.39],
+    "color": "#586677"
+  },
+  "holdout": "OpenTTGames 的 8 段原有评测片段、1410 帧、54 条落点标注"
+}

@@ -1,0 +1,7 @@
+2026-12-04T02:14:00 [INFO] manifest=/root/pingpong-finals/stress-dark/manifest.json videos=15 decoder=gpu solution=participant.dim_vote:Solution
+2026-12-04T02:14:01 [INFO] prepare 完成（1.5s）
+2026-12-04T02:14:03 [INFO] v000001 [0度] ok: 125 帧 / 6 落点 / 2.2s
+2026-12-04T02:14:05 [INFO] v000010 [0度] ok: 116 帧 / 3 落点 / 1.9s
+2026-12-04T02:14:08 [INFO] v000019 [0度] ok: 178 帧 / 5 落点 / 2.6s
+2026-12-04T02:14:10 [INFO] v000028 [0度] ok: 101 帧 / 2 落点 / 1.7s
+2026-12-04T02:14:11 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.7s
