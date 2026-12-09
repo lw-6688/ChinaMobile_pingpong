@@ -10,6 +10,8 @@
 
 完整四轮记录、V4 源码、逐次运行结果、压力测试和暂停时的未完成实验见 [final_stage/README.md](final_stage/README.md)；接手与恢复说明见 [final_stage/HANDOFF.md](final_stage/HANDOFF.md)。以上均为公开集本地复测，不代表隐藏测试成绩。
 
+Nano 白球自采共 690 个有效触台标注。V4 训练前实拍基线整体 F1 **0.8366**，可复跑代码、分机位结果和训练切分见 [Nano 实拍基线](final_stage/nano_baseline/README.md)。
+
 ## 初赛阶段公开集本地验证（2026-10）
 
 | 任务 | 精度 /75 | FPS | 总分 /100 |

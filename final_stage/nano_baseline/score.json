@@ -1,0 +1,260 @@
+{
+  "dataset": "Nano raw deployment candidates, white-ball labeling pool before training",
+  "matching": {
+    "max_frame_offset": 1,
+    "max_pixel_distance": 50,
+    "assignment": "one-to-one"
+  },
+  "overall": {
+    "tp": 512,
+    "fp": 22,
+    "fn": 178,
+    "precision": 0.9588,
+    "recall": 0.74203,
+    "f1": 0.8366,
+    "n_gt": 690,
+    "n_pred": 534,
+    "excluded_gt": 1,
+    "excluded_pred": 1,
+    "misses_with_nearby_detector_point": 149,
+    "misses_without_nearby_detector_point": 29,
+    "close_bounce_ground_truth": 116,
+    "close_bounce_matched": 24,
+    "other_bounce_ground_truth": 574,
+    "other_bounce_matched": 488,
+    "median_error_px": 3.64
+  },
+  "per_angle": {
+    "45": {
+      "tp": 213,
+      "fp": 12,
+      "fn": 45,
+      "precision": 0.94667,
+      "recall": 0.82558,
+      "f1": 0.88199,
+      "n_gt": 258,
+      "n_pred": 225,
+      "excluded_gt": 0,
+      "excluded_pred": 1,
+      "median_error_px": 3.28,
+      "misses_with_nearby_detector_point": 43,
+      "misses_without_nearby_detector_point": 2,
+      "close_bounce_ground_truth": 38,
+      "close_bounce_matched": 6,
+      "other_bounce_ground_truth": 220,
+      "other_bounce_matched": 207,
+      "local_inference_fps": 30.8
+    },
+    "0": {
+      "tp": 123,
+      "fp": 8,
+      "fn": 110,
+      "precision": 0.93893,
+      "recall": 0.5279,
+      "f1": 0.67582,
+      "n_gt": 233,
+      "n_pred": 131,
+      "excluded_gt": 1,
+      "excluded_pred": 0,
+      "median_error_px": 4.2,
+      "misses_with_nearby_detector_point": 86,
+      "misses_without_nearby_detector_point": 24,
+      "close_bounce_ground_truth": 48,
+      "close_bounce_matched": 6,
+      "other_bounce_ground_truth": 185,
+      "other_bounce_matched": 117,
+      "local_inference_fps": 29.6
+    },
+    "90": {
+      "tp": 176,
+      "fp": 2,
+      "fn": 23,
+      "precision": 0.98876,
+      "recall": 0.88442,
+      "f1": 0.93369,
+      "n_gt": 199,
+      "n_pred": 178,
+      "excluded_gt": 0,
+      "excluded_pred": 0,
+      "median_error_px": 3.45,
+      "misses_with_nearby_detector_point": 20,
+      "misses_without_nearby_detector_point": 3,
+      "close_bounce_ground_truth": 30,
+      "close_bounce_matched": 12,
+      "other_bounce_ground_truth": 169,
+      "other_bounce_matched": 164,
+      "local_inference_fps": 30.7
+    }
+  },
+  "sensitivity": {
+    "overall": {
+      "1f_25px": {
+        "tp": 498,
+        "fp": 36,
+        "fn": 192,
+        "precision": 0.93258,
+        "recall": 0.72174,
+        "f1": 0.81373
+      },
+      "2f_50px": {
+        "tp": 514,
+        "fp": 20,
+        "fn": 176,
+        "precision": 0.96255,
+        "recall": 0.74493,
+        "f1": 0.83987
+      },
+      "3f_50px": {
+        "tp": 514,
+        "fp": 20,
+        "fn": 176,
+        "precision": 0.96255,
+        "recall": 0.74493,
+        "f1": 0.83987
+      }
+    },
+    "per_angle": {
+      "45": {
+        "1f_25px": {
+          "tp": 208,
+          "fp": 17,
+          "fn": 50,
+          "precision": 0.92444,
+          "recall": 0.8062,
+          "f1": 0.86128
+        },
+        "2f_50px": {
+          "tp": 214,
+          "fp": 11,
+          "fn": 44,
+          "precision": 0.95111,
+          "recall": 0.82946,
+          "f1": 0.88613
+        },
+        "3f_50px": {
+          "tp": 214,
+          "fp": 11,
+          "fn": 44,
+          "precision": 0.95111,
+          "recall": 0.82946,
+          "f1": 0.88613
+        }
+      },
+      "0": {
+        "1f_25px": {
+          "tp": 122,
+          "fp": 9,
+          "fn": 111,
+          "precision": 0.9313,
+          "recall": 0.52361,
+          "f1": 0.67033
+        },
+        "2f_50px": {
+          "tp": 124,
+          "fp": 7,
+          "fn": 109,
+          "precision": 0.94656,
+          "recall": 0.53219,
+          "f1": 0.68132
+        },
+        "3f_50px": {
+          "tp": 124,
+          "fp": 7,
+          "fn": 109,
+          "precision": 0.94656,
+          "recall": 0.53219,
+          "f1": 0.68132
+        }
+      },
+      "90": {
+        "1f_25px": {
+          "tp": 168,
+          "fp": 10,
+          "fn": 31,
+          "precision": 0.94382,
+          "recall": 0.84422,
+          "f1": 0.89125
+        },
+        "2f_50px": {
+          "tp": 176,
+          "fp": 2,
+          "fn": 23,
+          "precision": 0.98876,
+          "recall": 0.88442,
+          "f1": 0.93369
+        },
+        "3f_50px": {
+          "tp": 176,
+          "fp": 2,
+          "fn": 23,
+          "precision": 0.98876,
+          "recall": 0.88442,
+          "f1": 0.93369
+        }
+      }
+    }
+  },
+  "diagnostic_track_window": {
+    "frames": 2,
+    "pixels": 50
+  },
+  "run": {
+    "solution": {
+      "gpu_execution": "original_gpu0_reflection_gpu0",
+      "backend": "pytorch_cuda_fp16_onnx2torch",
+      "landing_method": "source_calibrated_quadratic_flight_rescue",
+      "runtime": "single_gpu_original_and_reflected_cuda_graph_buffers",
+      "table_filter": true,
+      "ball_fusion": "reliable_middle_with_original_and_reflected_gap_votes",
+      "torch_version": "2.6.0+cu118"
+    },
+    "performance": {
+      "total_frames": 16200,
+      "infer_sec": 533.6,
+      "infer_fps": 30.4,
+      "avg_video_fps": 30.4,
+      "p50_video_fps": 30.7,
+      "p90_video_fps": 30.8
+    },
+    "validation": {
+      "n_lines": 535,
+      "n_errors": 0,
+      "n_warnings": 0,
+      "errors": [],
+      "near_dup_examples": [],
+      "videos_with_predictions": 3
+    }
+  },
+  "official_smoke_comparison": [
+    {
+      "video_id": "v000001",
+      "old_trt_predictions": 6,
+      "local_predictions": 6,
+      "same_frame_ids": true,
+      "shared_frames": 6,
+      "max_coordinate_difference_px": 0.8249,
+      "old_only_frames": [],
+      "local_only_frames": []
+    },
+    {
+      "video_id": "v000038",
+      "old_trt_predictions": 7,
+      "local_predictions": 7,
+      "same_frame_ids": true,
+      "shared_frames": 7,
+      "max_coordinate_difference_px": 1.9576,
+      "old_only_frames": [],
+      "local_only_frames": []
+    },
+    {
+      "video_id": "v000095",
+      "old_trt_predictions": 15,
+      "local_predictions": 15,
+      "same_frame_ids": true,
+      "shared_frames": 15,
+      "max_coordinate_difference_px": 0.8461,
+      "old_only_frames": [],
+      "local_only_frames": []
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "status": "proposed",
+  "frame_numbering": "inclusive_zero_based_original_frame_ids",
+  "videos": {
+    "nano_00deg": {
+      "angle": "0",
+      "source_sha256": "608b6df2cf3822d3ec08487141b07da249542f7a5d5785a89c270b434d8ab8a4",
+      "evaluation_frames": [
+        0,
+        5399
+      ],
+      "ignore_frames": [
+        [
+          3884,
+          3886
+        ]
+      ],
+      "split": {
+        "train": {
+          "frames": [
+            0,
+            3290
+          ],
+          "landings": 140
+        },
+        "validation": {
+          "frames": [
+            3291,
+            4160
+          ],
+          "landings": 46
+        },
+        "test": {
+          "frames": [
+            4161,
+            5399
+          ],
+          "landings": 47
+        }
+      }
+    },
+    "nano_45deg": {
+      "angle": "45",
+      "source_sha256": "7f01caa7c1e8a4843218034c2cceaa97c01632e54e39f9ee420fdce154e0e8a8",
+      "evaluation_frames": [
+        0,
+        5399
+      ],
+      "ignore_frames": [
+        [
+          173,
+          175
+        ]
+      ],
+      "split": {
+        "train": {
+          "frames": [
+            0,
+            3490
+          ],
+          "landings": 155
+        },
+        "validation": {
+          "frames": [
+            3491,
+            4472
+          ],
+          "landings": 52
+        },
+        "test": {
+          "frames": [
+            4473,
+            5399
+          ],
+          "landings": 51
+        }
+      }
+    },
+    "nano_90deg": {
+      "angle": "90",
+      "source_sha256": "154d9a67d5bfb699418561cf1c7498bb7cb810510afe434bc2560dc48aa8fd53",
+      "evaluation_frames": [
+        1600,
+        5399
+      ],
+      "ignore_frames": [],
+      "split": {
+        "train": {
+          "frames": [
+            1600,
+            3879
+          ],
+          "landings": 117
+        },
+        "validation": {
+          "frames": [
+            3880,
+            4599
+          ],
+          "landings": 38
+        },
+        "test": {
+          "frames": [
+            4600,
+            5399
+          ],
+          "landings": 44
+        }
+      }
+    }
+  }
+}
