@@ -1,0 +1,234 @@
+{
+  "stage": "final_stage_round6_gap_turn_contact",
+  "created_at": "2026-12-09T19:55:00Z",
+  "task": "pingpang_landing",
+  "scope": "official public validation local estimate; not hidden-test submission score",
+  "dataset": {
+    "name": "官方决赛公开验证集",
+    "videos": 15,
+    "frames": 2109,
+    "scored_landings": 92,
+    "angles_deg": [
+      0,
+      45,
+      90
+    ]
+  },
+  "candidate": {
+    "name": "乒乓球决赛候选V6",
+    "overlay_zip": {
+      "bytes": 16083,
+      "sha256": "45937e5c375774de9251efa2083b1b07e2d8959e062ebf6f028ae4f5ed6d2c36",
+      "filename": "乒乓球决赛候选V6-覆盖包.zip",
+      "files": 13
+    },
+    "source_path": "final_stage/source/verified_v6/participant/pingpang/participant",
+    "file_sha256": {
+      "ball_detector.py": {
+        "bytes": 3685,
+        "sha256": "5eb688ea49a0763cec95823817fa20a9a9ff64434a1d022c67b355adb7e175cf"
+      },
+      "boundary_contact.py": {
+        "bytes": 3406,
+        "sha256": "d7b4361e92b249f7b3d8ed07136aeed4269f753a5c11d5a7be44c1240910a8e2"
+      },
+      "confirmed_peak.py": {
+        "bytes": 2438,
+        "sha256": "05a629e2d083e7319408b21e5698c7ba5dfb666eb03d3cba427e0be6ab0f4ce1"
+      },
+      "exposure_recovery.py": {
+        "bytes": 3607,
+        "sha256": "4f9cc35fc0a8645f9fc4841ce6484e10c72d6a9d49c9e74ba1f8c26bffa733f7"
+      },
+      "motion_evidence.py": {
+        "bytes": 1349,
+        "sha256": "54b816f3e2a8ef087da5a5e93021940c8f0f6bd61be1bad36bb42cb9233094e0"
+      },
+      "observed_turn.py": {
+        "bytes": 1640,
+        "sha256": "62073899f19045acc73b9d92676c4f73627e7afc4a4361a1e35a59153b465f56"
+      },
+      "paddle_rejection.py": {
+        "bytes": 1731,
+        "sha256": "eda55337ee3aad2f3f7488a5321a72159f83996ca3b7fc70187e615d2b3e4615"
+      },
+      "partial_track.py": {
+        "bytes": 2571,
+        "sha256": "3f4db26a6e430320a7c6ac90fd05da713c5861751304543ae0686aeafd756610"
+      },
+      "plateau_contact.py": {
+        "bytes": 2544,
+        "sha256": "680a780529e7919eb11550f0898aa4bce42b71b1e71433ccd8eb3df8ec7f0397"
+      },
+      "solution.py": {
+        "bytes": 6261,
+        "sha256": "f76fa2a06bcbc0a45882ae14d78ef37a5d664da253b8fbd7fcb7954d1b0adfde"
+      },
+      "stable_surface.py": {
+        "bytes": 964,
+        "sha256": "355793af3ec1585a71d8d4edaafef7b0454133ef74363fcf1ff9e4deb1f0b438"
+      },
+      "surface_filter.py": {
+        "bytes": 2578,
+        "sha256": "833773d853eb5b1d70bc7923ca7fdc0fbec4d44c6984e3788b060aa61ffd5cda"
+      },
+      "weak_turn_contact.py": {
+        "bytes": 2797,
+        "sha256": "dff08aeeb4d373babaf795b816c45f52de6976d75a4720feb50c1d3689aa3038"
+      }
+    },
+    "application": "解压覆盖官方决赛工程 participant/pingpang/participant/；双卡入口直接运行，单卡环境用 final_stage/nano_baseline/single_gpu.patch 等价切换设备绑定"
+  },
+  "change_vs_v5": {
+    "summary": "新增 weak_turn_contact.py：当球轨迹恰好缺一帧、且断点处垂直速度由下降转为上升但冲量低于标准判据门限（9px/frame ≤ impulse < 12px/frame）、随后两帧抬升 ≥14px、并有球台轮廓/球台框支持时补一个落点。规则只处理单帧洞，3 帧以上断档不触发",
+    "public_prediction_diff": {
+      "added": [
+        ["v000094", 78]
+      ],
+      "removed": [],
+      "other_coordinate_changes": 0
+    },
+    "rejected_variants": "允许 3 帧以上断档时，遮挡 A 压力集出现 2 个误报（F1 0.8555→0.8457），因此收紧为只处理单帧洞"
+  },
+  "environment": {
+    "instance": "single NVIDIA GeForce RTX 4090（本轮实例只有 1 张卡）",
+    "tensorrt": "8.6.1",
+    "torch": "2.1.2+cu118",
+    "python": "3.10.20",
+    "decode_note": "本实例 ffmpeg NVDEC 初始化返回 CUDA_ERROR_NO_DEVICE，解码为软件路径；V4 执行路径的单卡/双卡预测逐字节一致性已在 r3-epoch200 public 上验证。V6 仅新增后处理，双卡正式入口复跑仍待补"
+  },
+  "runs": [
+    {
+      "run_id": "r6-v6-3",
+      "started_at": "2026-12-09T19:45:31",
+      "finished_at": "2026-12-09T19:46:04",
+      "infer_fps": 65.5,
+      "avg_video_fps": 64.3,
+      "p90_video_fps": 73.5,
+      "total_frames": 2109,
+      "videos": 15,
+      "predictions": 94,
+      "n_errors": 0,
+      "predictions_sha256": "6dfb4ca54e68ff1205f956b11e9bb2424bc63cf97576f532ce0a20663479310c",
+      "solution_info": {
+        "gpu_execution": "original_gpu0_reflection_gpu0",
+        "backend": "tensorrt_cached",
+        "landing_method": "source_calibrated_quadratic_flight_rescue",
+        "runtime": "persistent_buffers",
+        "table_filter": true,
+        "ball_fusion": "reliable_middle_with_original_and_reflected_gap_votes"
+      }
+    },
+    {
+      "run_id": "r6-v6-4",
+      "started_at": "2026-12-09T19:49:21",
+      "finished_at": "2026-12-09T19:49:54",
+      "infer_fps": 66.6,
+      "avg_video_fps": 65.7,
+      "p90_video_fps": 74.3,
+      "total_frames": 2109,
+      "videos": 15,
+      "predictions": 94,
+      "n_errors": 0,
+      "predictions_sha256": "6dfb4ca54e68ff1205f956b11e9bb2424bc63cf97576f532ce0a20663479310c",
+      "solution_info": {
+        "gpu_execution": "original_gpu0_reflection_gpu0",
+        "backend": "tensorrt_cached",
+        "landing_method": "source_calibrated_quadratic_flight_rescue",
+        "runtime": "persistent_buffers",
+        "table_filter": true,
+        "ball_fusion": "reliable_middle_with_original_and_reflected_gap_votes"
+      }
+    }
+  ],
+  "representative": {
+    "rule": "两次完整复测取较慢一次",
+    "fps": 65.5,
+    "predictions_sha256": "6dfb4ca54e68ff1205f956b11e9bb2424bc63cf97576f532ce0a20663479310c"
+  },
+  "score": {
+    "overall": {
+      "tp": 90,
+      "fp": 3,
+      "fn": 2,
+      "precision": 0.9677,
+      "recall": 0.9783,
+      "f1": 0.973
+    },
+    "per_angle": {
+      "0": {
+        "tp": 20,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9524,
+        "recall": 0.9524,
+        "f1": 0.9524
+      },
+      "45": {
+        "tp": 38,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.95,
+        "recall": 1.0,
+        "f1": 0.9744
+      },
+      "90": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9697,
+        "f1": 0.9846
+      }
+    }
+  },
+  "stress": [
+    {
+      "set": "dim",
+      "transform": "eq=brightness=-0.10:contrast=0.85, libx264 crf20",
+      "v5_f1": 0.9326,
+      "v6_f1": 0.9326
+    },
+    {
+      "set": "blur",
+      "transform": "gblur=sigma=1.2, libx264 crf20",
+      "v5_f1": 0.9071,
+      "v6_f1": 0.913
+    },
+    {
+      "set": "compression",
+      "transform": "libx264 crf36",
+      "v5_f1": 0.8814,
+      "v6_f1": 0.8876
+    },
+    {
+      "set": "occlusion_a",
+      "transform": "每 23 帧遮挡 3 帧, phase=(7*i)%23, 0x34323a, crf20",
+      "v5_f1": 0.8555,
+      "v6_f1": 0.8555
+    },
+    {
+      "set": "occlusion_b",
+      "transform": "每 29 帧遮挡 2 帧, phase=(11*i+5)%29, 0x586677, crf20",
+      "v5_f1": 0.9,
+      "v6_f1": 0.9061
+    }
+  ],
+  "remaining_errors": {
+    "fn": [
+      ["v000028", 35],
+      ["v000106", 158]
+    ],
+    "fp": [
+      ["v000028", 66],
+      ["v000038", 53],
+      ["v000085", 21]
+    ],
+    "notes": "v000038 f53 与 v000085 f21 的帧级检查显示球在球员手上/拍上被击中，投影落在台面区域；v000028 f35 是球被近端球员身体遮挡后在台面落点处重新出现（断档 6 帧）；v000106 f158 是远角擦边触台，轨迹在该处无转折"
+  },
+  "notes": [
+    "压力集由公开集原片按 round3 设置重新生成；同一生成集上 V5 与 V6 的对照有效",
+    "本实例 ffmpeg NVDEC 不可用，速度按软件解码 + 单卡推理测得；官方评测环境的速度需以评测环境实测为准",
+    "官方隐藏测试集未公开；0.9730 是官方公开验证集本地复测，不代表隐藏测试成绩"
+  ]
+}
