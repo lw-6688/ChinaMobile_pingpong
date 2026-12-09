@@ -1,32 +1,37 @@
 # 决赛阶段交接说明
 
-最后更新：2026-12-04（V4 已验证，实验暂停）
+最后更新：2026-12-09（V6 已验收，等待双卡入口复跑与人工反馈循环）
 阶段：2026 中国移动 AI 技术赛道决赛，乒乓球多视角落点检测
 
 ## 一分钟状态
 
-- **唯一已验证候选是 V4**：官方公开验证集整体 F1 **0.9451**（86 正确 / 4 误报 / 6 漏报），0°、45°、90° 分别为 **0.9524 / 0.9211 / 0.9688**。双 RTX 4090 两次完整复跑 **69.8 / 66.6 FPS**，预测逐字节一致，按较慢一次 **66.6 FPS** 报告。
-- **V2、V3 只作为历史对照**，不是当前提交候选。
-- **未完成**：低照度融合 `dim_vote` 的剩余压力组；`box_occlusion` 的两次发布复跑和遮挡复测。两组都还没有达到 V4 的正式验收等级。
-- **实验环境**：当次使用临时双卡 RTX 4090 实例，实验目录在 `/root/pingpong-finals`。连接凭据不写入仓库，由项目负责人单独提供。实例回收后，官方决赛基础工程需要重新获取，不能只靠本仓库恢复完整运行环境。
+- **当前候选是 V6**：官方公开验证集整体 F1 **0.9730**（90 正确 / 3 误报 / 2 漏报），0°、45°、90° 分别为 **0.9524 / 0.9744 / 0.9846**。V6 在 V5 上只加一条单帧断档弱转折恢复规则，公开集新增 1 个正确落点（v000094 f78），其余坐标零变化。
+- **V6 在单张 RTX 4090 实例上两次完整复跑 65.5 / 66.6 FPS，预测逐字节一致，0 非法**。V4 执行路径的单/双卡预测逐字节一致性已在 r3-epoch200 public 上验证；V6 的双卡正式入口复跑尚未进行，提交前应补一次。
+- **V5（0.9674）与 V4（0.9451）保留作回退候选**；V2、V3 只作历史对照。
+- **剩余公开集错误**：漏报 v000028 f35（6 帧遮挡断档）、v000106 f158（远角擦边无转折）；误报 v000028 f66、v000038 f53、v000085 f21（后两个是手/拍击球投影到台面）。下一轮人工反馈循环优先用帧级证据决定是否动这些点。
+- **压力集（V6 相对 V5）**：低照度、遮挡 A 持平；模糊 0.9071→0.9130、压缩 0.8814→0.8876、遮挡 B 0.9000→0.9061，无回归。
+- **下一步流程**：把 V6 跑在实例上，逐帧标出错误（`video_id / frame_id / 坐标 / 类型`）反馈，按「小步修改 + 双门控」继续迭代。错误帧放大工具见 `results/round6/tools/make_montage3.py`。
+- **未完成的历史方向**：低照度融合 `dim_vote` 的剩余压力组；`box_occlusion` 的发布复跑。与 V5/V6 压力集增益重叠，暂不优先。
+- **实验环境**：本轮为单卡 RTX 4090 临时实例，ffmpeg NVDEC 不可用（软件解码）。上轮实例数据备份在本机 `Desktop/pp-backup-20261209`（含 V4 工程、public_data、训练产物与日志）。
 
 ## 先读什么
 
-1. `final_stage/README.md`：四轮候选、公开集结果、压力测试和暂停状态。
-2. `final_stage/results/verified_v4.json`：机器可读结果、V4 覆盖包哈希、逐文件 SHA256 和两次复跑。
-3. `final_stage/results/round4/第四轮实验对照.csv` 与 `暂停时完整评测清单.csv`：所有第四轮运行和已完成的 25 次评测。
+1. `final_stage/README.md`：五轮候选、公开集结果、压力测试和暂停状态。
+2. `final_stage/results/verified_v5.json` 与 `round5/README.md`：V5 机器可读结果、覆盖包哈希、逐文件 SHA256、两次复跑、压力集对照和错误解剖。
+3. `final_stage/results/verified_v4.json` 与 `round4/`：V4 的历史验收记录和回退依据。
 4. `final_stage/source/pending_experiments/`：低照度融合、箱体遮挡、空间投票和轨迹恢复的源码及队列脚本。
 
 ## 当前候选与产物
 
-- 已验证覆盖包：`releases/final_stage/乒乓球决赛候选V4-覆盖包.zip`，11 个文件，SHA256 `3b4930dbd9f0442811656ab03393571dcbd10f5798f54c1840779cf92da0c82d`。
-- 解压后的源码：`final_stage/source/verified_v4/participant/pingpang/participant/`。
-- 两次正式复跑：`final_stage/results/round4/r4-final-1/`、`r4-final-2/`。
+- 当前覆盖包：`releases/final_stage/乒乓球决赛候选V6-覆盖包.zip`，13 个文件，SHA256 `45937e5c375774de9251efa2083b1b07e2d8959e062ebf6f028ae4f5ed6d2c36`（本地交付产物，未入 Git）。
+- 解压后的源码：`final_stage/source/verified_v6/participant/pingpang/participant/`；补丁 `final_stage/patches/v5-to-v6.patch`。
+- 两次单卡复跑：`final_stage/results/round6/r6-v6-3/`、`r6-v6-4/`；压力集对照 `results/round6/stress/`；错误帧工具 `results/round6/tools/`。
+- 上一轮覆盖包：`releases/final_stage/乒乓球决赛候选V5-覆盖包.zip`（12 文件，SHA256 `90dcde66dec4282d995ced8872e1c78e828d593bd517668067040cebdcfc4721`）；源码 `source/verified_v5/`、复跑 `results/round5/`。
+- 回退候选：V4 覆盖包 `releases/final_stage/乒乓球决赛候选V4-覆盖包.zip`，11 个文件，SHA256 `3b4930dbd9f0442811656ab03393571dcbd10f5798f54c1840779cf92da0c82d`；两次复跑在 `results/round4/r4-final-1/`、`r4-final-2/`。
 - 暂停时源码：`releases/final_stage/乒乓球决赛待续实验源码.zip`，SHA256 `a750abef318ebeadc2018aa878ad387ba285cd9d4af503b0a7eea831c8260443`。
-- 对照视频：Hugging Face 的 `validation/final_stage/videos/`。
-- Hugging Face 验证记录：`validation/final_stage/`；`validation/CURRENT_DELIVERY.json` 的 `final_stage` 字段。
+- 对照视频与 Hugging Face 验证记录：`validation/final_stage/`；`validation/CURRENT_DELIVERY.json` 的 `final_stage` 字段（V5/V6 尚未上传 HF）。
 
-V4 是**覆盖包**，不是官方完整工程：内层 `participant/pingpang/participant/` 覆盖到官方决赛工程同名目录，保留官方 `core`、`run.py`、`validate.py` 和完整性锚点，入口仍是 `participant.solution:Solution`。需要两张可用 GPU。
+V6 是**覆盖包**，不是官方完整工程：内层 `participant/pingpang/participant/` 覆盖到官方决赛工程同名目录，保留官方 `core`、`run.py`、`validate.py` 和完整性锚点，入口仍是 `participant.solution:Solution`。双卡环境直接运行；单卡环境用 `nano_baseline/single_gpu.patch` 等价切换。
 
 ## 已用运行入口
 
@@ -63,15 +68,18 @@ PINGPONG_INPUT=/root/pingpong-finals/openttgames bash run_release.sh r4-final-op
 
 ### 3. 验收和取舍
 
-- 只有**两次正式入口复跑预测逐字节一致**、`0` 非法、速度仍高于 50 FPS，并且公开集与压力集不劣于 V4，才考虑替换 V4。
-- `dim_vote` 目前只在公开集有单次结果；`box_occlusion` 在遮挡 A 和模糊上有增益，但还没有完成发布复跑。两者都必须单独补全，不能把未完成运行和 V4 的 0.9451 混在一起汇报。
+- 只有**两次正式入口复跑预测逐字节一致**、`0` 非法、速度仍高于 50 FPS，并且公开集与压力集不劣于现有候选，才考虑替换。V6 已完成单卡两次复跑和公开集/压力集对照，双卡正式入口复跑待补。
+- V6 的下一轮：把候选跑在实例上，人工逐帧标错误并反馈（建议 `video_id / frame_id / 坐标 / 类型`），我们用 `results/round6/tools/make_montage3.py` 复现证据后做小步定向修复。
+- 当前剩余错误：v000028 f35（6 帧遮挡断档）、v000106 f158（远角擦边无转折）；v000028 f66、v000038 f53、v000085 f21。f53/f21 的视觉证据是手/拍击球，不能用纯轨迹规则安全抑制。
+- `dim_vote`/`box_occlusion` 与 V5/V6 的压力集增益高度重叠，优先级下调；不要在未完成验收时和 V6 的 0.9730 混在一起汇报。
 - 已放弃：`spatial_vote` 公开集 0.9231，低于 V3；`recovery_trace` 0.9333，与 V3 持平且无增量。
 
 ## 口径与风险
 
 - 所有分数都是官方公开验证集本地复测，**不是隐藏测试成绩**，也不代表平台最终排名。
-- 决赛落点 F1 占 51 分，速度占 9 分，50 FPS 以上速度满分；V4 的较慢复跑 66.6 FPS 有约 16.6 FPS 余量，但新实例的 GPU、解码和后处理环境可能不同，必须重测。
-- 本阶段不继续 Jetson/INT8 边缘部署；按 Issue #2 的约定走原始双卡路线。
+- 决赛落点 F1 占 51 分，速度占 9 分，50 FPS 以上速度满分；V6 在单卡软件解码实例上 65.5 FPS，仍高于 50，但官方环境的 GPU/解码可能不同，必须重测。
+- 本轮单卡实例的 ffmpeg NVDEC 不可用；不能把本轮 65-68 FPS 直接当作官方速度分依据。
+- 本阶段不继续 Jetson/INT8 边缘部署；nano 自采训练只服务端侧，不进比赛提交。
 - 不要把 SSH、令牌、实例凭据、官方原视频或 GT 写入任何仓库。
 
 ## 给接手 Agent 的启动提示词
@@ -80,16 +88,18 @@ PINGPONG_INPUT=/root/pingpong-finals/openttgames bash run_release.sh r4-final-op
 我在做中国移动 AI 技术赛道决赛「乒乓球多视角落点检测」。先读仓库里的
 final_stage/HANDOFF.md 和 final_stage/README.md，不要从头重新设计方案。
 
-当前已验证候选是 V4：官方公开集 F1 0.9451（86/4/6），双 RTX 4090 两次
-69.8/66.6 FPS，预测逐字节一致；V2、V3 只作历史对照。决赛落点 F1 占 51 分，
-速度占 9 分，50 FPS 以上速度满分。本阶段只走原始双卡路线，不做 Jetson。
+当前候选是 V6：官方公开集 F1 0.9730（90/3/2），0/45/90 度为
+0.9524/0.9744/0.9846；在单张 4090 上两次复跑 65.5/66.6 FPS，预测逐字节一致。
+V6 只改后处理：V5 的边界落点恢复 + 轨迹跳变抑制，加一条单帧断档弱转折恢复；
+源码在 source/verified_v6/，结果与错误解剖在 results/round6/。V5 0.9674、V4 0.9451
+保留作回退。
 
-暂停时剩两个未完成方向：dim_vote 低照度融合（public 已完成，dark 只跑了
-5/15 段）和 box_occlusion 的发布复跑。源码和队列脚本在
-final_stage/source/pending_experiments/，完成记录和剩余清单在
-final_stage/results/round4/。
+待办：在双卡环境跑一次 V6 正式入口复跑（预测应逐字节一致、0 非法、≥50 FPS）；
+按人工反馈循环逐帧标错误（video_id/frame_id/坐标/类型），继续小步修复。
+剩余公开集错误：v000028 f35、v000106 f158 两个漏报；v000028 f66、v000038 f53、
+v000085 f21 三个误报（f53/f21 是手/拍击球投影到台面）。
+nano 自采续训练只服务端侧部署，不要用它替换比赛候选（public 会掉点）。
 
-先核对当前实例和官方决赛工程是否还在，再决定是否恢复这两组实验；如果实例
-已回收，先说明重建基线需要哪些官方文件。任何替换 V4 的结论都必须经过两次
-正式入口复跑、0 非法、速度不低于 50 FPS，并单独报告公开集和压力集变化。
+任何替换 V6 的结论都必须经过两次正式入口复跑、0 非法、速度不低于 50 FPS，
+并单独报告公开集和压力集变化。
 ```
