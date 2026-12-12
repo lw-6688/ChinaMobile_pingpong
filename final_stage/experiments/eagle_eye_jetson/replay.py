@@ -346,6 +346,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
              "stages": stages.summary()}
     if live:
         stats["camera"] = camera_stats(timestamps)
+    if hasattr(detector, "mirrors"):
+        stats["mirror_windows"] = detector.mirrors
     print(json.dumps({key: value for key, value in stats.items() if key != "stages"}), flush=True)
     return rows, stats
 
@@ -362,6 +364,11 @@ def main():
                         help="camera mode, or a lossless downscale of original replay frames")
     parser.add_argument("--ball-input", choices=("384x216", "512x288"), default="384x216",
                         help="run the selected fixed-shape ball engine")
+    from adaptive_views import POLICIES
+    parser.add_argument("--views", choices=("both",) + POLICIES, default="both",
+                        help="main window policy, exposure recovery still uses both views")
+    parser.add_argument("--early-retry", action="store_true",
+                        help="skip the second exposure pass when the first fails")
     parser.add_argument("--camera-index", type=int, help="read V4L2 RGB camera instead of video files")
     parser.add_argument("--camera-raw", action="store_true", help="convert YUYV directly to RGB")
     parser.add_argument("--save-track", action="store_true", help="save replay ball observations for comparison")
@@ -388,6 +395,10 @@ def main():
         parser.error("prepare-ahead requires a three-stage variant")
     if args.ball_input == "512x288" and args.variant.startswith("batch"):
         parser.error("the prebuilt paired engine uses 384x216")
+    if args.views != "both" and args.variant.startswith("batch"):
+        parser.error("conditional views require separate engines")
+    if args.early_retry and args.views == "both":
+        parser.error("early-retry requires an adaptive view policy")
     ball_size = (512, 288) if args.ball_input == "512x288" else (384, 216)
     ball_engine = FULL_ENGINE if args.ball_input == "512x288" else SMALL_ENGINE
     runner = benchmark
@@ -457,6 +468,10 @@ def main():
         context.info["cuda_graph"] = args.cuda_graph
         context.info["prepare_ahead"] = args.prepare_ahead
         context.info["ball_input"] = args.ball_input
+        context.info["views"] = args.views
+        context.info["early_retry"] = args.early_retry
+        if args.views != "both":
+            context.info["ball"] = f"TensorRT FP16, {args.views} with dual exposure retry"
 
     runner.prepare_ball = prepare_candidate
     with ExitStack() as resources:
@@ -471,6 +486,11 @@ def main():
                 return BatchedDetector(*args, infer_pair=infer_pair, **kwargs)
 
             runner.solution_v6.VotingBallDetector = detector
+        elif args.views != "both":
+            from functools import partial
+            from adaptive_views import AdaptiveDetector
+            runner.solution_v6.VotingBallDetector = partial(AdaptiveDetector, policy=args.views,
+                                                           early_retry=args.early_retry)
         runner.main()
 
 
