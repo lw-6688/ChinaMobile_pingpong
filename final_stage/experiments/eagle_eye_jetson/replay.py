@@ -137,18 +137,20 @@ class BatchedDetector(ExposureRetry):
         return point
 
 
-def configure_camera(decoder, width, height, raw):
+def configure_camera(decoder, width, height, raw, buffers=2):
     if not decoder.isOpened():
         raise RuntimeError("Cannot open the RealSense RGB camera")
     settings = ((cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"YUYV")),
                 (cv2.CAP_PROP_FRAME_WIDTH, width), (cv2.CAP_PROP_FRAME_HEIGHT, height),
                 (cv2.CAP_PROP_FPS, 30), (cv2.CAP_PROP_CONVERT_RGB, int(not raw)),
-                (cv2.CAP_PROP_BUFFERSIZE, 2))
+                (cv2.CAP_PROP_BUFFERSIZE, buffers))
     for prop, value in settings:
         if not decoder.set(prop, value):
             raise RuntimeError(f"Camera rejected property {prop}={value}")
     if decoder.get(cv2.CAP_PROP_FPS) != 30:
         raise RuntimeError("Camera did not negotiate 30 FPS")
+    if decoder.get(cv2.CAP_PROP_BUFFERSIZE) != buffers:
+        raise RuntimeError("Unexpected V4L2 buffer count")
     for _ in range(5):
         if not decoder.grab():
             raise RuntimeError("Frame unavailable during camera warm-up")
@@ -164,6 +166,8 @@ def camera_stats(timestamps):
             "timestamp_observed_fps": (len(timestamps) - 1) * 1000 / (timestamps[-1] - timestamps[0]),
             "interval_p95_ms": float(np.quantile(periods, .95)),
             "gaps_over_1_5_frame_intervals": int(np.sum(periods > 1.5 * expected_period_ms)),
+            "gap_end_indexes": (np.flatnonzero(source_intervals > 1) + 1).tolist(),
+            "max_interval_ms": float(np.max(periods)),
             "estimated_unread_frames": int(np.sum(source_intervals - 1))}
 
 
@@ -251,7 +255,7 @@ def queued_frames(read, detect, count, depth, stages):
 
 def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count, *,
                   decode_ahead, size, camera_index, camera_raw, stages, track_path, queue_depth, prepare_ahead,
-                  ball_size, source_video=None):
+                  ball_size, source_video=None, camera_buffers=2):
     """Overlap ordered frame I/O, detection and CPU postprocessing."""
     live = camera_index is not None
     width, height = size
@@ -303,7 +307,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
 
     try:
         if live:
-            configure_camera(decoder, width, height, camera_raw)
+            configure_camera(decoder, width, height, camera_raw, camera_buffers)
         elif not decoder.isOpened() or (start_frame and not decoder.set(cv2.CAP_PROP_POS_FRAMES, start_frame)):
             raise RuntimeError(f"Cannot seek to {start_frame} in {video.path}")
         solution.reset(video)
@@ -370,6 +374,7 @@ def main():
     parser.add_argument("--early-retry", action="store_true",
                         help="skip the second exposure pass when the first fails")
     parser.add_argument("--camera-index", type=int, help="read V4L2 RGB camera instead of video files")
+    parser.add_argument("--camera-buffers", type=int, choices=range(2, 13), default=2)
     parser.add_argument("--camera-raw", action="store_true", help="convert YUYV directly to RGB")
     parser.add_argument("--save-track", action="store_true", help="save replay ball observations for comparison")
     parser.add_argument("--queue-depth", type=int, choices=range(1, 9),
@@ -446,7 +451,8 @@ def main():
                                  size=size, camera_index=args.camera_index,
                                  camera_raw=args.camera_raw, stages=stages,
                                  track_path=args.output if args.save_track else None, queue_depth=args.queue_depth,
-                                 prepare_ahead=args.prepare_ahead, ball_size=ball_size, source_video=source_video)
+                                 prepare_ahead=args.prepare_ahead, ball_size=ball_size, source_video=source_video,
+                                 camera_buffers=args.camera_buffers)
 
         if args.manifest is None:
             runner.run_clip = replay_pipeline
@@ -470,6 +476,8 @@ def main():
         context.info["ball_input"] = args.ball_input
         context.info["views"] = args.views
         context.info["early_retry"] = args.early_retry
+        if args.camera_index is not None:
+            context.info["camera_buffers"] = args.camera_buffers
         if args.views != "both":
             context.info["ball"] = f"TensorRT FP16, {args.views} with dual exposure retry"
 
