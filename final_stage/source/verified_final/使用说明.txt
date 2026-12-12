@@ -1,0 +1,11 @@
+乒乓球决赛最终版 · 网带复核
+
+将压缩包中的 participant/pingpang/participant/ 覆盖到官方决赛工程同名目录。
+保留官方 core、run.py、run.sh、validate.py 和完整性清单。
+官方默认入口为 participant.solution:Solution。
+包内包含球、球台和 RTMO-S 的 ONNX 权重。使用带 TensorRT 与 ONNX Runtime CUDA 的比赛环境。
+程序使用 GPU 0 运行原图。两张卡可见时使用 GPU 1 运行翻转图，单卡时使用 GPU 0。
+
+单卡 RTX 4090 默认入口两次全量公开集复跑为 65.6 / 69.3 FPS。
+两次均为 92 个正确落点、0 误报、0 漏报，预测与网带版的完整验收结果逐字节一致。
+该记录覆盖官方公开验证集。正式双卡入口与隐藏集结果待平台验证。

@@ -1,0 +1,678 @@
+{
+  "candidate": "网带复核版",
+  "hardware": "单张 NVIDIA GeForce RTX 4090",
+  "benchmark": [
+    {
+      "dataset": "官方公开集 第一次",
+      "baseline": {
+        "name": "r14-net-current-public",
+        "overall": {
+          "tp": 92,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9892,
+          "recall": 1.0,
+          "f1": 0.9946
+        },
+        "angles": {
+          "0": 0.9767,
+          "45": 1.0,
+          "90": 1.0
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 30.7,
+          "infer_fps": 68.6,
+          "avg_video_fps": 67.8,
+          "p50_video_fps": 68.2,
+          "p90_video_fps": 72.5
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "38d4ead8d7cd5f9f053fec11ba737aaf7cae32621a449ab28ce55c0e84151d83"
+      },
+      "candidate": {
+        "name": "r14-net-public-1",
+        "overall": {
+          "tp": 92,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "angles": {
+          "0": 1.0,
+          "45": 1.0,
+          "90": 1.0
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 32.7,
+          "infer_fps": 64.5,
+          "avg_video_fps": 63.8,
+          "p50_video_fps": 64.6,
+          "p90_video_fps": 66.8
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 8,
+          "tapes_located": 8,
+          "rejected": 1
+        },
+        "prediction_sha256": "8bc8385c953fab792c8109a36f238c06c96f23213782d5a39eb176f1dec6b45e"
+      },
+      "removed": [
+        {
+          "frame_id": 66,
+          "video_id": "v000028",
+          "x": 1024.0536037354334,
+          "y": 589.0040174533071
+        }
+      ],
+      "added": []
+    },
+    {
+      "dataset": "官方公开集 第二次",
+      "baseline": {
+        "name": "r14-net-current-public",
+        "overall": {
+          "tp": 92,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9892,
+          "recall": 1.0,
+          "f1": 0.9946
+        },
+        "angles": {
+          "0": 0.9767,
+          "45": 1.0,
+          "90": 1.0
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 30.7,
+          "infer_fps": 68.6,
+          "avg_video_fps": 67.8,
+          "p50_video_fps": 68.2,
+          "p90_video_fps": 72.5
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "38d4ead8d7cd5f9f053fec11ba737aaf7cae32621a449ab28ce55c0e84151d83"
+      },
+      "candidate": {
+        "name": "r14-net-public-2",
+        "overall": {
+          "tp": 92,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "angles": {
+          "0": 1.0,
+          "45": 1.0,
+          "90": 1.0
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 35.6,
+          "infer_fps": 59.2,
+          "avg_video_fps": 58.6,
+          "p50_video_fps": 57.6,
+          "p90_video_fps": 70.4
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 8,
+          "tapes_located": 8,
+          "rejected": 1
+        },
+        "prediction_sha256": "8bc8385c953fab792c8109a36f238c06c96f23213782d5a39eb176f1dec6b45e"
+      },
+      "removed": [
+        {
+          "frame_id": 66,
+          "video_id": "v000028",
+          "x": 1024.0536037354334,
+          "y": 589.0040174533071
+        }
+      ],
+      "added": []
+    },
+    {
+      "dataset": "低照度",
+      "baseline": {
+        "name": "r13-corner-dim",
+        "overall": {
+          "tp": 84,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9767,
+          "recall": 0.913,
+          "f1": 0.9438
+        },
+        "angles": {
+          "0": 0.85,
+          "45": 0.973,
+          "90": 0.9688
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 30.9,
+          "infer_fps": 68.2,
+          "avg_video_fps": 67.3,
+          "p50_video_fps": 67.4,
+          "p90_video_fps": 70.6
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "dae7c860a5b1a2391e0e833f0dca1fdc3aa0443bf3cc334e1b17f786be6fdb58"
+      },
+      "candidate": {
+        "name": "r14-net-dim",
+        "overall": {
+          "tp": 84,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9767,
+          "recall": 0.913,
+          "f1": 0.9438
+        },
+        "angles": {
+          "0": 0.85,
+          "45": 0.973,
+          "90": 0.9688
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 31.6,
+          "infer_fps": 66.8,
+          "avg_video_fps": 66.2,
+          "p50_video_fps": 65.4,
+          "p90_video_fps": 71.8
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 7,
+          "tapes_located": 7,
+          "rejected": 0
+        },
+        "prediction_sha256": "dae7c860a5b1a2391e0e833f0dca1fdc3aa0443bf3cc334e1b17f786be6fdb58"
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "dataset": "运动模糊",
+      "baseline": {
+        "name": "r13-corner-blur",
+        "overall": {
+          "tp": 86,
+          "fp": 6,
+          "fn": 6,
+          "precision": 0.9348,
+          "recall": 0.9348,
+          "f1": 0.9348
+        },
+        "angles": {
+          "0": 0.8293,
+          "45": 0.987,
+          "90": 0.9394
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 31.0,
+          "infer_fps": 68.1,
+          "avg_video_fps": 67.3,
+          "p50_video_fps": 67.8,
+          "p90_video_fps": 72.2
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "841b3bade0a1bd1f6f570e97a7b0901c60f49c782bc1e0814b482cd2c348fd59"
+      },
+      "candidate": {
+        "name": "r14-net-blur",
+        "overall": {
+          "tp": 86,
+          "fp": 6,
+          "fn": 6,
+          "precision": 0.9348,
+          "recall": 0.9348,
+          "f1": 0.9348
+        },
+        "angles": {
+          "0": 0.8293,
+          "45": 0.987,
+          "90": 0.9394
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 32.3,
+          "infer_fps": 65.3,
+          "avg_video_fps": 64.3,
+          "p50_video_fps": 63.6,
+          "p90_video_fps": 73.4
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 8,
+          "tapes_located": 8,
+          "rejected": 0
+        },
+        "prediction_sha256": "841b3bade0a1bd1f6f570e97a7b0901c60f49c782bc1e0814b482cd2c348fd59"
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "dataset": "强压缩",
+      "baseline": {
+        "name": "r13-corner-compression",
+        "overall": {
+          "tp": 81,
+          "fp": 6,
+          "fn": 11,
+          "precision": 0.931,
+          "recall": 0.8804,
+          "f1": 0.905
+        },
+        "angles": {
+          "0": 0.7895,
+          "45": 0.9487,
+          "90": 0.9206
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 31.7,
+          "infer_fps": 66.6,
+          "avg_video_fps": 65.7,
+          "p50_video_fps": 64.5,
+          "p90_video_fps": 72.4
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "e21b362b3eb74f40d768ad0bfba2dce70c073fa6c4165ee70a0b559f0d67d8c2"
+      },
+      "candidate": {
+        "name": "r14-net-compression",
+        "overall": {
+          "tp": 81,
+          "fp": 6,
+          "fn": 11,
+          "precision": 0.931,
+          "recall": 0.8804,
+          "f1": 0.905
+        },
+        "angles": {
+          "0": 0.7895,
+          "45": 0.9487,
+          "90": 0.9206
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 31.2,
+          "infer_fps": 67.5,
+          "avg_video_fps": 66.8,
+          "p50_video_fps": 66.3,
+          "p90_video_fps": 71.3
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 5,
+          "tapes_located": 5,
+          "rejected": 0
+        },
+        "prediction_sha256": "e21b362b3eb74f40d768ad0bfba2dce70c073fa6c4165ee70a0b559f0d67d8c2"
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "dataset": "遮挡 A",
+      "baseline": {
+        "name": "r13-corner-occlusion_a",
+        "overall": {
+          "tp": 76,
+          "fp": 5,
+          "fn": 16,
+          "precision": 0.9383,
+          "recall": 0.8261,
+          "f1": 0.8786
+        },
+        "angles": {
+          "0": 0.8837,
+          "45": 0.9014,
+          "90": 0.8475
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 32.0,
+          "infer_fps": 65.9,
+          "avg_video_fps": 65.1,
+          "p50_video_fps": 66.2,
+          "p90_video_fps": 68.7
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "38de915c83d9f233c1d2173d15e2897d3f778efde081564cf424bf516e18703a"
+      },
+      "candidate": {
+        "name": "r14-net-occlusion_a",
+        "overall": {
+          "tp": 76,
+          "fp": 5,
+          "fn": 16,
+          "precision": 0.9383,
+          "recall": 0.8261,
+          "f1": 0.8786
+        },
+        "angles": {
+          "0": 0.8837,
+          "45": 0.9014,
+          "90": 0.8475
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 30.3,
+          "infer_fps": 69.5,
+          "avg_video_fps": 68.5,
+          "p50_video_fps": 69.5,
+          "p90_video_fps": 74.2
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 6,
+          "tapes_located": 6,
+          "rejected": 0
+        },
+        "prediction_sha256": "38de915c83d9f233c1d2173d15e2897d3f778efde081564cf424bf516e18703a"
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "dataset": "遮挡 B",
+      "baseline": {
+        "name": "r13-corner-occlusion_b",
+        "overall": {
+          "tp": 84,
+          "fp": 5,
+          "fn": 8,
+          "precision": 0.9438,
+          "recall": 0.913,
+          "f1": 0.9282
+        },
+        "angles": {
+          "0": 0.9268,
+          "45": 0.9211,
+          "90": 0.9375
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 31.2,
+          "infer_fps": 67.6,
+          "avg_video_fps": 66.5,
+          "p50_video_fps": 64.7,
+          "p90_video_fps": 73.0
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "d6c94da4b2f4e25e6ffd104919f59142acc8b463a6a34e4b28b1ff2f4166a933"
+      },
+      "candidate": {
+        "name": "r14-net-occlusion_b",
+        "overall": {
+          "tp": 84,
+          "fp": 4,
+          "fn": 8,
+          "precision": 0.9545,
+          "recall": 0.913,
+          "f1": 0.9333
+        },
+        "angles": {
+          "0": 0.95,
+          "45": 0.9211,
+          "90": 0.9375
+        },
+        "performance": {
+          "total_frames": 2109,
+          "infer_sec": 32.2,
+          "infer_fps": 65.4,
+          "avg_video_fps": 64.7,
+          "p50_video_fps": 65.0,
+          "p90_video_fps": 68.6
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 6,
+          "tapes_located": 6,
+          "rejected": 1
+        },
+        "prediction_sha256": "dbc3f9306baf60b1459a6429d1f73b6b28ac8badd573be5c539b41fb35ab8b13"
+      },
+      "removed": [
+        {
+          "frame_id": 66,
+          "video_id": "v000028",
+          "x": 1024.200869041473,
+          "y": 589.3248795388057
+        }
+      ],
+      "added": []
+    },
+    {
+      "dataset": "Nano 正视原片",
+      "baseline": {
+        "name": "r14-net-current-nano-clean",
+        "overall": {
+          "tp": 30,
+          "fp": 5,
+          "fn": 17,
+          "precision": 0.8571,
+          "recall": 0.6383,
+          "f1": 0.7317
+        },
+        "angles": {
+          "0": 0.7317,
+          "45": 0.0,
+          "90": 0.0
+        },
+        "performance": {
+          "total_frames": 1239,
+          "infer_sec": 16.0,
+          "infer_fps": 77.4,
+          "avg_video_fps": 77.4,
+          "p50_video_fps": 77.4,
+          "p90_video_fps": 77.4
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "b312fdb36f2d47c5bb0c3a8d8e203549f4c514b051815e5f3a1b3cf65d3214d5"
+      },
+      "candidate": {
+        "name": "r14-net-nano-clean",
+        "overall": {
+          "tp": 30,
+          "fp": 5,
+          "fn": 17,
+          "precision": 0.8571,
+          "recall": 0.6383,
+          "f1": 0.7317
+        },
+        "angles": {
+          "0": 0.7317,
+          "45": 0.0,
+          "90": 0.0
+        },
+        "performance": {
+          "total_frames": 1239,
+          "infer_sec": 16.2,
+          "infer_fps": 76.5,
+          "avg_video_fps": 76.5,
+          "p50_video_fps": 76.5,
+          "p90_video_fps": 76.5
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 27,
+          "tapes_located": 0,
+          "rejected": 0
+        },
+        "prediction_sha256": "b312fdb36f2d47c5bb0c3a8d8e203549f4c514b051815e5f3a1b3cf65d3214d5"
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "dataset": "Nano 正视遮挡",
+      "baseline": {
+        "name": "r14-net-current-nano-occluded",
+        "overall": {
+          "tp": 29,
+          "fp": 4,
+          "fn": 18,
+          "precision": 0.8788,
+          "recall": 0.617,
+          "f1": 0.725
+        },
+        "angles": {
+          "0": 0.725,
+          "45": 0.0,
+          "90": 0.0
+        },
+        "performance": {
+          "total_frames": 1239,
+          "infer_sec": 16.2,
+          "infer_fps": 76.6,
+          "avg_video_fps": 76.6,
+          "p50_video_fps": 76.6,
+          "p90_video_fps": 76.6
+        },
+        "validation_errors": 0,
+        "net_review": null,
+        "prediction_sha256": "d2597cfa5ef35551aad2f29f8aead930024b3fd43420d92b2ac983a893cf80a4"
+      },
+      "candidate": {
+        "name": "r14-final-nano-occluded",
+        "overall": {
+          "tp": 29,
+          "fp": 4,
+          "fn": 18,
+          "precision": 0.8788,
+          "recall": 0.617,
+          "f1": 0.725
+        },
+        "angles": {
+          "0": 0.725,
+          "45": 0.0,
+          "90": 0.0
+        },
+        "performance": {
+          "total_frames": 1239,
+          "infer_sec": 17.1,
+          "infer_fps": 72.4,
+          "avg_video_fps": 72.5,
+          "p50_video_fps": 72.5,
+          "p90_video_fps": 72.5
+        },
+        "validation_errors": 0,
+        "net_review": {
+          "turn_windows": 25,
+          "tapes_located": 0,
+          "rejected": 0
+        },
+        "prediction_sha256": "d2597cfa5ef35551aad2f29f8aead930024b3fd43420d92b2ac983a893cf80a4"
+      },
+      "removed": [],
+      "added": []
+    }
+  ],
+  "submission_entry": {
+    "check_solution_passed": true,
+    "public": [
+      {
+        "run": "r14-final-entry-public-1",
+        "score": {
+          "tp": 92,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fps": 65.6,
+        "validation_errors": 0,
+        "predictions_sha256": "8bc8385c953fab792c8109a36f238c06c96f23213782d5a39eb176f1dec6b45e",
+        "gpu_execution": "original_gpu0_reflection_gpu0"
+      },
+      {
+        "run": "r14-final-entry-public-2",
+        "score": {
+          "tp": 92,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fps": 69.3,
+        "validation_errors": 0,
+        "predictions_sha256": "8bc8385c953fab792c8109a36f238c06c96f23213782d5a39eb176f1dec6b45e",
+        "gpu_execution": "original_gpu0_reflection_gpu0"
+      }
+    ],
+    "occlusion_b": {
+      "run": "r14-final-entry-occlusion-b",
+      "score": {
+        "tp": 84,
+        "fp": 4,
+        "fn": 8,
+        "precision": 0.9545,
+        "recall": 0.913,
+        "f1": 0.9333
+      },
+      "fps": 67.6,
+      "validation_errors": 0,
+      "predictions_sha256": "dbc3f9306baf60b1459a6429d1f73b6b28ac8badd573be5c539b41fb35ab8b13",
+      "gpu_execution": "original_gpu0_reflection_gpu0"
+    },
+    "tested_files": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ball_detector.py": "5eb688ea49a0763cec95823817fa20a9a9ff64434a1d022c67b355adb7e175cf",
+      "ball_vote_detector.py": "09b36f1dc359d8e4caa9bae92e7d7b6b43921780ec840d023021ab1fe01c87f2",
+      "ballistic_contact_events.py": "5315058b1d16f93a89cdd45c966e2c40d49fdb3bd5213b5e6e1a5592b3af2cac",
+      "base_solution.py": "b62654aeb39d96c63ee237cc9fba342d060530066fd5c3512909f5a0689b6dc3",
+      "body_occlusion_trial.py": "9d7dd89e89888310cf38b9632073428d792739f469f1f53e6f133d1856d4322c",
+      "boundary_contact.py": "d7b4361e92b249f7b3d8ed07136aeed4269f753a5c11d5a7be44c1240910a8e2",
+      "configs/contact.json": "6b2f9af9953f60740a16417bc2c35a7041a8ba5d85384257dccebe7f4d4c38f2",
+      "configs/table.json": "19969a11098c0bb0ef1fa234ce00896d48cdf64593be4778f2493f6a7445f834",
+      "confirmed_peak.py": "05a629e2d083e7319408b21e5698c7ba5dfb666eb03d3cba427e0be6ab0f4ce1",
+      "corner_contact_trial.py": "02f3f944315963876dc01c551d2c86108b4510481d6a34bb190983f9945e8c7f",
+      "dual_ball_vote_detector.py": "ea9f8cdf4398b16b2c69a140d095dcf4ae186848f924dcb7bbc719dc0514129c",
+      "exposure_recovery.py": "4f9cc35fc0a8645f9fc4841ce6484e10c72d6a9d49c9e74ba1f8c26bffa733f7",
+      "gap_reappearance_trial.py": "c4aadc5eeb702dc0afc1cd99eb0842ec52db4480073da96f12f2fa4c8f40f4d7",
+      "landing_events.py": "25da24a61e889c63c32c1d4d4bcdda71ece37ebfa886e0c3755c038d04d9cadd",
+      "motion_evidence.py": "54b816f3e2a8ef087da5a5e93021940c8f0f6bd61be1bad36bb42cb9233094e0",
+      "observed_turn.py": "62073899f19045acc73b9d92676c4f73627e7afc4a4361a1e35a59153b465f56",
+      "paddle_rejection.py": "eda55337ee3aad2f3f7488a5321a72159f83996ca3b7fc70187e615d2b3e4615",
+      "partial_track.py": "3f4db26a6e430320a7c6ac90fd05da713c5861751304543ae0686aeafd756610",
+      "plateau_contact.py": "680a780529e7919eb11550f0898aa4bce42b71b1e71433ccd8eb3df8ec7f0397",
+      "pose_streaming_trial.py": "d172cb9c8214d48c567afad456050b3ae24ec0aa48c3db144f551b54b78a8b9a",
+      "runtime.py": "8a9db4bb02b6664c5a42bb89587ad34a03625f9c8b9e091a8d2265e13694a0a8",
+      "solution.py": "ec32f2f6800cce0ee6a2343cdbe305be31fffb618af8cbd0078593e3867f1ab5",
+      "solution_v6.py": "ffb6137d91491609cc4cd6371b810d998a0362be5dbc213fb1094ea3bc260395",
+      "stable_surface.py": "355793af3ec1585a71d8d4edaafef7b0454133ef74363fcf1ff9e4deb1f0b438",
+      "surface_filter.py": "833773d853eb5b1d70bc7923ca7fdc0fbec4d44c6984e3788b060aa61ffd5cda",
+      "table_box_decoder.py": "2a84cf5f0f7d79937837f07a0d954794ef1cf6ed782efaffa94554751222635b",
+      "table_locator.py": "8af217b09c150a819c67361e95a52d2a92ca341ee6c43985d693d21563f4afb7",
+      "weak_turn_contact.py": "dff08aeeb4d373babaf795b816c45f52de6976d75a4720feb50c1d3689aa3038",
+      "weights/ball.onnx": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "weights/rtmo-s.onnx": "d0703d40d19f3921da51ae725402d5fdae4d2478c7442072d3101bd396f370d8",
+      "weights/table.onnx": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0"
+    }
+  }
+}

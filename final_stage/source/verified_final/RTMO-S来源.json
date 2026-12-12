@@ -1,0 +1,7 @@
+{
+  "model": "OpenMMLab RTMO-S Body7, 640 × 640",
+  "upstream": "https://github.com/open-mmlab/mmpose/tree/main/configs/body_2d_keypoint/rtmo/body7",
+  "archive": "https://download.openmmlab.com/mmpose/v1/projects/rtmo/onnx_sdk/rtmo-s_8xb32-600e_body7-640x640-dac2bf74_20231211.zip",
+  "archive_entry": "end2end.onnx",
+  "sha256": "d0703d40d19f3921da51ae725402d5fdae4d2478c7442072d3101bd396f370d8"
+}

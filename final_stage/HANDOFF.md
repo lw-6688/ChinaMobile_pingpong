@@ -1,9 +1,12 @@
 # 决赛阶段交接说明
 
-最后更新：2026-12-09（V6 已验收，等待双卡入口复跑与人工反馈循环）
-阶段：2026 中国移动 AI 技术赛道决赛，乒乓球多视角落点检测
+## 最终验收（2026-12-12）
 
-## 一分钟状态
+最终版采用**网带复核方案**。官方默认入口在单张 RTX 4090 上两次全量复跑均为 **F1 1.0000**，92 个正确落点、0 个误报、0 个漏报，预测逐字节一致。两次速度为 **65.6 / 69.3 FPS**。五组压力测试的 F1 为 0.8786–0.9438，Nano 正视原片与遮挡组的预测均与台角擦边版一致。正式双卡环境和隐藏集成绩待平台验证。
+
+[验收原始记录](results/verified_final.json) · [评测对照](results/round14/evaluation.csv) · [最终源码](source/verified_final/) · [下载覆盖包](https://huggingface.co/Vociepeak/ChinaMobile_pingpong/resolve/main/releases/final_stage/%E4%B9%92%E4%B9%93%E7%90%83%E5%86%B3%E8%B5%9B%E6%9C%80%E7%BB%88%E7%89%88-%E7%BD%91%E5%B8%A6%E5%A4%8D%E6%A0%B8.zip)
+
+## V6 历史验收（2026-12-09）
 
 - **当前候选是 V6**：官方公开验证集整体 F1 **0.9730**（90 正确 / 3 误报 / 2 漏报），0°、45°、90° 分别为 **0.9524 / 0.9744 / 0.9846**。V6 在 V5 上只加一条单帧断档弱转折恢复规则，公开集新增 1 个正确落点（v000094 f78），其余坐标零变化。
 - **V6 在单张 RTX 4090 实例上两次完整复跑 65.5 / 66.6 FPS，预测逐字节一致，0 非法**。V4 执行路径的单/双卡预测逐字节一致性已在 r3-epoch200 public 上验证；V6 的双卡正式入口复跑尚未进行，提交前应补一次。
@@ -21,7 +24,7 @@
 3. `final_stage/results/verified_v4.json` 与 `round4/`：V4 的历史验收记录和回退依据。
 4. `final_stage/source/pending_experiments/`：低照度融合、箱体遮挡、空间投票和轨迹恢复的源码及队列脚本。
 
-## 当前候选与产物
+## V6 交付产物
 
 - 当前覆盖包：`releases/final_stage/乒乓球决赛候选V6-覆盖包.zip`，13 个文件，SHA256 `45937e5c375774de9251efa2083b1b07e2d8959e062ebf6f028ae4f5ed6d2c36`（本地交付产物，未入 Git）。
 - 解压后的源码：`final_stage/source/verified_v6/participant/pingpang/participant/`；补丁 `final_stage/patches/v5-to-v6.patch`。
@@ -82,7 +85,7 @@ PINGPONG_INPUT=/root/pingpong-finals/openttgames bash run_release.sh r4-final-op
 - 本阶段不继续 Jetson/INT8 边缘部署；nano 自采训练只服务端侧，不进比赛提交。
 - 不要把 SSH、令牌、实例凭据、官方原视频或 GT 写入任何仓库。
 
-## 给接手 Agent 的启动提示词
+## V6 历史恢复提示
 
 ```text
 我在做中国移动 AI 技术赛道决赛「乒乓球多视角落点检测」。先读仓库里的

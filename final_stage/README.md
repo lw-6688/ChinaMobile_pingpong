@@ -1,6 +1,6 @@
 # 2026 决赛阶段：乒乓球落点复杂环境优化
 
-决赛阶段保留乒乓球落点任务。按决赛评分规则，落点 F1 占 51 分，运行性能占 9 分，50 FPS 以上速度满分。本目录归档从初赛基线到 V6 的完整复测、候选覆盖包、复杂场景压力测试，以及 2026-12-04 02:14Z 暂停时保存的未完成实验。
+决赛阶段保留乒乓球落点任务。按决赛评分规则，落点 F1 占 51 分，运行性能占 9 分，50 FPS 以上速度满分。本目录归档从初赛基线到网带复核最终版的完整复测、候选覆盖包、复杂场景压力测试，以及 2026-12-04 02:14Z 暂停时保存的未完成实验。
 
 所有成绩都是**官方公开验证集的本地复测**，不代表隐藏测试集成绩。
 
@@ -8,13 +8,15 @@
 
 12 月 9 日的自采白球基线、单卡复跑入口和训练切分见 [Nano 实拍与 V4 基线](nano_baseline/README.md)。
 
-## 当前结论
+## 最终版
 
-**V6** 候选在官方公开验证集上整体 **F1 0.9730**（90 正确 / 3 误报 / 2 漏报），0°、45°、90° 分别为 **0.9524 / 0.9744 / 0.9846**。V6 在 V5（F1 0.9674）上只加一条单帧断档弱转折恢复规则，新增 1 个正确落点（v000094 f78），其余坐标零变化；压力集无回归，模糊/压缩/遮挡 B 各 +0.6。
+最终版采用**网带复核方案**。官方默认入口在单张 RTX 4090 上两次全量复跑均为 **F1 1.0000**，92 个正确落点、0 个误报、0 个漏报，预测逐字节一致。两次速度为 **65.6 / 69.3 FPS**。五组压力测试的 F1 为 0.8786–0.9438，Nano 正视原片与遮挡组的预测均与台角擦边版一致。正式双卡环境和隐藏集成绩待平台验证。
 
-本轮实例只有 1 张 RTX 4090：V6 两次完整复跑 **65.5 / 66.6 FPS**，预测逐字节一致，仍高于 50 FPS 速度满分线。双卡入口的正式复跑待补；V4 执行路径的单/双卡预测逐字节一致性已在 r3-epoch200 public 上验证，V5/V6 只新增不依赖设备的后处理。
+覆盖包 SHA-256 为 `851a0e51d630c354488e7cf18c054abcc28c84c52cb8928c194dce444f602743`。 [验收原始记录](results/verified_final.json) · [评测对照](results/round14/evaluation.csv) · [最终源码](source/verified_final/) · [下载覆盖包](https://huggingface.co/Vociepeak/ChinaMobile_pingpong/resolve/main/releases/final_stage/%E4%B9%92%E4%B9%93%E7%90%83%E5%86%B3%E8%B5%9B%E6%9C%80%E7%BB%88%E7%89%88-%E7%BD%91%E5%B8%A6%E5%A4%8D%E6%A0%B8.zip)
 
-- 当前覆盖包：`releases/final_stage/乒乓球决赛候选V6-覆盖包.zip`（13 文件，SHA256 `45937e5c375774de9251efa2083b1b07e2d8959e062ebf6f028ae4f5ed6d2c36`，本地交付产物，未入 Git）
+### 历史交付
+
+- V6 覆盖包：[乒乓球决赛候选V6-覆盖包.zip](https://huggingface.co/Vociepeak/ChinaMobile_pingpong/blob/main/releases/final_stage/%E4%B9%92%E4%B9%93%E7%90%83%E5%86%B3%E8%B5%9B%E5%80%99%E9%80%89V6-%E8%A6%86%E7%9B%96%E5%8C%85.zip)（13 文件，SHA256 `45937e5c375774de9251efa2083b1b07e2d8959e062ebf6f028ae4f5ed6d2c36`）
 - 上一轮覆盖包：`releases/final_stage/乒乓球决赛候选V5-覆盖包.zip`（12 文件，SHA256 `90dcde66dec4282d995ced8872e1c78e828d593bd517668067040cebdcfc4721`）
 - V4 候选覆盖包：[乒乓球决赛候选V4-覆盖包.zip](https://huggingface.co/Vociepeak/ChinaMobile_pingpong/blob/main/releases/final_stage/乒乓球决赛候选V4-覆盖包.zip)
 - 暂停时源码：[乒乓球决赛待续实验源码.zip](https://huggingface.co/Vociepeak/ChinaMobile_pingpong/blob/main/releases/final_stage/乒乓球决赛待续实验源码.zip)
@@ -31,7 +33,8 @@
 | V3 | 增加低照度补推、短遮挡恢复、台外挥拍过滤 | 0.9333 | 84 / 4 / 8 | 0.9000 | 0.9211 | 0.9688 | 65.9 |
 | V4 | 增加浅转折触台恢复 | 0.9451 | 86 / 4 / 6 | 0.9524 | 0.9211 | 0.9688 | 66.6 |
 | V5 | 边界落点恢复 + 轨迹跳变抑制 | 0.9674 | 89 / 3 / 3 | 0.9524 | 0.9610 | 0.9846 | 65.4 |
-| **V6** | **单帧断档弱转折恢复** | **0.9730** | **90 / 3 / 2** | **0.9524** | **0.9744** | **0.9846** | **65.5** |
+| V6 | 单帧断档弱转折恢复 | 0.9730 | 90 / 3 / 2 | 0.9524 | 0.9744 | 0.9846 | 65.5 |
+| **最终版** | **击球复核、躯干遮挡确认、台角擦边补救与网带复核** | **1.0000** | **92 / 0 / 0** | **1.0000** | **1.0000** | **1.0000** | **65.6** |
 
 V2 两次查表预处理测速为 76.4 / 80.3 FPS；V3 两次正式入口复跑为 65.9 / 71.9 FPS；V4 为 69.8 / 66.6 FPS（双卡）。V5/V6 在单卡实例上分别为 65.4 / 68.5 FPS 与 65.5 / 66.6 FPS。各版本完整明细见 `results/round{2,3,4,5,6}/` 下的 CSV 和逐次运行目录。
 
@@ -74,10 +77,9 @@ V4/V5/V6 沿用 V3 的低照度、遮挡和挥拍过滤逻辑，没有修改球�
 
 ## 复现
 
-1. 解压 `乒乓球决赛候选V6-覆盖包.zip`，把内层 `participant/pingpang/participant/` 覆盖到官方决赛工程的同名目录，保留官方 `core`、`run.py`、`validate.py` 和完整性锚点。V5/V4 覆盖包仍保留作历史对照。
-2. 使用 `participant.solution:Solution` 入口。双卡环境直接运行；只有一张卡时使用 `final_stage/nano_baseline/single_gpu.patch` 等价切换设备绑定（预测逐字节一致已在 r3-epoch200 上验证）。
-3. 公开集运行命令与验收口径以官方工程 `run.sh` 为准。本目录的 `results/round6/r6-v6-3/`、`r6-v6-4/` 保存了完整 `run_status.json`、`predictions.jsonl`、`score.json` 和 `validation.txt`；`results/round5/`、`results/round4/` 保留上一轮与 V4 的完整记录。
-4. 环境为 RTX 4090、TensorRT 缓存后端。速度按完整视频的解码、推理和后处理总耗时计算，不剔除任何阶段。V6 本轮实例只有 1 张卡且 ffmpeg NVDEC 不可用（软件解码），速度以官方评测环境复测为准。
+1. 下载 [最终覆盖包](https://huggingface.co/Vociepeak/ChinaMobile_pingpong/resolve/main/releases/final_stage/%E4%B9%92%E4%B9%93%E7%90%83%E5%86%B3%E8%B5%9B%E6%9C%80%E7%BB%88%E7%89%88-%E7%BD%91%E5%B8%A6%E5%A4%8D%E6%A0%B8.zip)，将内层 `participant/pingpang/participant/` 覆盖到官方决赛工程的同名目录。保留官方入口、核心框架和完整性清单。
+2. 在带 TensorRT 和 ONNX Runtime CUDA 的比赛环境下调用默认入口 `participant.solution:Solution`。系统根据可见 GPU 数量分配原图与翻转图。
+3. 官方入口自检、两次单卡复跑和遮挡 B 复跑的记录见 [最终验收](results/verified_final.json)。
 
 ## 目录与产物
 
