@@ -17,6 +17,7 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
+from input_transform import MODES, build_transform, select_profile
 from jetson_ball_runtime import trt_ball
 from participant import ball_detector, ball_vote_detector, exposure_recovery
 from participant.exposure_recovery import ExposureRetry
@@ -55,9 +56,10 @@ class StageTimes:
                 for stage, samples in sorted(self.samples.items())}
 
 
-def normalize(frame, size):
-    resized = cv2.resize(frame, size, interpolation=cv2.INTER_LINEAR)
-    return np.ascontiguousarray(cv2.LUT(resized, ball_detector._BYTE_LUT).transpose(2, 0, 1))
+def normalize(frame, size, transform):
+    interpolation, lut = transform
+    resized = cv2.resize(frame, size, interpolation=interpolation)
+    return np.ascontiguousarray(cv2.LUT(resized, lut).transpose(2, 0, 1))
 
 
 def center(heat, width, height):
@@ -255,7 +257,7 @@ def queued_frames(read, detect, count, depth, stages, read_depth=None):
 
 def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count, *,
                   decode_ahead, size, camera_index, camera_raw, stages, track_path, queue_depth, prepare_ahead,
-                  ball_size, source_video=None, online=None, online_path=None, adaptive_delay=False,
+                  ball_size, transform, source_video=None, online=None, online_path=None, adaptive_delay=False,
                   read_depth=None, camera_buffers=2, visual_review=False):
     """Overlap ordered frame I/O, detection and CPU postprocessing."""
     live = camera_index is not None
@@ -271,6 +273,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
     point = None
     wait_seconds = 0.0
     stages.samples.clear()
+    profile = None
     arrivals = deque(maxlen=64)
     online_count = 0
     if online:
@@ -278,6 +281,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         stream = OnlineLandings(video, adaptive_delay)
 
     def read(index):
+        nonlocal transform, profile
         with stages.measure("camera_read" if live else "file_decode"):
             available, pixels = decoder.read()
         if not available:
@@ -302,7 +306,10 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                 rgb = cv2.resize(rgb, size, interpolation=cv2.INTER_AREA)
         if prepare_ahead:
             with stages.measure("ball_normalize"):
-                return PreparedBallFrame(rgb, normalize(rgb, ball_size))
+                if transform is None:
+                    profile = select_profile(cv2.resize(rgb, ball_size, interpolation=cv2.INTER_LINEAR))
+                    transform = build_transform(profile["mode"], ball_detector._BYTE_LUT)
+                return PreparedBallFrame(rgb, normalize(rgb, ball_size, transform))
         return rgb
 
     def detect_frame(frame):
@@ -416,6 +423,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
              "finish_seconds": finished - finish_begin, "wait_seconds": wait_seconds,
              "fps": frame_count / elapsed, "size": [width, height],
              "stages": stages.summary()}
+    if profile is not None:
+        stats["input_profile"] = profile
     if live:
         stats["camera"] = camera_stats(timestamps)
     if online:
@@ -459,6 +468,8 @@ def main():
                         help="decouple the three stages with bounded queues of this depth")
     parser.add_argument("--cuda-graph", action="store_true", help="replay inference and transfers as a CUDA Graph")
     parser.add_argument("--prepare-ahead", action="store_true", help="normalize ball input on the decode thread")
+    parser.add_argument("--input-transform", choices=(*MODES, "auto"), default="raw",
+                        help="ball-only RGB correction. auto selects a fixed profile on the first frame")
     parser.add_argument("--pose-threads", type=int, choices=range(1, 9),
                         help="set the CPU pose pool size and disable worker spinning")
     parser.add_argument("--output", type=Path, required=True)
@@ -490,6 +501,8 @@ def main():
         parser.error("queue-depth requires a three-stage variant")
     if args.prepare_ahead and not args.variant.endswith("three-stage"):
         parser.error("prepare-ahead requires a three-stage variant")
+    if args.input_transform == "auto" and not (args.prepare_ahead and args.ball_input == "512x288"):
+        parser.error("auto requires --prepare-ahead --ball-input 512x288")
     if args.ball_input == "512x288" and args.variant.startswith("batch"):
         parser.error("the prebuilt paired engine uses 384x216")
     if args.views != "both" and args.variant.startswith("batch"):
@@ -525,11 +538,14 @@ def main():
                         record=lambda stage, elapsed: stages.record(f"trt_{view}_{stage}", elapsed),
                         graph=args.cuda_graph and not args.variant.startswith("batch"), image_size=ball_size)
 
+    auto_profile = args.input_transform == "auto"
+    transform = build_transform("raw" if auto_profile else args.input_transform, ball_detector._BYTE_LUT)
+
     def normalize_measured(frame):
         if isinstance(frame, PreparedBallFrame):
             return frame.ball_input
         with stages.measure("ball_normalize"):
-            return normalize(frame, ball_size)
+            return normalize(frame, ball_size, transform)
 
     runner.trt_ball = small_ball
     ball_detector.BallDetector._normalize = staticmethod(normalize_measured)
@@ -544,6 +560,7 @@ def main():
                                  camera_raw=args.camera_raw, stages=stages,
                                  track_path=args.output if args.save_track else None, queue_depth=args.queue_depth,
                                  prepare_ahead=args.prepare_ahead, ball_size=ball_size, source_video=source_video,
+                                 transform=None if auto_profile else transform,
                                  online=args.online, online_path=args.output / "online.jsonl",
                                  adaptive_delay=args.adaptive_delay, read_depth=args.read_depth,
                                  camera_buffers=args.camera_buffers, visual_review=args.visual_review)
@@ -568,6 +585,7 @@ def main():
         context.info["cuda_graph"] = args.cuda_graph
         context.info["prepare_ahead"] = args.prepare_ahead
         context.info["ball_input"] = args.ball_input
+        context.info["input_transform"] = args.input_transform
         context.info["save_track"] = args.save_track
         context.info["views"] = args.views
         context.info["early_retry"] = args.early_retry
