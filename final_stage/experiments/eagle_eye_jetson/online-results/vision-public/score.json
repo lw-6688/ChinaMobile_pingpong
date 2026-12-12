@@ -1,0 +1,458 @@
+{
+  "fps": 31.735862129972407,
+  "frames": 2109,
+  "emitted": 93,
+  "wait_frames": {
+    "6": 67,
+    "35": 1,
+    "22": 1,
+    "4": 24
+  },
+  "tail": 2,
+  "rebounds": 0,
+  "read_to_decision_ms": {
+    "median": 235.01,
+    "p95": 415.78
+  },
+  "online": {
+    "overall": {
+      "tp": 92,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.9787,
+      "recall": 1.0,
+      "f1": 0.9892
+    },
+    "per_video": {
+      "v000001": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000010": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 3,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000019": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000028": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 2,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000037": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 4,
+        "n_gt": 4,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000038": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000047": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 3,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000057": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 7,
+        "n_gt": 7,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000066": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 7,
+        "n_gt": 7,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000075": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 4,
+        "n_gt": 4,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000085": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000094": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 5,
+        "n_gt": 5,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000095": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 15,
+        "n_gt": 15,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000106": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 12,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000117": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 8,
+        "n_gt": 7,
+        "n_ignored": 1,
+        "n_invalid_gt": 2
+      }
+    }
+  },
+  "before_end": {
+    "overall": {
+      "tp": 91,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9891,
+      "recall": 0.9891,
+      "f1": 0.9891
+    },
+    "per_video": {
+      "v000001": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000010": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 3,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000019": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000028": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "n_pred": 1,
+        "n_gt": 2,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000037": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 4,
+        "n_gt": 4,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000038": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000047": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 3,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000057": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 7,
+        "n_gt": 7,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000066": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 7,
+        "n_gt": 7,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000075": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 4,
+        "n_gt": 4,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000085": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000094": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 5,
+        "n_gt": 5,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000095": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 15,
+        "n_gt": 15,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000106": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 12,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000117": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 8,
+        "n_gt": 7,
+        "n_ignored": 1,
+        "n_invalid_gt": 2
+      }
+    }
+  },
+  "without_rebound_rows": {
+    "overall": {
+      "tp": 92,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.9787,
+      "recall": 1.0,
+      "f1": 0.9892
+    },
+    "per_video": {
+      "v000001": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000010": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 3,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000019": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000028": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 2,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000037": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 4,
+        "n_gt": 4,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000038": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000047": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 3,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000057": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 7,
+        "n_gt": 7,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000066": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 7,
+        "n_gt": 7,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      },
+      "v000075": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 4,
+        "n_gt": 4,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000085": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 6,
+        "n_gt": 6,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000094": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 5,
+        "n_gt": 5,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000095": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 15,
+        "n_gt": 15,
+        "n_ignored": 0,
+        "n_invalid_gt": 2
+      },
+      "v000106": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 12,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "v000117": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 8,
+        "n_gt": 7,
+        "n_ignored": 1,
+        "n_invalid_gt": 2
+      }
+    }
+  }
+}
