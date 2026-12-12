@@ -1,0 +1,28 @@
+{
+  "videos": {
+    "nano_00deg": {
+      "angle": "0",
+      "evaluation_frames": [
+        4161,
+        4400
+      ],
+      "ignore_frames": []
+    },
+    "nano_45deg": {
+      "angle": "45",
+      "evaluation_frames": [
+        4473,
+        4712
+      ],
+      "ignore_frames": []
+    },
+    "nano_90deg": {
+      "angle": "90",
+      "evaluation_frames": [
+        4600,
+        4839
+      ],
+      "ignore_frames": []
+    }
+  }
+}

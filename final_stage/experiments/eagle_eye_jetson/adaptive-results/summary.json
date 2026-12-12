@@ -1,0 +1,270 @@
+{
+  "public": {
+    "both": {
+      "frames": 2109,
+      "full_fps": 19.945,
+      "loop_fps": 21.049,
+      "slowest_fps": 17.053,
+      "clips_under_30": 15,
+      "main_mirrors": 2109,
+      "original_calls": 2186,
+      "reflected_calls": 2186,
+      "ball_step_ms": 47.093,
+      "score": {
+        "tp": 92,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9787,
+        "recall": 1.0,
+        "f1": 0.9892
+      },
+      "sha256": "92a8026e3b5c711312c12847a12b0e0afd4b7ca34958700fbb698e4c9224e43e"
+    },
+    "deferred": {
+      "frames": 2109,
+      "full_fps": 27.236,
+      "loop_fps": 29.468,
+      "slowest_fps": 21.066,
+      "clips_under_30": 9,
+      "main_mirrors": 690,
+      "original_calls": 2186,
+      "reflected_calls": 767,
+      "ball_step_ms": 33.47,
+      "score": {
+        "tp": 92,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9787,
+        "recall": 1.0,
+        "f1": 0.9892
+      },
+      "sha256": "92a8026e3b5c711312c12847a12b0e0afd4b7ca34958700fbb698e4c9224e43e"
+    },
+    "original": {
+      "frames": 2109,
+      "full_fps": 34.256,
+      "loop_fps": 37.963,
+      "slowest_fps": 22.527,
+      "clips_under_30": 2,
+      "main_mirrors": 0,
+      "original_calls": 2214,
+      "reflected_calls": 105,
+      "ball_step_ms": 25.875,
+      "score": {
+        "tp": 84,
+        "fp": 2,
+        "fn": 8,
+        "precision": 0.9767,
+        "recall": 0.913,
+        "f1": 0.9438
+      },
+      "sha256": "6bed8043e36c453bb95196f1c3f01031a7a8c1e7386578dd1e8307b1640bb881"
+    },
+    "supported": {
+      "frames": 2109,
+      "full_fps": 29.623,
+      "loop_fps": 32.644,
+      "slowest_fps": 20.253,
+      "clips_under_30": 6,
+      "main_mirrors": 440,
+      "original_calls": 2189,
+      "reflected_calls": 520,
+      "ball_step_ms": 30.198,
+      "score": {
+        "tp": 91,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9785,
+        "recall": 0.9891,
+        "f1": 0.9838
+      },
+      "sha256": "26ff0d35b32dd37b4f50f45a25b58ec955561967a3e2aa2464754850ec8a4d51"
+    },
+    "cascade": {
+      "frames": 2109,
+      "full_fps": 30.211,
+      "loop_fps": 33.425,
+      "slowest_fps": 20.117,
+      "clips_under_30": 5,
+      "main_mirrors": 360,
+      "original_calls": 2189,
+      "reflected_calls": 440,
+      "ball_step_ms": 29.463,
+      "score": {
+        "tp": 91,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9785,
+        "recall": 0.9891,
+        "f1": 0.9838
+      },
+      "sha256": "9039bf10ad2026c25971ef128f223081ec10b2a5d3ed6b43bcc84d3eb67ef09d"
+    },
+    "refine": {
+      "frames": 2109,
+      "full_fps": 29.012,
+      "loop_fps": 31.955,
+      "slowest_fps": 19.367,
+      "clips_under_30": 6,
+      "main_mirrors": 463,
+      "original_calls": 2189,
+      "reflected_calls": 543,
+      "ball_step_ms": 30.876,
+      "score": {
+        "tp": 92,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9787,
+        "recall": 1.0,
+        "f1": 0.9892
+      },
+      "sha256": "eeb7bc0abfeb44380e76e00af05111b6199d334999a366ef22db491631f4d06e"
+    },
+    "balanced": {
+      "frames": 2109,
+      "full_fps": 30.34,
+      "loop_fps": 33.564,
+      "slowest_fps": 20.24,
+      "clips_under_30": 6,
+      "main_mirrors": 419,
+      "original_calls": 2189,
+      "reflected_calls": 424,
+      "ball_step_ms": 29.335,
+      "score": {
+        "tp": 92,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9787,
+        "recall": 1.0,
+        "f1": 0.9892
+      },
+      "sha256": "d82f5102e36ed759cbc4cd51e951f1fbc09524c511c59af160bd63786e96929d"
+    },
+    "repeat": {
+      "frames": 2109,
+      "full_fps": 30.174,
+      "loop_fps": 33.339,
+      "slowest_fps": 20.307,
+      "clips_under_30": 6,
+      "main_mirrors": 419,
+      "original_calls": 2189,
+      "reflected_calls": 424,
+      "ball_step_ms": 29.543,
+      "score": {
+        "tp": 92,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9787,
+        "recall": 1.0,
+        "f1": 0.9892
+      },
+      "sha256": "d82f5102e36ed759cbc4cd51e951f1fbc09524c511c59af160bd63786e96929d"
+    },
+    "continuity": {
+      "frames": 2109,
+      "full_fps": 29.659,
+      "loop_fps": 32.702,
+      "slowest_fps": 19.704,
+      "clips_under_30": 7,
+      "main_mirrors": 478,
+      "original_calls": 2189,
+      "reflected_calls": 483,
+      "ball_step_ms": 30.112,
+      "score": {
+        "tp": 92,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9787,
+        "recall": 1.0,
+        "f1": 0.9892
+      },
+      "sha256": "d82f5102e36ed759cbc4cd51e951f1fbc09524c511c59af160bd63786e96929d"
+    }
+  },
+  "nano": {
+    "continuity": {
+      "frames": 720,
+      "full_fps": 28.469,
+      "loop_fps": 33.35,
+      "slowest_fps": 24.877,
+      "clips_under_30": 1,
+      "main_mirrors": 140,
+      "original_calls": 750,
+      "reflected_calls": 154,
+      "ball_step_ms": 29.812,
+      "score": {
+        "tp": 21,
+        "fp": 3,
+        "fn": 16,
+        "precision": 0.875,
+        "recall": 0.5675675675675675,
+        "f1": 0.6885245901639344
+      },
+      "sha256": "7a048618aa65260e2f77f57cf61baa8a543d490cde3386fd3d3cbfa47437f153"
+    },
+    "both": {
+      "frames": 720,
+      "full_fps": 18.966,
+      "loop_fps": 21.009,
+      "slowest_fps": 18.323,
+      "clips_under_30": 3,
+      "main_mirrors": 720,
+      "original_calls": 751,
+      "reflected_calls": 751,
+      "ball_step_ms": 47.459,
+      "score": {
+        "tp": 21,
+        "fp": 3,
+        "fn": 16,
+        "precision": 0.875,
+        "recall": 0.5675675675675675,
+        "f1": 0.6885245901639344
+      },
+      "sha256": "7a048618aa65260e2f77f57cf61baa8a543d490cde3386fd3d3cbfa47437f153"
+    },
+    "balanced": {
+      "frames": 720,
+      "full_fps": 28.576,
+      "loop_fps": 33.466,
+      "slowest_fps": 25.285,
+      "clips_under_30": 1,
+      "main_mirrors": 128,
+      "original_calls": 750,
+      "reflected_calls": 142,
+      "ball_step_ms": 29.733,
+      "score": {
+        "tp": 20,
+        "fp": 3,
+        "fn": 17,
+        "precision": 0.8695652173913043,
+        "recall": 0.5405405405405406,
+        "f1": 0.6666666666666666
+      },
+      "sha256": "98d4b50937d742b3e57fa04557e05de8e9a5fc299524caaecc5dd4c63818ecda"
+    }
+  },
+  "public_comparison": {
+    "before": 95,
+    "after": 95,
+    "same_frame": 95,
+    "max_xy_distance_px_for_same_frame": 0.9391749847486711
+  },
+  "continuity_public": {
+    "before": 95,
+    "after": 95,
+    "same_frame": 95,
+    "max_xy_distance_px_for_same_frame": 0.9391749847486711
+  },
+  "continuity_nano": {
+    "before": 24,
+    "after": 24,
+    "same_frame": 24,
+    "max_xy_distance_px_for_same_frame": 0.0
+  },
+  "nano_comparison": {
+    "before": 24,
+    "after": 23,
+    "same_frame": 23,
+    "max_xy_distance_px_for_same_frame": 0.0
+  }
+}
