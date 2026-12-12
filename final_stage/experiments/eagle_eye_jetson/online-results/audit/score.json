@@ -1,0 +1,170 @@
+{
+  "fps": 28.229166648239875,
+  "frames": 720,
+  "emitted": 28,
+  "wait_frames": {
+    "5": 28
+  },
+  "tail": 0,
+  "rebounds": 5,
+  "read_to_decision_ms": {
+    "median": 284.82,
+    "p95": 528.12
+  },
+  "online": {
+    "overall": {
+      "tp": 24,
+      "fp": 4,
+      "fn": 13,
+      "precision": 0.8571,
+      "recall": 0.6486,
+      "f1": 0.7385
+    },
+    "per_video": {
+      "nano_00deg": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 4,
+        "n_pred": 10,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_45deg": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 2,
+        "n_pred": 7,
+        "n_gt": 8,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_90deg": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 7,
+        "n_pred": 11,
+        "n_gt": 18,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  },
+  "before_end": {
+    "overall": {
+      "tp": 24,
+      "fp": 4,
+      "fn": 13,
+      "precision": 0.8571,
+      "recall": 0.6486,
+      "f1": 0.7385
+    },
+    "per_video": {
+      "nano_00deg": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 4,
+        "n_pred": 10,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_45deg": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 2,
+        "n_pred": 7,
+        "n_gt": 8,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_90deg": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 7,
+        "n_pred": 11,
+        "n_gt": 18,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  },
+  "without_rebound_rows": {
+    "overall": {
+      "tp": 19,
+      "fp": 4,
+      "fn": 18,
+      "precision": 0.8261,
+      "recall": 0.5135,
+      "f1": 0.6333
+    },
+    "per_video": {
+      "nano_00deg": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 4,
+        "n_pred": 10,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_45deg": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 2,
+        "n_pred": 7,
+        "n_gt": 8,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_90deg": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 12,
+        "n_pred": 6,
+        "n_gt": 18,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  },
+  "offline": {
+    "overall": {
+      "tp": 21,
+      "fp": 3,
+      "fn": 16,
+      "precision": 0.875,
+      "recall": 0.5676,
+      "f1": 0.6885
+    },
+    "per_video": {
+      "nano_00deg": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 4,
+        "n_pred": 10,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_45deg": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 1,
+        "n_pred": 7,
+        "n_gt": 8,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_90deg": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 11,
+        "n_pred": 7,
+        "n_gt": 18,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  }
+}

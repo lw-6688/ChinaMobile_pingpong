@@ -1,0 +1,1193 @@
+{
+  "preparation_seconds": 1.289999392000027,
+  "frames": 2109,
+  "seconds": 65.70860220801114,
+  "fps": 32.09625420616347,
+  "videos": [
+    {
+      "video_id": "v000001",
+      "angle": "0\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000001.mp4",
+      "first_frame": 0,
+      "last_frame": 124,
+      "frames": 125,
+      "events": 5,
+      "seconds": 4.226851264000288,
+      "frame_loop_seconds": 4.1617945920006605,
+      "finish_seconds": 0.03661664000537712,
+      "wait_seconds": 2.572845439957746,
+      "fps": 29.572840914610303,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 125,
+          "mean_ms": 2.0605301761534065,
+          "p95_ms": 2.914496000448707
+        },
+        "ball_step": {
+          "calls": 125,
+          "mean_ms": 32.61198950430844,
+          "p95_ms": 103.27539200225144
+        },
+        "color_conversion": {
+          "calls": 125,
+          "mean_ms": 0.7685271044028923,
+          "p95_ms": 1.346208002360072
+        },
+        "cpu_frame_processing": {
+          "calls": 125,
+          "mean_ms": 12.698407424089964,
+          "p95_ms": 105.76876159757376
+        },
+        "file_decode": {
+          "calls": 125,
+          "mean_ms": 6.15930572792422,
+          "p95_ms": 7.094355202571023
+        },
+        "online_motion": {
+          "calls": 129,
+          "mean_ms": 1.674710325488384,
+          "p95_ms": 3.339756802597549
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 125,
+          "mean_ms": 195.30524518399034,
+          "p95_ms": 355.81461120455054
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 131,
+          "mean_ms": 21.11172030553469,
+          "p95_ms": 22.431903998949565
+        },
+        "trt_original_host_staging": {
+          "calls": 131,
+          "mean_ms": 0.021257771348815326,
+          "p95_ms": 0.0020320003386586905
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 40,
+          "mean_ms": 23.486599199713964,
+          "p95_ms": 22.720065603789337
+        },
+        "trt_reflected_host_staging": {
+          "calls": 40,
+          "mean_ms": 0.5594311996901524,
+          "p95_ms": 0.5968575962469912
+        }
+      },
+      "online_events": 5,
+      "mirror_windows": 38
+    },
+    {
+      "video_id": "v000010",
+      "angle": "0\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000010.mp4",
+      "first_frame": 0,
+      "last_frame": 115,
+      "frames": 116,
+      "events": 3,
+      "seconds": 3.5642447040008847,
+      "frame_loop_seconds": 3.5028872000038973,
+      "finish_seconds": 0.03389014399726875,
+      "wait_seconds": 2.0651481600143597,
+      "fps": 32.5454646449469,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 116,
+          "mean_ms": 2.1388074483497648,
+          "p95_ms": 3.045487997951568
+        },
+        "ball_step": {
+          "calls": 116,
+          "mean_ms": 29.729962482853242,
+          "p95_ms": 79.74407999972755
+        },
+        "color_conversion": {
+          "calls": 116,
+          "mean_ms": 0.7011699307095741,
+          "p95_ms": 1.2392640019243117
+        },
+        "cpu_frame_processing": {
+          "calls": 116,
+          "mean_ms": 12.377988413046014,
+          "p95_ms": 109.42471199814463
+        },
+        "file_decode": {
+          "calls": 116,
+          "mean_ms": 6.146603586628395,
+          "p95_ms": 6.983776002016384
+        },
+        "online_motion": {
+          "calls": 120,
+          "mean_ms": 1.6686719999294535,
+          "p95_ms": 3.323454397104797
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 116,
+          "mean_ms": 179.60182593090175,
+          "p95_ms": 294.97016799905396
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 120,
+          "mean_ms": 22.112648266496155,
+          "p95_ms": 22.40361119802401
+        },
+        "trt_original_host_staging": {
+          "calls": 120,
+          "mean_ms": 0.015784000364268042,
+          "p95_ms": 0.0018928018107544629
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 24,
+          "mean_ms": 20.68072133261012,
+          "p95_ms": 20.869430396851385
+        },
+        "trt_reflected_host_staging": {
+          "calls": 24,
+          "mean_ms": 0.5438106679018043,
+          "p95_ms": 0.6428416050766826
+        }
+      },
+      "online_events": 3,
+      "mirror_windows": 24
+    },
+    {
+      "video_id": "v000019",
+      "angle": "0\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000019.mp4",
+      "first_frame": 0,
+      "last_frame": 177,
+      "frames": 178,
+      "events": 5,
+      "seconds": 5.720388543995796,
+      "frame_loop_seconds": 5.6862856640000246,
+      "finish_seconds": 0.004969023997546174,
+      "wait_seconds": 3.5024188479801523,
+      "fps": 31.11676744175558,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 178,
+          "mean_ms": 2.1406576181945045,
+          "p95_ms": 3.022230401984417
+        },
+        "ball_step": {
+          "calls": 178,
+          "mean_ms": 31.6285373489101,
+          "p95_ms": 97.03264800336912
+        },
+        "color_conversion": {
+          "calls": 178,
+          "mean_ms": 0.6611081347257955,
+          "p95_ms": 1.5019040012703044
+        },
+        "cpu_frame_processing": {
+          "calls": 178,
+          "mean_ms": 12.254328989022245,
+          "p95_ms": 110.71480640421214
+        },
+        "file_decode": {
+          "calls": 178,
+          "mean_ms": 6.0769204497733025,
+          "p95_ms": 6.621892798648332
+        },
+        "online_motion": {
+          "calls": 182,
+          "mean_ms": 1.540951736107952,
+          "p95_ms": 2.729571205782122
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 178,
+          "mean_ms": 190.65818714631624,
+          "p95_ms": 322.38078400332597
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 186,
+          "mean_ms": 21.707404215156064,
+          "p95_ms": 22.442312001658138
+        },
+        "trt_original_host_staging": {
+          "calls": 186,
+          "mean_ms": 0.019564903331845396,
+          "p95_ms": 0.0015839978004805744
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 51,
+          "mean_ms": 20.623094588004545,
+          "p95_ms": 20.73334400120075
+        },
+        "trt_reflected_host_staging": {
+          "calls": 51,
+          "mean_ms": 0.5354974122133618,
+          "p95_ms": 0.5690560028597247
+        }
+      },
+      "online_events": 5,
+      "mirror_windows": 51
+    },
+    {
+      "video_id": "v000028",
+      "angle": "0\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000028.mp4",
+      "first_frame": 0,
+      "last_frame": 100,
+      "frames": 101,
+      "events": 2,
+      "seconds": 3.472612896002829,
+      "frame_loop_seconds": 3.4037192320029135,
+      "finish_seconds": 0.035687263996805996,
+      "wait_seconds": 2.183839296027145,
+      "fps": 29.0847275595436,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 101,
+          "mean_ms": 2.2376243959124533,
+          "p95_ms": 3.502719999232795
+        },
+        "ball_step": {
+          "calls": 101,
+          "mean_ms": 33.12298043551486,
+          "p95_ms": 102.63475199462846
+        },
+        "color_conversion": {
+          "calls": 101,
+          "mean_ms": 0.8167388517868308,
+          "p95_ms": 1.4408319984795526
+        },
+        "cpu_frame_processing": {
+          "calls": 101,
+          "mean_ms": 12.064702732855626,
+          "p95_ms": 108.73321600229247
+        },
+        "file_decode": {
+          "calls": 101,
+          "mean_ms": 6.136645703495245,
+          "p95_ms": 7.043584002531134
+        },
+        "online_motion": {
+          "calls": 105,
+          "mean_ms": 1.3044915810626532,
+          "p95_ms": 3.0083648016443476
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 101,
+          "mean_ms": 200.08403041583284,
+          "p95_ms": 322.8443199986941
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 109,
+          "mean_ms": 22.129965797955823,
+          "p95_ms": 22.51638399757212
+        },
+        "trt_original_host_staging": {
+          "calls": 109,
+          "mean_ms": 0.033936146558625535,
+          "p95_ms": 0.4431488006957806
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 30,
+          "mean_ms": 20.624625066314668,
+          "p95_ms": 20.684507199257496
+        },
+        "trt_reflected_host_staging": {
+          "calls": 30,
+          "mean_ms": 0.5202250669147664,
+          "p95_ms": 0.5479519997606985
+        }
+      },
+      "online_events": 2,
+      "mirror_windows": 29
+    },
+    {
+      "video_id": "v000037",
+      "angle": "0\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000037.mp4",
+      "first_frame": 0,
+      "last_frame": 94,
+      "frames": 95,
+      "events": 4,
+      "seconds": 2.986689151999599,
+      "frame_loop_seconds": 2.922387296006491,
+      "finish_seconds": 0.03864956799952779,
+      "wait_seconds": 1.6810439359906013,
+      "fps": 31.807796247023955,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 95,
+          "mean_ms": 2.2276267791503894,
+          "p95_ms": 3.222390401788288
+        },
+        "ball_step": {
+          "calls": 95,
+          "mean_ms": 29.85788058936841,
+          "p95_ms": 96.97018239967292
+        },
+        "color_conversion": {
+          "calls": 95,
+          "mean_ms": 0.7745788627959739,
+          "p95_ms": 1.3449663958454035
+        },
+        "cpu_frame_processing": {
+          "calls": 95,
+          "mean_ms": 13.052590483704606,
+          "p95_ms": 107.13720319909044
+        },
+        "file_decode": {
+          "calls": 95,
+          "mean_ms": 6.351155199885589,
+          "p95_ms": 7.348598398675676
+        },
+        "online_motion": {
+          "calls": 99,
+          "mean_ms": 1.8885588690707922,
+          "p95_ms": 3.575094402185641
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 95,
+          "mean_ms": 179.4724783160889,
+          "p95_ms": 276.96771520131733
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 98,
+          "mean_ms": 21.114112653387046,
+          "p95_ms": 22.46275680081453
+        },
+        "trt_original_host_staging": {
+          "calls": 98,
+          "mean_ms": 0.014434611497266332,
+          "p95_ms": 0.0016352045349776706
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 25,
+          "mean_ms": 20.749570560001303,
+          "p95_ms": 21.384857602242846
+        },
+        "trt_reflected_host_staging": {
+          "calls": 25,
+          "mean_ms": 0.5258432001573965,
+          "p95_ms": 0.5791807998321019
+        }
+      },
+      "online_events": 4,
+      "mirror_windows": 25
+    },
+    {
+      "video_id": "v000038",
+      "angle": "45\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000038.mp4",
+      "first_frame": 0,
+      "last_frame": 196,
+      "frames": 197,
+      "events": 5,
+      "seconds": 6.361864480000804,
+      "frame_loop_seconds": 6.309813439998834,
+      "finish_seconds": 0.02650067200011108,
+      "wait_seconds": 3.7808582400612067,
+      "fps": 30.965764929336423,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 197,
+          "mean_ms": 2.136615309438805,
+          "p95_ms": 3.0193791986675933
+        },
+        "ball_step": {
+          "calls": 197,
+          "mean_ms": 31.352509076665402,
+          "p95_ms": 97.44787840318166
+        },
+        "color_conversion": {
+          "calls": 197,
+          "mean_ms": 0.822205888380729,
+          "p95_ms": 1.5268991992343217
+        },
+        "cpu_frame_processing": {
+          "calls": 197,
+          "mean_ms": 12.824138070971983,
+          "p95_ms": 113.09655680088326
+        },
+        "file_decode": {
+          "calls": 197,
+          "mean_ms": 6.0511996754182755,
+          "p95_ms": 6.823110400000586
+        },
+        "online_motion": {
+          "calls": 201,
+          "mean_ms": 1.5651445171363716,
+          "p95_ms": 3.1904319985187612
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 197,
+          "mean_ms": 192.3120685479368,
+          "p95_ms": 283.16447999823134
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 208,
+          "mean_ms": 21.714196307619623,
+          "p95_ms": 22.54414880007971
+        },
+        "trt_original_host_staging": {
+          "calls": 208,
+          "mean_ms": 0.024162923287244318,
+          "p95_ms": 0.28196800049044146
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 52,
+          "mean_ms": 20.64681353826577,
+          "p95_ms": 20.75077119807247
+        },
+        "trt_reflected_host_staging": {
+          "calls": 52,
+          "mean_ms": 0.523348308119099,
+          "p95_ms": 0.5715024009987246
+        }
+      },
+      "online_events": 5,
+      "mirror_windows": 52
+    },
+    {
+      "video_id": "v000047",
+      "angle": "45\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000047.mp4",
+      "first_frame": 0,
+      "last_frame": 88,
+      "frames": 89,
+      "events": 3,
+      "seconds": 3.30710710400308,
+      "frame_loop_seconds": 3.2620863359989016,
+      "finish_seconds": 0.0026214400058961473,
+      "wait_seconds": 2.218072544026654,
+      "fps": 26.911738023927363,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 89,
+          "mean_ms": 2.2127856180795176,
+          "p95_ms": 3.5335872002178803
+        },
+        "ball_step": {
+          "calls": 89,
+          "mean_ms": 35.96291703344035,
+          "p95_ms": 100.13589120062531
+        },
+        "color_conversion": {
+          "calls": 89,
+          "mean_ms": 0.8105722249791633,
+          "p95_ms": 1.3302399995154697
+        },
+        "cpu_frame_processing": {
+          "calls": 89,
+          "mean_ms": 11.716728808464262,
+          "p95_ms": 107.7128511984483
+        },
+        "file_decode": {
+          "calls": 89,
+          "mean_ms": 6.233847010641992,
+          "p95_ms": 6.9121472028200515
+        },
+        "online_motion": {
+          "calls": 93,
+          "mean_ms": 1.045636473297422,
+          "p95_ms": 2.2024192003300413
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 89,
+          "mean_ms": 208.35385743883083,
+          "p95_ms": 290.26694399944967
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 96,
+          "mean_ms": 22.07044766699558,
+          "p95_ms": 22.2977279972838
+        },
+        "trt_original_host_staging": {
+          "calls": 96,
+          "mean_ms": 0.03448533326870044,
+          "p95_ms": 0.43556000127864536
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 36,
+          "mean_ms": 20.64741333379061,
+          "p95_ms": 20.75917599722743
+        },
+        "trt_reflected_host_staging": {
+          "calls": 36,
+          "mean_ms": 0.5277164438868769,
+          "p95_ms": 0.57795200154942
+        }
+      },
+      "online_events": 3,
+      "mirror_windows": 36
+    },
+    {
+      "video_id": "v000057",
+      "angle": "45\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000057.mp4",
+      "first_frame": 0,
+      "last_frame": 130,
+      "frames": 131,
+      "events": 6,
+      "seconds": 3.733686879997549,
+      "frame_loop_seconds": 3.6807530879959813,
+      "finish_seconds": 0.006504768003651407,
+      "wait_seconds": 1.9444503999839071,
+      "fps": 35.085963073605676,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 131,
+          "mean_ms": 2.2629210382734626,
+          "p95_ms": 3.420048000407405
+        },
+        "ball_step": {
+          "calls": 131,
+          "mean_ms": 27.58573386248313,
+          "p95_ms": 64.02083199645858
+        },
+        "color_conversion": {
+          "calls": 131,
+          "mean_ms": 0.7288691299262755,
+          "p95_ms": 1.4074399987293873
+        },
+        "cpu_frame_processing": {
+          "calls": 131,
+          "mean_ms": 13.23956152707923,
+          "p95_ms": 111.13993600520189
+        },
+        "file_decode": {
+          "calls": 131,
+          "mean_ms": 6.655039999957058,
+          "p95_ms": 7.186544000433059
+        },
+        "online_motion": {
+          "calls": 135,
+          "mean_ms": 2.2842266074062705,
+          "p95_ms": 2.9713919982896186
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 131,
+          "mean_ms": 164.34093117527308,
+          "p95_ms": 243.80979200213915
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 133,
+          "mean_ms": 22.902869653730054,
+          "p95_ms": 23.30432640010258
+        },
+        "trt_original_host_staging": {
+          "calls": 133,
+          "mean_ms": 0.007317654704902657,
+          "p95_ms": 0.001459202030673622
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 13,
+          "mean_ms": 20.77259076871157,
+          "p95_ms": 21.489670396840665
+        },
+        "trt_reflected_host_staging": {
+          "calls": 13,
+          "mean_ms": 0.5406326163210906,
+          "p95_ms": 0.6657984005869365
+        }
+      },
+      "online_events": 6,
+      "mirror_windows": 13
+    },
+    {
+      "video_id": "v000066",
+      "angle": "45\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000066.mp4",
+      "first_frame": 0,
+      "last_frame": 112,
+      "frames": 113,
+      "events": 7,
+      "seconds": 3.9177859199990053,
+      "frame_loop_seconds": 3.853285600001982,
+      "finish_seconds": 0.02732713599834824,
+      "wait_seconds": 2.4029209600339527,
+      "fps": 28.842821508743565,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 113,
+          "mean_ms": 2.1803083899636975,
+          "p95_ms": 3.272319999814499
+        },
+        "ball_step": {
+          "calls": 113,
+          "mean_ms": 33.57242761062359,
+          "p95_ms": 98.17142400133886
+        },
+        "color_conversion": {
+          "calls": 113,
+          "mean_ms": 0.7647804607352885,
+          "p95_ms": 1.6054592037107793
+        },
+        "cpu_frame_processing": {
+          "calls": 113,
+          "mean_ms": 12.82059440660482,
+          "p95_ms": 108.70748159504727
+        },
+        "file_decode": {
+          "calls": 113,
+          "mean_ms": 6.439820177306059,
+          "p95_ms": 7.070687998202629
+        },
+        "online_motion": {
+          "calls": 117,
+          "mean_ms": 1.6583485807924985,
+          "p95_ms": 3.280031998292543
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 113,
+          "mean_ms": 199.14213607075627,
+          "p95_ms": 314.33058560069185
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 118,
+          "mean_ms": 21.12714359322188,
+          "p95_ms": 22.425532800116343
+        },
+        "trt_original_host_staging": {
+          "calls": 118,
+          "mean_ms": 0.020365288330171004,
+          "p95_ms": 0.002128000414813866
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 40,
+          "mean_ms": 23.370803999205236,
+          "p95_ms": 22.487980804726188
+        },
+        "trt_reflected_host_staging": {
+          "calls": 40,
+          "mean_ms": 0.608638400262862,
+          "p95_ms": 0.641859203460626
+        }
+      },
+      "online_events": 7,
+      "mirror_windows": 40
+    },
+    {
+      "video_id": "v000075",
+      "angle": "45\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000075.mp4",
+      "first_frame": 0,
+      "last_frame": 67,
+      "frames": 68,
+      "events": 4,
+      "seconds": 1.9960903040046105,
+      "frame_loop_seconds": 1.9308912960041198,
+      "finish_seconds": 0.035056287997576874,
+      "wait_seconds": 1.0217367039440433,
+      "fps": 34.06659501505346,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 68,
+          "mean_ms": 2.160732234829886,
+          "p95_ms": 3.7762511950859325
+        },
+        "ball_step": {
+          "calls": 68,
+          "mean_ms": 27.71150305895443,
+          "p95_ms": 77.6498543997149
+        },
+        "color_conversion": {
+          "calls": 68,
+          "mean_ms": 0.7654362356440876,
+          "p95_ms": 1.5254063975589816
+        },
+        "cpu_frame_processing": {
+          "calls": 68,
+          "mean_ms": 13.353420706099474,
+          "p95_ms": 108.55978080107889
+        },
+        "file_decode": {
+          "calls": 68,
+          "mean_ms": 6.417591058968409,
+          "p95_ms": 6.930243202441488
+        },
+        "online_motion": {
+          "calls": 72,
+          "mean_ms": 2.1346804441135543,
+          "p95_ms": 3.0136095971101895
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 68,
+          "mean_ms": 167.6531228236212,
+          "p95_ms": 269.5249551990855
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 69,
+          "mean_ms": 22.653900522066355,
+          "p95_ms": 22.781977600243405
+        },
+        "trt_original_host_staging": {
+          "calls": 69,
+          "mean_ms": 0.0074624927103708405,
+          "p95_ms": 0.0017535960068926209
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 9,
+          "mean_ms": 20.72407466686046,
+          "p95_ms": 21.11461760068778
+        },
+        "trt_reflected_host_staging": {
+          "calls": 9,
+          "mean_ms": 0.5120426665396534,
+          "p95_ms": 0.5197951963054948
+        }
+      },
+      "online_events": 4,
+      "mirror_windows": 9
+    },
+    {
+      "video_id": "v000085",
+      "angle": "45\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000085.mp4",
+      "first_frame": 0,
+      "last_frame": 207,
+      "frames": 208,
+      "events": 4,
+      "seconds": 6.582490464003058,
+      "frame_loop_seconds": 6.501830464003433,
+      "finish_seconds": 0.04254828800185351,
+      "wait_seconds": 3.7068181440336048,
+      "fps": 31.598982351355726,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 208,
+          "mean_ms": 2.2044324615098256,
+          "p95_ms": 2.8270784001506395
+        },
+        "ball_step": {
+          "calls": 208,
+          "mean_ms": 30.912468615567306,
+          "p95_ms": 76.68874719747689
+        },
+        "color_conversion": {
+          "calls": 208,
+          "mean_ms": 0.783371384491497,
+          "p95_ms": 1.4281999985541916
+        },
+        "cpu_frame_processing": {
+          "calls": 208,
+          "mean_ms": 13.423359538802078,
+          "p95_ms": 110.5423872013489
+        },
+        "file_decode": {
+          "calls": 208,
+          "mean_ms": 6.706610923069652,
+          "p95_ms": 8.857166400048298
+        },
+        "online_motion": {
+          "calls": 212,
+          "mean_ms": 2.7992940375145925,
+          "p95_ms": 5.019372800597921
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 208,
+          "mean_ms": 187.4858489232233,
+          "p95_ms": 302.5157712021609
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 215,
+          "mean_ms": 21.504150771774178,
+          "p95_ms": 22.498479996284004
+        },
+        "trt_original_host_staging": {
+          "calls": 215,
+          "mean_ms": 0.01593585126778804,
+          "p95_ms": 0.0020991996279917644
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 55,
+          "mean_ms": 21.060489308993883,
+          "p95_ms": 20.86671359866159
+        },
+        "trt_reflected_host_staging": {
+          "calls": 55,
+          "mean_ms": 0.567881890244528,
+          "p95_ms": 0.5910656000196468
+        }
+      },
+      "online_events": 4,
+      "mirror_windows": 55
+    },
+    {
+      "video_id": "v000094",
+      "angle": "45\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000094.mp4",
+      "first_frame": 0,
+      "last_frame": 97,
+      "frames": 98,
+      "events": 4,
+      "seconds": 3.3894933119954658,
+      "frame_loop_seconds": 3.31709100799344,
+      "finish_seconds": 0.03657727999961935,
+      "wait_seconds": 2.0882671999861486,
+      "fps": 28.912876049401422,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 98,
+          "mean_ms": 2.0972169787659816,
+          "p95_ms": 2.9298544021003172
+        },
+        "ball_step": {
+          "calls": 98,
+          "mean_ms": 33.248909060992965,
+          "p95_ms": 99.02927680341236
+        },
+        "color_conversion": {
+          "calls": 98,
+          "mean_ms": 0.7948480002707992,
+          "p95_ms": 1.3654176033014658
+        },
+        "cpu_frame_processing": {
+          "calls": 98,
+          "mean_ms": 12.524586448808822,
+          "p95_ms": 111.36009759939041
+        },
+        "file_decode": {
+          "calls": 98,
+          "mean_ms": 6.120286040436904,
+          "p95_ms": 6.487129598099268
+        },
+        "online_motion": {
+          "calls": 102,
+          "mean_ms": 1.1785509018855187,
+          "p95_ms": 2.4976927947136534
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 98,
+          "mean_ms": 201.11504163235492,
+          "p95_ms": 329.6374207995541
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 103,
+          "mean_ms": 22.15964955302324,
+          "p95_ms": 22.529606396710733
+        },
+        "trt_original_host_staging": {
+          "calls": 103,
+          "mean_ms": 0.0226392229291095,
+          "p95_ms": 0.00256640123552642
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 32,
+          "mean_ms": 20.701299000165818,
+          "p95_ms": 21.406569601458614
+        },
+        "trt_reflected_host_staging": {
+          "calls": 32,
+          "mean_ms": 0.5177320003895147,
+          "p95_ms": 0.5799488022603327
+        }
+      },
+      "online_events": 4,
+      "mirror_windows": 32
+    },
+    {
+      "video_id": "v000095",
+      "angle": "90\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000095.mp4",
+      "first_frame": 0,
+      "last_frame": 220,
+      "frames": 221,
+      "events": 15,
+      "seconds": 5.625047680005082,
+      "frame_loop_seconds": 5.568888512003468,
+      "finish_seconds": 0.03489091200026451,
+      "wait_seconds": 2.727392671920825,
+      "fps": 39.28855586159233,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 221,
+          "mean_ms": 2.1750559275156007,
+          "p95_ms": 3.505312000925187
+        },
+        "ball_step": {
+          "calls": 221,
+          "mean_ms": 24.94845147526057,
+          "p95_ms": 24.6532160017523
+        },
+        "color_conversion": {
+          "calls": 221,
+          "mean_ms": 0.7411952941255471,
+          "p95_ms": 1.5488319986616261
+        },
+        "cpu_frame_processing": {
+          "calls": 221,
+          "mean_ms": 12.844315221738881,
+          "p95_ms": 110.22070399485528
+        },
+        "file_decode": {
+          "calls": 221,
+          "mean_ms": 6.357164452479556,
+          "p95_ms": 6.974495998292696
+        },
+        "online_motion": {
+          "calls": 225,
+          "mean_ms": 2.098080284486059,
+          "p95_ms": 2.605107199633494
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 221,
+          "mean_ms": 155.1717050497081,
+          "p95_ms": 230.47692800173536
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 223,
+          "mean_ms": 21.647211049223735,
+          "p95_ms": 22.46685119898757
+        },
+        "trt_original_host_staging": {
+          "calls": 223,
+          "mean_ms": 0.00500060974086756,
+          "p95_ms": 0.0018176018784288302
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 12,
+          "mean_ms": 20.75743999921542,
+          "p95_ms": 21.4094351962558
+        },
+        "trt_reflected_host_staging": {
+          "calls": 12,
+          "mean_ms": 0.53165600062736,
+          "p95_ms": 0.6192255994392325
+        }
+      },
+      "online_events": 15,
+      "mirror_windows": 12
+    },
+    {
+      "video_id": "v000106",
+      "angle": "90\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000106.mp4",
+      "first_frame": 0,
+      "last_frame": 190,
+      "frames": 191,
+      "events": 11,
+      "seconds": 5.733492767998541,
+      "frame_loop_seconds": 5.706406143995991,
+      "finish_seconds": 0.0011470079989521764,
+      "wait_seconds": 3.29171705605404,
+      "fps": 33.31302710732722,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 191,
+          "mean_ms": 2.1551177381045377,
+          "p95_ms": 3.2749599995440803
+        },
+        "ball_step": {
+          "calls": 191,
+          "mean_ms": 29.601528125481998,
+          "p95_ms": 84.00595199782401
+        },
+        "color_conversion": {
+          "calls": 191,
+          "mean_ms": 0.7143502411797048,
+          "p95_ms": 1.3615840034617577
+        },
+        "cpu_frame_processing": {
+          "calls": 191,
+          "mean_ms": 12.62906337180053,
+          "p95_ms": 109.93475199938985
+        },
+        "file_decode": {
+          "calls": 191,
+          "mean_ms": 6.131991120594729,
+          "p95_ms": 6.895408001582837
+        },
+        "online_motion": {
+          "calls": 195,
+          "mean_ms": 1.737187118179953,
+          "p95_ms": 2.5888160016620527
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 191,
+          "mean_ms": 181.16885177020552,
+          "p95_ms": 279.47411200148053
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 198,
+          "mean_ms": 21.753806222238723,
+          "p95_ms": 22.438804799458012
+        },
+        "trt_original_host_staging": {
+          "calls": 198,
+          "mean_ms": 0.018292363992341878,
+          "p95_ms": 0.0022431991965277016
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 39,
+          "mean_ms": 20.733727178781127,
+          "p95_ms": 21.528316795593128
+        },
+        "trt_reflected_host_staging": {
+          "calls": 39,
+          "mean_ms": 0.5398637953569564,
+          "p95_ms": 0.6259072033572011
+        }
+      },
+      "online_events": 11,
+      "mirror_windows": 37
+    },
+    {
+      "video_id": "v000117",
+      "angle": "90\u5ea6",
+      "source": "/home/nvidia/board-tests/net-review-84dca69/public-data/videos/v000117.mp4",
+      "first_frame": 0,
+      "last_frame": 177,
+      "frames": 178,
+      "events": 8,
+      "seconds": 5.0907567360045505,
+      "frame_loop_seconds": 5.062628703999508,
+      "finish_seconds": 0.00657763200433692,
+      "wait_seconds": 2.7962610879476415,
+      "fps": 34.96533211675367,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 178,
+          "mean_ms": 2.225863190851465,
+          "p95_ms": 3.8270287986961202
+        },
+        "ball_step": {
+          "calls": 178,
+          "mean_ms": 28.130709033330582,
+          "p95_ms": 76.37704960034183
+        },
+        "color_conversion": {
+          "calls": 178,
+          "mean_ms": 0.8017236855011198,
+          "p95_ms": 1.473529597933521
+        },
+        "cpu_frame_processing": {
+          "calls": 178,
+          "mean_ms": 12.716592719156774,
+          "p95_ms": 110.54702719557099
+        },
+        "file_decode": {
+          "calls": 178,
+          "mean_ms": 6.130679730651965,
+          "p95_ms": 6.779575999462396
+        },
+        "online_motion": {
+          "calls": 182,
+          "mean_ms": 1.9923706374986347,
+          "p95_ms": 2.77904000286071
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 178,
+          "mean_ms": 172.1195403148526,
+          "p95_ms": 265.3069375977794
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 182,
+          "mean_ms": 22.24380747249777,
+          "p95_ms": 22.523593599180458
+        },
+        "trt_original_host_staging": {
+          "calls": 182,
+          "mean_ms": 0.011057406352067898,
+          "p95_ms": 0.0018560021999292076
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 25,
+          "mean_ms": 20.658242561039515,
+          "p95_ms": 20.8250432042405
+        },
+        "trt_reflected_host_staging": {
+          "calls": 25,
+          "mean_ms": 0.5257830396294594,
+          "p95_ms": 0.5967551987851037
+        }
+      },
+      "online_events": 8,
+      "mirror_windows": 25
+    }
+  ],
+  "pipeline": {
+    "ball": "TensorRT FP16, continuity with dual exposure retry",
+    "table": "ONNX Runtime CPU",
+    "pose": "ONNX Runtime CPU",
+    "ball_execution": "three-stage",
+    "pose_threads": 6,
+    "source_mode": "file_replay",
+    "queue_depth": 4,
+    "cuda_graph": true,
+    "prepare_ahead": true,
+    "ball_input": "512x288",
+    "views": "continuity",
+    "early_retry": true,
+    "online": "only",
+    "wrist_review": {
+      "eligible_events": 0,
+      "pose_frames": 0,
+      "rejected_events": 0
+    },
+    "occlusion_review": {
+      "proposals": 0,
+      "verified": 0,
+      "pose_frames": 0
+    },
+    "net_review": {
+      "turn_windows": 0,
+      "tapes_located": 0,
+      "rejected": 0
+    }
+  }
+}
