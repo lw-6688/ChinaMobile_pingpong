@@ -1,0 +1,650 @@
+{
+  "development": {
+    "raw": {
+      "frames": 2400,
+      "fps": 33.09,
+      "min_clip_fps": 27.89,
+      "mirror_windows": 440,
+      "retries": 84,
+      "tail": 1,
+      "online": {
+        "tp": 88,
+        "fp": 6,
+        "fn": 29,
+        "precision": 0.9362,
+        "recall": 0.7521,
+        "f1": 0.8341
+      },
+      "before_end": {
+        "tp": 87,
+        "fp": 6,
+        "fn": 30,
+        "precision": 0.9355,
+        "recall": 0.7436,
+        "f1": 0.8286
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 19,
+          "fp": 4,
+          "fn": 13,
+          "precision": 0.8261,
+          "recall": 0.5938,
+          "f1": 0.6909
+        },
+        "nano_45deg": {
+          "tp": 33,
+          "fp": 1,
+          "fn": 8,
+          "precision": 0.9706,
+          "recall": 0.8049,
+          "f1": 0.88
+        },
+        "nano_90deg": {
+          "tp": 36,
+          "fp": 1,
+          "fn": 8,
+          "precision": 0.973,
+          "recall": 0.8182,
+          "f1": 0.8889
+        }
+      },
+      "observations": {
+        "hit": 88,
+        "nearby": 107,
+        "miss_with_observation": 19,
+        "miss": 29
+      }
+    },
+    "light": {
+      "frames": 2400,
+      "fps": 33.63,
+      "min_clip_fps": 27.81,
+      "mirror_windows": 418,
+      "retries": 77,
+      "tail": 1,
+      "online": {
+        "tp": 90,
+        "fp": 7,
+        "fn": 27,
+        "precision": 0.9278,
+        "recall": 0.7692,
+        "f1": 0.8411
+      },
+      "before_end": {
+        "tp": 89,
+        "fp": 7,
+        "fn": 28,
+        "precision": 0.9271,
+        "recall": 0.7607,
+        "f1": 0.8357
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 23,
+          "fp": 5,
+          "fn": 9,
+          "precision": 0.8214,
+          "recall": 0.7188,
+          "f1": 0.7667
+        },
+        "nano_45deg": {
+          "tp": 32,
+          "fp": 1,
+          "fn": 9,
+          "precision": 0.9697,
+          "recall": 0.7805,
+          "f1": 0.8649
+        },
+        "nano_90deg": {
+          "tp": 35,
+          "fp": 1,
+          "fn": 9,
+          "precision": 0.9722,
+          "recall": 0.7955,
+          "f1": 0.875
+        }
+      }
+    },
+    "gain": {
+      "frames": 2400,
+      "fps": 35.22,
+      "min_clip_fps": 32.27,
+      "mirror_windows": 356,
+      "retries": 0,
+      "tail": 1,
+      "online": {
+        "tp": 92,
+        "fp": 10,
+        "fn": 25,
+        "precision": 0.902,
+        "recall": 0.7863,
+        "f1": 0.8402
+      },
+      "before_end": {
+        "tp": 91,
+        "fp": 10,
+        "fn": 26,
+        "precision": 0.901,
+        "recall": 0.7778,
+        "f1": 0.8349
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 23,
+          "fp": 6,
+          "fn": 9,
+          "precision": 0.7931,
+          "recall": 0.7188,
+          "f1": 0.7541
+        },
+        "nano_45deg": {
+          "tp": 33,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9429,
+          "recall": 0.8049,
+          "f1": 0.8684
+        },
+        "nano_90deg": {
+          "tp": 36,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9474,
+          "recall": 0.8182,
+          "f1": 0.878
+        }
+      },
+      "observations": {
+        "hit": 92,
+        "nearby": 114,
+        "miss_with_observation": 22,
+        "miss": 25
+      }
+    },
+    "auto": {
+      "frames": 2400,
+      "fps": 35.22,
+      "min_clip_fps": 31.77,
+      "mirror_windows": 356,
+      "retries": 0,
+      "tail": 1,
+      "online": {
+        "tp": 92,
+        "fp": 10,
+        "fn": 25,
+        "precision": 0.902,
+        "recall": 0.7863,
+        "f1": 0.8402
+      },
+      "before_end": {
+        "tp": 91,
+        "fp": 10,
+        "fn": 26,
+        "precision": 0.901,
+        "recall": 0.7778,
+        "f1": 0.8349
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 23,
+          "fp": 6,
+          "fn": 9,
+          "precision": 0.7931,
+          "recall": 0.7188,
+          "f1": 0.7541
+        },
+        "nano_45deg": {
+          "tp": 33,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9429,
+          "recall": 0.8049,
+          "f1": 0.8684
+        },
+        "nano_90deg": {
+          "tp": 36,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9474,
+          "recall": 0.8182,
+          "f1": 0.878
+        }
+      }
+    }
+  },
+  "validation": {
+    "raw": {
+      "frames": 1260,
+      "fps": 34.37,
+      "min_clip_fps": 30.56,
+      "mirror_windows": 182,
+      "retries": 37,
+      "tail": 0,
+      "online": {
+        "tp": 55,
+        "fp": 2,
+        "fn": 14,
+        "precision": 0.9649,
+        "recall": 0.7971,
+        "f1": 0.873
+      },
+      "before_end": {
+        "tp": 55,
+        "fp": 2,
+        "fn": 14,
+        "precision": 0.9649,
+        "recall": 0.7971,
+        "f1": 0.873
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 12,
+          "fp": 1,
+          "fn": 10,
+          "precision": 0.9231,
+          "recall": 0.5455,
+          "f1": 0.6857
+        },
+        "nano_45deg": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091
+        },
+        "nano_90deg": {
+          "tp": 23,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9583,
+          "recall": 1.0,
+          "f1": 0.9787
+        }
+      },
+      "observations": {
+        "miss": 14,
+        "nearby": 63,
+        "miss_with_observation": 8,
+        "hit": 55
+      }
+    },
+    "light": {
+      "frames": 1260,
+      "fps": 34.37,
+      "min_clip_fps": 30.02,
+      "mirror_windows": 187,
+      "retries": 35,
+      "tail": 0,
+      "online": {
+        "tp": 56,
+        "fp": 2,
+        "fn": 13,
+        "precision": 0.9655,
+        "recall": 0.8116,
+        "f1": 0.8819
+      },
+      "before_end": {
+        "tp": 56,
+        "fp": 2,
+        "fn": 13,
+        "precision": 0.9655,
+        "recall": 0.8116,
+        "f1": 0.8819
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 13,
+          "fp": 2,
+          "fn": 9,
+          "precision": 0.8667,
+          "recall": 0.5909,
+          "f1": 0.7027
+        },
+        "nano_45deg": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091
+        },
+        "nano_90deg": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "observations": {
+        "miss": 13,
+        "nearby": 66,
+        "miss_with_observation": 10,
+        "hit": 56
+      }
+    },
+    "gain": {
+      "frames": 1260,
+      "fps": 36.47,
+      "min_clip_fps": 34.15,
+      "mirror_windows": 143,
+      "retries": 0,
+      "tail": 0,
+      "online": {
+        "tp": 58,
+        "fp": 2,
+        "fn": 11,
+        "precision": 0.9667,
+        "recall": 0.8406,
+        "f1": 0.8992
+      },
+      "before_end": {
+        "tp": 58,
+        "fp": 2,
+        "fn": 11,
+        "precision": 0.9667,
+        "recall": 0.8406,
+        "f1": 0.8992
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.875,
+          "recall": 0.6364,
+          "f1": 0.7368
+        },
+        "nano_45deg": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333
+        },
+        "nano_90deg": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "observations": {
+        "miss": 11,
+        "nearby": 68,
+        "miss_with_observation": 10,
+        "hit": 58
+      }
+    },
+    "auto": {
+      "frames": 1260,
+      "fps": 36.39,
+      "min_clip_fps": 34.08,
+      "mirror_windows": 143,
+      "retries": 0,
+      "tail": 0,
+      "online": {
+        "tp": 58,
+        "fp": 2,
+        "fn": 11,
+        "precision": 0.9667,
+        "recall": 0.8406,
+        "f1": 0.8992
+      },
+      "before_end": {
+        "tp": 58,
+        "fp": 2,
+        "fn": 11,
+        "precision": 0.9667,
+        "recall": 0.8406,
+        "f1": 0.8992
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.875,
+          "recall": 0.6364,
+          "f1": 0.7368
+        },
+        "nano_45deg": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333
+        },
+        "nano_90deg": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "combined": {
+    "raw": {
+      "frames": 3660,
+      "fps": 33.52,
+      "min_clip_fps": 27.89,
+      "mirror_windows": 622,
+      "retries": 121,
+      "tail": 1,
+      "online": {
+        "tp": 143,
+        "fp": 8,
+        "fn": 43,
+        "precision": 0.947,
+        "recall": 0.7688,
+        "f1": 0.8487
+      },
+      "before_end": {
+        "tp": 142,
+        "fp": 8,
+        "fn": 44,
+        "precision": 0.9467,
+        "recall": 0.7634,
+        "f1": 0.8452
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 31,
+          "fp": 5,
+          "fn": 23,
+          "precision": 0.8611,
+          "recall": 0.5741,
+          "f1": 0.6889
+        },
+        "nano_45deg": {
+          "tp": 53,
+          "fp": 1,
+          "fn": 12,
+          "precision": 0.9815,
+          "recall": 0.8154,
+          "f1": 0.8908
+        },
+        "nano_90deg": {
+          "tp": 59,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9672,
+          "recall": 0.8806,
+          "f1": 0.9219
+        }
+      },
+      "observations": {
+        "hit": 143,
+        "nearby": 170,
+        "miss_with_observation": 27,
+        "miss": 43
+      }
+    },
+    "light": {
+      "frames": 3660,
+      "fps": 33.88,
+      "min_clip_fps": 27.81,
+      "mirror_windows": 605,
+      "retries": 112,
+      "tail": 1,
+      "online": {
+        "tp": 146,
+        "fp": 9,
+        "fn": 40,
+        "precision": 0.9419,
+        "recall": 0.7849,
+        "f1": 0.8563
+      },
+      "before_end": {
+        "tp": 145,
+        "fp": 9,
+        "fn": 41,
+        "precision": 0.9416,
+        "recall": 0.7796,
+        "f1": 0.8529
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 36,
+          "fp": 7,
+          "fn": 18,
+          "precision": 0.8372,
+          "recall": 0.6667,
+          "f1": 0.7423
+        },
+        "nano_45deg": {
+          "tp": 52,
+          "fp": 1,
+          "fn": 13,
+          "precision": 0.9811,
+          "recall": 0.8,
+          "f1": 0.8814
+        },
+        "nano_90deg": {
+          "tp": 58,
+          "fp": 1,
+          "fn": 9,
+          "precision": 0.9831,
+          "recall": 0.8657,
+          "f1": 0.9206
+        }
+      }
+    },
+    "gain": {
+      "frames": 3660,
+      "fps": 35.64,
+      "min_clip_fps": 32.27,
+      "mirror_windows": 499,
+      "retries": 0,
+      "tail": 1,
+      "online": {
+        "tp": 150,
+        "fp": 12,
+        "fn": 36,
+        "precision": 0.9259,
+        "recall": 0.8065,
+        "f1": 0.8621
+      },
+      "before_end": {
+        "tp": 149,
+        "fp": 12,
+        "fn": 37,
+        "precision": 0.9255,
+        "recall": 0.8011,
+        "f1": 0.8588
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 37,
+          "fp": 8,
+          "fn": 17,
+          "precision": 0.8222,
+          "recall": 0.6852,
+          "f1": 0.7475
+        },
+        "nano_45deg": {
+          "tp": 54,
+          "fp": 2,
+          "fn": 11,
+          "precision": 0.9643,
+          "recall": 0.8308,
+          "f1": 0.8926
+        },
+        "nano_90deg": {
+          "tp": 59,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9672,
+          "recall": 0.8806,
+          "f1": 0.9219
+        }
+      },
+      "observations": {
+        "hit": 150,
+        "nearby": 182,
+        "miss_with_observation": 32,
+        "miss": 36
+      }
+    },
+    "auto": {
+      "frames": 3660,
+      "fps": 35.62,
+      "min_clip_fps": 31.77,
+      "mirror_windows": 499,
+      "retries": 0,
+      "tail": 1,
+      "online": {
+        "tp": 150,
+        "fp": 12,
+        "fn": 36,
+        "precision": 0.9259,
+        "recall": 0.8065,
+        "f1": 0.8621
+      },
+      "before_end": {
+        "tp": 149,
+        "fp": 12,
+        "fn": 37,
+        "precision": 0.9255,
+        "recall": 0.8011,
+        "f1": 0.8588
+      },
+      "angles": {
+        "nano_00deg": {
+          "tp": 37,
+          "fp": 8,
+          "fn": 17,
+          "precision": 0.8222,
+          "recall": 0.6852,
+          "f1": 0.7475
+        },
+        "nano_45deg": {
+          "tp": 54,
+          "fp": 2,
+          "fn": 11,
+          "precision": 0.9643,
+          "recall": 0.8308,
+          "f1": 0.8926
+        },
+        "nano_90deg": {
+          "tp": 59,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.9672,
+          "recall": 0.8806,
+          "f1": 0.9219
+        }
+      }
+    }
+  }
+}

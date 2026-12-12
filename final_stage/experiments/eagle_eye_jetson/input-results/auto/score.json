@@ -1,0 +1,132 @@
+{
+  "fps": 34.20352960178003,
+  "frames": 720,
+  "emitted": 31,
+  "wait_frames": {
+    "4": 16,
+    "6": 15
+  },
+  "tail": 1,
+  "rebounds": 5,
+  "read_to_decision_ms": {
+    "median": 214.1,
+    "p95": 371.43
+  },
+  "online": {
+    "overall": {
+      "tp": 28,
+      "fp": 4,
+      "fn": 9,
+      "precision": 0.875,
+      "recall": 0.7568,
+      "f1": 0.8116
+    },
+    "per_video": {
+      "nano_00deg": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 3,
+        "n_pred": 12,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_45deg": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 8,
+        "n_gt": 8,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_90deg": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 6,
+        "n_pred": 12,
+        "n_gt": 18,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  },
+  "before_end": {
+    "overall": {
+      "tp": 27,
+      "fp": 4,
+      "fn": 10,
+      "precision": 0.871,
+      "recall": 0.7297,
+      "f1": 0.7941
+    },
+    "per_video": {
+      "nano_00deg": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 3,
+        "n_pred": 12,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_45deg": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 8,
+        "n_gt": 8,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_90deg": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 7,
+        "n_pred": 11,
+        "n_gt": 18,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  },
+  "without_rebound_rows": {
+    "overall": {
+      "tp": 23,
+      "fp": 4,
+      "fn": 14,
+      "precision": 0.8519,
+      "recall": 0.6216,
+      "f1": 0.7187
+    },
+    "per_video": {
+      "nano_00deg": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 3,
+        "n_pred": 12,
+        "n_gt": 11,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_45deg": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "n_pred": 8,
+        "n_gt": 8,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      },
+      "nano_90deg": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 11,
+        "n_pred": 7,
+        "n_gt": 18,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  }
+}
