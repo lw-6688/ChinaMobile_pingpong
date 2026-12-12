@@ -1,0 +1,478 @@
+"""Compare Eagle Eye deployment paths on the existing Jetson replay harness."""
+
+import argparse
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack, closing, contextmanager
+import json
+from pathlib import Path
+from queue import Empty, Full, Queue
+import sys
+from threading import Event
+from time import perf_counter
+from typing import NamedTuple
+
+import benchmark
+import cv2
+import numpy as np
+import onnxruntime as ort
+
+from jetson_ball_runtime import trt_ball
+from participant import ball_detector, ball_vote_detector, exposure_recovery
+from participant.exposure_recovery import ExposureRetry
+
+
+BOARD_DIR = Path(benchmark.__file__).resolve().parent
+SMALL_ENGINE = BOARD_DIR / "ball-384x216-fp16.engine"
+PAIR_ENGINE = BOARD_DIR / "ball-384x216-b2-fp16.engine"
+FULL_ENGINE = BOARD_DIR / "ball-fp16.engine"
+FRAME_SIZES = {"1080p": (1920, 1080), "720p": (1280, 720)}
+
+
+class PreparedBallFrame(NamedTuple):
+    rgb: np.ndarray
+    ball_input: np.ndarray
+
+
+class StageTimes:
+    def __init__(self):
+        self.samples = defaultdict(list)
+
+    def record(self, stage, elapsed):
+        self.samples[stage].append(elapsed * 1000)
+
+    @contextmanager
+    def measure(self, stage):
+        started = perf_counter()
+        try:
+            yield
+        finally:
+            self.record(stage, perf_counter() - started)
+
+    def summary(self):
+        return {stage: {"calls": len(samples), "mean_ms": float(np.mean(samples)),
+                        "p95_ms": float(np.quantile(samples, 0.95))}
+                for stage, samples in sorted(self.samples.items())}
+
+
+def normalize(frame, size):
+    resized = cv2.resize(frame, size, interpolation=cv2.INTER_LINEAR)
+    return np.ascontiguousarray(cv2.LUT(resized, ball_detector._BYTE_LUT).transpose(2, 0, 1))
+
+
+def center(heat, width, height):
+    mask = heat > ball_detector.SCORE_TH
+    if not np.any(mask):
+        return None
+    ys, xs = np.nonzero(mask)
+    weight = heat[mask].astype(np.float64)
+    total = weight.sum()
+    heat_height, heat_width = heat.shape
+    return {"x": float(xs @ weight / total) * width / heat_width,
+            "y": float(ys @ weight / total) * height / heat_height,
+            "conf": float(weight.max())}
+
+
+def cpu_wrist_review(threads):
+    class CpuWristReview(benchmark.CpuWristReview):
+        def __init__(self, model_path):
+            options = ort.SessionOptions()
+            options.intra_op_num_threads = threads
+            options.inter_op_num_threads = 1
+            options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+            self.session = ort.InferenceSession(
+                str(model_path), sess_options=options, providers=["CPUExecutionProvider"],
+            )
+            self.input_name = self.session.get_inputs()[0].name
+            size = benchmark.pose_streaming_trial.POSE_SIZE
+            self.input = np.full((1, 3, size, size), 114, dtype=np.float32)
+            self.session.run(None, {self.input_name: self.input})
+
+    return CpuWristReview
+
+
+@contextmanager
+def pair_engine(path, record, graph):
+    with trt_ball(path, batch_size=2, record=record, graph=graph) as (forward, inputs, _):
+        def infer():
+            inputs[1] = inputs[0, ..., ::-1]
+            results = forward(inputs)
+            return results[0].copy(), results[1, ..., ::-1].copy()
+
+        yield infer, inputs[:1]
+
+
+class BatchedDetector(ExposureRetry):
+    """Pair both views of each window while keeping the existing vote/retry rules."""
+
+    def __init__(self, *args, infer_pair, **kwargs):
+        self.infer_pair = infer_pair
+        super().__init__(*args, **kwargs)
+
+    def detect(self, frame, width, height):
+        history = self._buf[-3:]
+        self.frame += 1
+        self.width, self.height = width, height
+        self._buf.append(self._normalize(frame))
+        self._buf = self._buf[-3:]
+        np.concatenate(self._buf, axis=0, out=self._input_buffer[0])
+        original, reflected = self.infer_pair()
+
+        target = self.frame - 2
+        for channel in range(3):
+            source = target + channel
+            if source >= 0:
+                votes = self.pending.setdefault(source, {})
+                votes[channel] = original[channel]
+                votes[channel + 3] = reflected[channel]
+        if target < 0:
+            return None
+        point = ball_vote_detector.fuse(self.pending.pop(target), width, height, self.mode)
+        if point is not None:
+            point["frame_id"] = target
+        elif target >= 1 and len(history) == 3 and target - self.last_retry >= 5:
+            point = self.recover(history, target, width, height)
+        if point is not None and point["conf"] >= .75:
+            self.previous = point
+        return point
+
+
+def configure_camera(decoder, width, height, raw):
+    if not decoder.isOpened():
+        raise RuntimeError("Cannot open the RealSense RGB camera")
+    settings = ((cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"YUYV")),
+                (cv2.CAP_PROP_FRAME_WIDTH, width), (cv2.CAP_PROP_FRAME_HEIGHT, height),
+                (cv2.CAP_PROP_FPS, 30), (cv2.CAP_PROP_CONVERT_RGB, int(not raw)),
+                (cv2.CAP_PROP_BUFFERSIZE, 2))
+    for prop, value in settings:
+        if not decoder.set(prop, value):
+            raise RuntimeError(f"Camera rejected property {prop}={value}")
+    if decoder.get(cv2.CAP_PROP_FPS) != 30:
+        raise RuntimeError("Camera did not negotiate 30 FPS")
+    for _ in range(5):
+        if not decoder.grab():
+            raise RuntimeError("Frame unavailable during camera warm-up")
+
+
+def camera_stats(timestamps):
+    if len(timestamps) < 2 or timestamps[0] <= 0 or min(np.diff(timestamps)) <= 0:
+        return {"timestamp_gaps_available": False}
+    periods = np.diff(timestamps)
+    expected_period_ms = 1000 / 30
+    source_intervals = np.maximum(1, np.rint(periods / expected_period_ms)).astype(int)
+    return {"timestamp_gaps_available": True,
+            "timestamp_observed_fps": (len(timestamps) - 1) * 1000 / (timestamps[-1] - timestamps[0]),
+            "interval_p95_ms": float(np.quantile(periods, .95)),
+            "gaps_over_1_5_frame_intervals": int(np.sum(periods > 1.5 * expected_period_ms)),
+            "estimated_unread_frames": int(np.sum(source_intervals - 1))}
+
+
+def one_ahead_frames(read, detect, count, decode_ahead):
+    with ExitStack() as workers:
+        compute = workers.enter_context(ThreadPoolExecutor(max_workers=1, thread_name_prefix="ball"))
+        if decode_ahead:
+            decode = workers.enter_context(ThreadPoolExecutor(max_workers=1, thread_name_prefix="decode"))
+
+            def submit_detection(image):
+                return compute.submit(lambda: detect(image.result()))
+
+            pending = submit_detection(decode.submit(read, 0))
+            for index in range(count):
+                next_image = decode.submit(read, index + 1) if index + 1 < count else None
+                item = pending.result()
+                if next_image is not None:
+                    pending = submit_detection(next_image)
+                yield item
+        else:
+            def read_and_detect(index):
+                return detect(read(index))
+
+            pending = compute.submit(read_and_detect, 0)
+            for index in range(count):
+                item = pending.result()
+                if index + 1 < count:
+                    pending = compute.submit(read_and_detect, index + 1)
+                yield item
+
+
+def queued_frames(read, detect, count, depth, stages):
+    """Run ordered I/O and inference ahead of intermittent CPU work."""
+    decoded = Queue(maxsize=depth)
+    ready = Queue(maxsize=depth)
+    stopping = Event()
+
+    def put(queue, value):
+        while not stopping.is_set():
+            try:
+                queue.put(value, timeout=.05)
+                return True
+            except Full:
+                continue
+        return False
+
+    def take(queue, upstream):
+        while not stopping.is_set():
+            try:
+                return queue.get(timeout=.05)
+            except Empty:
+                if upstream.done():
+                    upstream.result()
+                    try:
+                        return queue.get_nowait()
+                    except Empty as error:
+                        raise RuntimeError("Frame producer ended before its expected frame count") from error
+        return None
+
+    def decode_all():
+        for index in range(count):
+            if stopping.is_set() or not put(decoded, (read(index), perf_counter())):
+                break
+
+    def detect_all(decode):
+        for _ in range(count):
+            item = take(decoded, decode)
+            if item is None:
+                break
+            rgb, read_at = item
+            if not put(ready, (detect(rgb), read_at)):
+                break
+
+    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="frame-stage") as pool:
+        decode = pool.submit(decode_all)
+        compute = pool.submit(detect_all, decode)
+        try:
+            for _ in range(count):
+                item, read_at = take(ready, compute)
+                stages.record("read_complete_to_cpu_start", perf_counter() - read_at)
+                yield item
+        finally:
+            stopping.set()
+
+
+def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count, *,
+                  decode_ahead, size, camera_index, camera_raw, stages, track_path, queue_depth, prepare_ahead,
+                  ball_size, source_video=None):
+    """Overlap ordered frame I/O, detection and CPU postprocessing."""
+    live = camera_index is not None
+    width, height = size
+    path = f"/dev/video{camera_index}" if live else str(benchmark.DATA / relative)
+    video = source_video or benchmark.VideoMeta(video_id, path, angle, 30, width, height, frame_count)
+    begin = perf_counter()
+    decoder = cv2.VideoCapture(camera_index, cv2.CAP_V4L2) if live else cv2.VideoCapture(video.path)
+    detector = solution.detector
+    detect = detector.detect
+    events = []
+    timestamps = []
+    point = None
+    wait_seconds = 0.0
+    stages.samples.clear()
+
+    def read(index):
+        with stages.measure("camera_read" if live else "file_decode"):
+            available, pixels = decoder.read()
+        if not available:
+            raise RuntimeError(f"Unexpected frame in {video_id} at {start_frame + index}")
+        if live:
+            timestamps.append(decoder.get(cv2.CAP_PROP_POS_MSEC))
+        if camera_raw:
+            if pixels.size != width * height * 2:
+                raise RuntimeError(f"Unexpected camera YUYV size {pixels.shape}")
+            with stages.measure("color_conversion"):
+                rgb = cv2.cvtColor(pixels.reshape(height, width, 2), cv2.COLOR_YUV2RGB_YUY2)
+        else:
+            expected_size = (height, width) if live or source_video is not None else (1080, 1920)
+            if pixels.shape[:2] != expected_size:
+                raise RuntimeError(f"Unexpected image dimensions {pixels.shape} in {video_id}")
+            with stages.measure("color_conversion"):
+                rgb = cv2.cvtColor(pixels, cv2.COLOR_BGR2RGB)
+        if not live and source_video is None and size != FRAME_SIZES["1080p"]:
+            with stages.measure("simulated_downscale"):
+                rgb = cv2.resize(rgb, size, interpolation=cv2.INTER_AREA)
+        if prepare_ahead:
+            with stages.measure("ball_normalize"):
+                return PreparedBallFrame(rgb, normalize(rgb, ball_size))
+        return rgb
+
+    def detect_frame(frame):
+        rgb = frame.rgb if isinstance(frame, PreparedBallFrame) else frame
+        with stages.measure("ball_step"):
+            return rgb, detect(frame, width, height)
+
+    def ready_point(_rgb, _width, _height):
+        return point
+
+    try:
+        if live:
+            configure_camera(decoder, width, height, camera_raw)
+        elif not decoder.isOpened() or (start_frame and not decoder.set(cv2.CAP_PROP_POS_FRAMES, start_frame)):
+            raise RuntimeError(f"Cannot seek to {start_frame} in {video.path}")
+        solution.reset(video)
+        detector.detect = ready_point
+        loop_start = perf_counter()
+        frames = (queued_frames(read, detect_frame, frame_count, queue_depth, stages) if queue_depth else
+                  one_ahead_frames(read, detect_frame, frame_count, decode_ahead))
+        with closing(frames):
+            for index in range(frame_count):
+                wait = perf_counter()
+                rgb, point = next(frames)
+                wait_seconds += perf_counter() - wait
+                metadata = {"video_id": video_id, "frame_id": index, "width": video.width,
+                            "height": video.height, "pts": index / video.fps}
+                with stages.measure("cpu_frame_processing"):
+                    events.extend(solution.process_frame(rgb, metadata))
+        finish_begin = perf_counter()
+        events.extend(solution.finish_video(video))
+        finished = perf_counter()
+    finally:
+        detector.detect = detect
+        decoder.release()
+
+    rows = []
+    for event in events:
+        if not (0 <= event.frame_id < frame_count and 0 <= event.x < video.width and 0 <= event.y < video.height):
+            raise RuntimeError(f"Invalid landing in {video_id}: {event}")
+        rows.append({**event.to_dict(), "video_id": video_id, "frame_id": event.frame_id + start_frame})
+    if track_path is not None:
+        with (track_path / f"{video_id}-track.jsonl").open("w", encoding="utf-8") as track:
+            for frame_id, x, y, confidence in solution.trajectory:
+                track.write(json.dumps({"frame_id": frame_id + start_frame, "x": x, "y": y,
+                                        "confidence": confidence}) + "\n")
+    elapsed = finished - begin
+    stats = {"video_id": video_id, "angle": angle, "source": video.path, "first_frame": start_frame,
+             "last_frame": start_frame + frame_count - 1, "frames": frame_count, "events": len(rows),
+             "seconds": elapsed, "frame_loop_seconds": finish_begin - loop_start,
+             "finish_seconds": finished - finish_begin, "wait_seconds": wait_seconds,
+             "fps": frame_count / elapsed, "size": [width, height],
+             "stages": stages.summary()}
+    if live:
+        stats["camera"] = camera_stats(timestamps)
+    print(json.dumps({key: value for key, value in stats.items() if key != "stages"}), flush=True)
+    return rows, stats
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("variant", choices=("reference", "batch", "pipeline", "batch-pipeline",
+                                            "three-stage", "batch-three-stage"))
+    parser.add_argument("--start", type=int, help="override the initial frame for each clip")
+    parser.add_argument("--manifest", type=Path, help="run every video using its manifest geometry and FPS")
+    parser.add_argument("--angles", nargs="+", choices=("0", "45", "90"), default=["0", "45", "90"])
+    parser.add_argument("--frames", type=int)
+    parser.add_argument("--size", choices=FRAME_SIZES, default="1080p",
+                        help="camera mode, or a lossless downscale of original replay frames")
+    parser.add_argument("--ball-input", choices=("384x216", "512x288"), default="384x216",
+                        help="run the selected fixed-shape ball engine")
+    parser.add_argument("--camera-index", type=int, help="read V4L2 RGB camera instead of video files")
+    parser.add_argument("--camera-raw", action="store_true", help="convert YUYV directly to RGB")
+    parser.add_argument("--save-track", action="store_true", help="save replay ball observations for comparison")
+    parser.add_argument("--queue-depth", type=int, choices=range(1, 9),
+                        help="decouple the three stages with bounded queues of this depth")
+    parser.add_argument("--cuda-graph", action="store_true", help="replay inference and transfers as a CUDA Graph")
+    parser.add_argument("--prepare-ahead", action="store_true", help="normalize ball input on the decode thread")
+    parser.add_argument("--pose-threads", type=int, choices=range(1, 9),
+                        help="set the CPU pose pool size and disable worker spinning")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if (args.frames is not None and args.frames < 1) or (args.start is not None and args.start < 0):
+        parser.error("frames must be positive and start must be nonnegative")
+    pipelined = args.variant.endswith(("pipeline", "three-stage"))
+    if not pipelined and (args.size != "1080p" or args.camera_index is not None):
+        parser.error("camera and alternate resolution require a pipeline variant")
+    if args.camera_raw and args.camera_index is None:
+        parser.error("camera-raw requires camera-index")
+    if args.save_track and (not pipelined or args.camera_index is not None):
+        parser.error("save-track requires lossless file replay in a pipeline variant")
+    if args.queue_depth is not None and not args.variant.endswith("three-stage"):
+        parser.error("queue-depth requires a three-stage variant")
+    if args.prepare_ahead and not args.variant.endswith("three-stage"):
+        parser.error("prepare-ahead requires a three-stage variant")
+    if args.ball_input == "512x288" and args.variant.startswith("batch"):
+        parser.error("the prebuilt paired engine uses 384x216")
+    ball_size = (512, 288) if args.ball_input == "512x288" else (384, 216)
+    ball_engine = FULL_ENGINE if args.ball_input == "512x288" else SMALL_ENGINE
+    runner = benchmark
+    if args.manifest is not None:
+        if args.start is not None or args.frames is not None or args.camera_index is not None or args.size != "1080p":
+            parser.error("manifest playback uses complete videos at their source size and frame rate")
+        import benchmark_manifest
+
+        runner = benchmark_manifest
+    if args.camera_index is not None:
+        if len(args.angles) != 1 or args.start is not None:
+            parser.error("camera replay requires one angle and no start frame")
+        benchmark.CLIPS = (("live_camera", args.angles[0], "", 0),)
+    if args.start is not None:
+        benchmark.CLIPS = tuple((*clip[:3], args.start) for clip in benchmark.CLIPS)
+    if args.manifest is None:
+        sys.argv[1:] = ["--frames", str(args.frames or 450), "--angles", *args.angles, "--output", str(args.output)]
+    else:
+        sys.argv[1:] = ["--manifest", str(args.manifest), "--output", str(args.output)]
+
+    stages = StageTimes()
+    view_names = iter(("original", "reflected"))
+
+    def small_ball(_original):
+        view = next(view_names)
+        return trt_ball(ball_engine,
+                        record=lambda stage, elapsed: stages.record(f"trt_{view}_{stage}", elapsed),
+                        graph=args.cuda_graph and not args.variant.startswith("batch"), image_size=ball_size)
+
+    def normalize_measured(frame):
+        if isinstance(frame, PreparedBallFrame):
+            return frame.ball_input
+        with stages.measure("ball_normalize"):
+            return normalize(frame, ball_size)
+
+    runner.trt_ball = small_ball
+    ball_detector.BallDetector._normalize = staticmethod(normalize_measured)
+    ball_vote_detector.centroid = center
+    exposure_recovery.centroid = center
+    if args.pose_threads is not None:
+        runner.CpuWristReview = cpu_wrist_review(args.pose_threads)
+    if pipelined:
+        def replay_pipeline(*values, size=FRAME_SIZES[args.size], source_video=None):
+            return pipeline_clip(*values, decode_ahead=args.variant.endswith("three-stage"),
+                                 size=size, camera_index=args.camera_index,
+                                 camera_raw=args.camera_raw, stages=stages,
+                                 track_path=args.output if args.save_track else None, queue_depth=args.queue_depth,
+                                 prepare_ahead=args.prepare_ahead, ball_size=ball_size, source_video=source_video)
+
+        if args.manifest is None:
+            runner.run_clip = replay_pipeline
+        else:
+            def replay_manifest_clip(solution, video):
+                return replay_pipeline(solution, video.video_id, video.angle, video.path, 0, video.n_frames,
+                                       size=(video.width, video.height), source_video=video)
+
+            runner.run_clip = replay_manifest_clip
+
+    prepare = runner.prepare_ball
+
+    def prepare_candidate(solution, context):
+        prepare(solution, context)
+        context.info["ball_execution"] = args.variant
+        context.info["pose_threads"] = args.pose_threads or 2
+        context.info["source_mode"] = ("camera_yuyv" if args.camera_raw else "camera_bgr") if args.camera_index is not None else "file_replay"
+        context.info["queue_depth"] = args.queue_depth
+        context.info["cuda_graph"] = args.cuda_graph
+        context.info["prepare_ahead"] = args.prepare_ahead
+        context.info["ball_input"] = args.ball_input
+
+    runner.prepare_ball = prepare_candidate
+    with ExitStack() as resources:
+        if args.variant.startswith("batch"):
+            infer_pair, pair_input = resources.enter_context(
+                pair_engine(PAIR_ENGINE, lambda stage, elapsed: stages.record(f"trt_pair_{stage}", elapsed),
+                            args.cuda_graph)
+            )
+
+            def detector(*args, **kwargs):
+                kwargs["input_buffer"] = pair_input
+                return BatchedDetector(*args, infer_pair=infer_pair, **kwargs)
+
+            runner.solution_v6.VotingBallDetector = detector
+        runner.main()
+
+
+if __name__ == "__main__":
+    main()
