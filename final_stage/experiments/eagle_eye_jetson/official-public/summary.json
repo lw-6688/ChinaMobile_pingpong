@@ -1,0 +1,135 @@
+{
+  "videos": 15,
+  "frames": 2109,
+  "valid_landings": 92,
+  "runs": {
+    "batch": {
+      "overall": {
+        "tp": 65,
+        "fp": 6,
+        "fn": 27,
+        "precision": 0.9155,
+        "recall": 0.7065,
+        "f1": 0.7975
+      },
+      "per_angle": {
+        "0": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 7,
+          "precision": 0.875,
+          "recall": 0.6667,
+          "f1": 0.7568
+        },
+        "45": {
+          "tp": 23,
+          "fp": 3,
+          "fn": 15,
+          "precision": 0.8846,
+          "recall": 0.6053,
+          "f1": 0.7188
+        },
+        "90": {
+          "tp": 28,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.9655,
+          "recall": 0.8485,
+          "f1": 0.9032
+        }
+      },
+      "fps_full_pipeline": 33.146078015353375,
+      "elapsed_seconds": 63.627437280003505,
+      "fps_frame_loop": 35.4133711678627,
+      "model_setup_seconds": 0.7166497280013573,
+      "predictions_sha256": "352281a1ed89f1de1646098c8ab9eaa319a182d0bd61c75944e28243ff42c362"
+    },
+    "separate": {
+      "overall": {
+        "tp": 65,
+        "fp": 6,
+        "fn": 27,
+        "precision": 0.9155,
+        "recall": 0.7065,
+        "f1": 0.7975
+      },
+      "per_angle": {
+        "0": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 7,
+          "precision": 0.875,
+          "recall": 0.6667,
+          "f1": 0.7568
+        },
+        "45": {
+          "tp": 23,
+          "fp": 3,
+          "fn": 15,
+          "precision": 0.8846,
+          "recall": 0.6053,
+          "f1": 0.7188
+        },
+        "90": {
+          "tp": 28,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.9655,
+          "recall": 0.8485,
+          "f1": 0.9032
+        }
+      },
+      "fps_full_pipeline": 31.959818925391364,
+      "elapsed_seconds": 65.98910979199718,
+      "fps_frame_loop": 34.053353486755526,
+      "model_setup_seconds": 1.2432656000019051,
+      "predictions_sha256": "f601485f77b37149549a7a06ee5e430810d0b29f9575ae87879b8288c506deed"
+    },
+    "full-size": {
+      "overall": {
+        "tp": 92,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9787,
+        "recall": 1.0,
+        "f1": 0.9892
+      },
+      "per_angle": {
+        "0": {
+          "tp": 21,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9545,
+          "recall": 1.0,
+          "f1": 0.9767
+        },
+        "45": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "90": {
+          "tp": 33,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9706,
+          "recall": 1.0,
+          "f1": 0.9851
+        }
+      },
+      "fps_full_pipeline": 19.94480629740599,
+      "elapsed_seconds": 105.74181411199243,
+      "fps_frame_loop": 21.048852860474263,
+      "model_setup_seconds": 1.3590102400012256,
+      "predictions_sha256": "92a8026e3b5c711312c12847a12b0e0afd4b7ca34958700fbb698e4c9224e43e"
+    }
+  },
+  "384x216_cross_check": {
+    "batch_predictions": 73,
+    "separate_predictions": 73,
+    "matched_between_modes": 73
+  }
+}
