@@ -1,0 +1,30 @@
+{
+  "camera": {
+    "timestamp_gaps_available": true,
+    "timestamp_observed_fps": 28.701090289867388,
+    "interval_p95_ms": 33.36100000143051,
+    "gaps_over_1_5_frame_intervals": 4,
+    "estimated_unread_frames": 20
+  },
+  "gaps": [
+    [
+      92,
+      200.14
+    ],
+    [
+      244,
+      200.13
+    ],
+    [
+      255,
+      200.14
+    ],
+    [
+      411,
+      200.13
+    ]
+  ],
+  "frames": 450,
+  "exposure": 166.0,
+  "gain": 64.0
+}
