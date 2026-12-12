@@ -1,0 +1,572 @@
+{
+  "frame_tolerance": 1,
+  "distance_px": 50.0,
+  "counts": {
+    "hit": 64,
+    "nearby": 79,
+    "miss_with_observation": 15,
+    "miss": 16
+  },
+  "events": [
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4407,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.66
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4415,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.55
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4448,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 5.21
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4463,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.21
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4486,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 14.8
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4502,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 4.49
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4522,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 8.63
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4541,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.74
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4754,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 5.0
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4769,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.9
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4792,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 5.65
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4811,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 32.92
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4839,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.62
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4850,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 0.91
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4859,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.25
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4872,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.31
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4884,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 10.37
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4894,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.25
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4903,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.1
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4911,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 3.3
+    },
+    {
+      "video_id": "nano_00deg",
+      "frame_id": 4959,
+      "hit": false,
+      "nearby": false,
+      "nearest_px": null
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4767,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 5.76
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4781,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.98
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4800,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 4.3
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4818,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.12
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4834,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.67
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4849,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.22
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4864,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.91
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4883,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.84
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4896,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.62
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4907,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 0.62
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4933,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 9.57
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4952,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 0.91
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4972,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 5.46
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 4998,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 6.58
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5021,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.2
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5043,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 6.33
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5061,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 0.72
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5081,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.24
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5100,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.05
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5121,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 4.05
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5143,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.65
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5159,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.56
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5178,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.01
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5196,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.03
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5213,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.27
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5231,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.48
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5247,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 5.18
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5252,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 4.92
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5255,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 5.13
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5260,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 2.62
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5263,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 2.81
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5267,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 4.68
+    },
+    {
+      "video_id": "nano_45deg",
+      "frame_id": 5270,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 3.12
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 4927,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 5.75
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 4941,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 0.63
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 4962,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.01
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 4980,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 0.99
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 4997,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 6.14
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5017,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 6.48
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5036,
+      "hit": false,
+      "nearby": true,
+      "nearest_px": 10.56
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5058,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.7
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5074,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 5.02
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5156,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 8.83
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5169,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.31
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5190,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.35
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5209,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 6.15
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5225,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.37
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5243,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.34
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5252,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.62
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5261,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.26
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5269,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.97
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5277,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.76
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5283,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 1.84
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5307,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 9.34
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5321,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 4.66
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5341,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 2.73
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5358,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 3.11
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5374,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 4.8
+    },
+    {
+      "video_id": "nano_90deg",
+      "frame_id": 5393,
+      "hit": true,
+      "nearby": true,
+      "nearest_px": 4.73
+    }
+  ]
+}

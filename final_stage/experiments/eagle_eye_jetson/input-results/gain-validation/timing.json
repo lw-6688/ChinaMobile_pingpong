@@ -1,0 +1,277 @@
+{
+  "preparation_seconds": 1.2806874559973949,
+  "frames": 1260,
+  "seconds": 34.55276307199529,
+  "fps": 36.46596937485497,
+  "videos": [
+    {
+      "video_id": "nano_00deg",
+      "angle": "0",
+      "source": "/home/nvidia/data/20261208/venueA/0deg/20261208_venueA_0deg_1080p30_exp120_gain96_take02.mp4",
+      "first_frame": 3461,
+      "last_frame": 3880,
+      "frames": 420,
+      "events": 16,
+      "seconds": 12.299035391995858,
+      "frame_loop_seconds": 12.06297500799701,
+      "finish_seconds": 0.03936214400164317,
+      "wait_seconds": 6.403561632076162,
+      "fps": 34.149019546145354,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 420,
+          "mean_ms": 2.2006294856553374,
+          "p95_ms": 3.5623951989691665
+        },
+        "ball_step": {
+          "calls": 420,
+          "mean_ms": 28.597020114501078,
+          "p95_ms": 78.82624159647023
+        },
+        "color_conversion": {
+          "calls": 420,
+          "mean_ms": 0.8084604191459394,
+          "p95_ms": 1.385526400554226
+        },
+        "cpu_frame_processing": {
+          "calls": 420,
+          "mean_ms": 13.409647618945677,
+          "p95_ms": 112.09065920011197
+        },
+        "file_decode": {
+          "calls": 420,
+          "mean_ms": 6.217758171312328,
+          "p95_ms": 7.305340796665405
+        },
+        "online_motion": {
+          "calls": 424,
+          "mean_ms": 2.6604861885508004,
+          "p95_ms": 4.233476795343449
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 420,
+          "mean_ms": 90.85644647594087,
+          "p95_ms": 153.7122944009752
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 420,
+          "mean_ms": 21.84036708569606,
+          "p95_ms": 22.624081600588397
+        },
+        "trt_original_host_staging": {
+          "calls": 420,
+          "mean_ms": 0.0006606477178311685,
+          "p95_ms": 0.001217601311509496
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 76,
+          "mean_ms": 23.00223999985687,
+          "p95_ms": 21.481128000232275
+        },
+        "trt_reflected_host_staging": {
+          "calls": 76,
+          "mean_ms": 0.5224374737353126,
+          "p95_ms": 0.597783999182866
+        }
+      },
+      "online_events": 16,
+      "visual_review": {},
+      "mirror_windows": 76
+    },
+    {
+      "video_id": "nano_45deg",
+      "angle": "45",
+      "source": "/home/nvidia/data/20261208/venueA/45deg/20261208_venueA_45deg_1080p30_exp120_gain96_take01.mp4",
+      "first_frame": 3773,
+      "last_frame": 4192,
+      "frames": 420,
+      "events": 21,
+      "seconds": 11.610014015997876,
+      "frame_loop_seconds": 11.433836832002271,
+      "finish_seconds": 0.002009023999562487,
+      "wait_seconds": 5.789757664038916,
+      "fps": 36.175666921785464,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 420,
+          "mean_ms": 2.261732571406312,
+          "p95_ms": 3.701699196972179
+        },
+        "ball_step": {
+          "calls": 420,
+          "mean_ms": 27.09343931421158,
+          "p95_ms": 49.31798400066327
+        },
+        "color_conversion": {
+          "calls": 420,
+          "mean_ms": 0.810726857144757,
+          "p95_ms": 1.4882320014294228
+        },
+        "cpu_frame_processing": {
+          "calls": 420,
+          "mean_ms": 13.379079314351353,
+          "p95_ms": 113.44228159723568
+        },
+        "file_decode": {
+          "calls": 420,
+          "mean_ms": 6.282550171558147,
+          "p95_ms": 7.357273603702197
+        },
+        "online_motion": {
+          "calls": 424,
+          "mean_ms": 2.4841526790212054,
+          "p95_ms": 3.928761598217534
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 420,
+          "mean_ms": 89.51890285683302,
+          "p95_ms": 157.12437119582316
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 420,
+          "mean_ms": 22.201313371434004,
+          "p95_ms": 22.696608003025172
+        },
+        "trt_original_host_staging": {
+          "calls": 420,
+          "mean_ms": 0.0006886858803530534,
+          "p95_ms": 0.0014079996617510915
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 48,
+          "mean_ms": 20.64409599991753,
+          "p95_ms": 20.72791360442352
+        },
+        "trt_reflected_host_staging": {
+          "calls": 48,
+          "mean_ms": 0.5167933334936,
+          "p95_ms": 0.5585071965469979
+        }
+      },
+      "online_events": 21,
+      "visual_review": {},
+      "mirror_windows": 48
+    },
+    {
+      "video_id": "nano_90deg",
+      "angle": "90",
+      "source": "/home/nvidia/data/20261208/venueA/0deg/20261208_venueA_0deg_1080p30_exp120_gain96_take01.mp4",
+      "first_frame": 3900,
+      "last_frame": 4319,
+      "frames": 420,
+      "events": 23,
+      "seconds": 10.643713664001552,
+      "frame_loop_seconds": 10.452242911997018,
+      "finish_seconds": 0.034751136001432315,
+      "wait_seconds": 4.572255807994225,
+      "fps": 39.4599115739552,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 420,
+          "mean_ms": 2.333444190697351,
+          "p95_ms": 4.665547198965213
+        },
+        "ball_step": {
+          "calls": 420,
+          "mean_ms": 24.720324799861935,
+          "p95_ms": 26.46763359807664
+        },
+        "color_conversion": {
+          "calls": 420,
+          "mean_ms": 0.9236652192200945,
+          "p95_ms": 1.9503023988363561
+        },
+        "cpu_frame_processing": {
+          "calls": 420,
+          "mean_ms": 13.933732495068051,
+          "p95_ms": 113.93205919994216
+        },
+        "file_decode": {
+          "calls": 420,
+          "mean_ms": 6.329623085669785,
+          "p95_ms": 7.362687995191661
+        },
+        "online_motion": {
+          "calls": 424,
+          "mean_ms": 2.935602792535545,
+          "p95_ms": 4.441944004429388
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 420,
+          "mean_ms": 83.79494300953368,
+          "p95_ms": 152.32654079845813
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 420,
+          "mean_ms": 21.687066057087836,
+          "p95_ms": 22.734278399002502
+        },
+        "trt_original_host_staging": {
+          "calls": 420,
+          "mean_ms": 0.0007600000875148302,
+          "p95_ms": 0.0014079996617510915
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 19,
+          "mean_ms": 20.70013136874063,
+          "p95_ms": 21.388060800381936
+        },
+        "trt_reflected_host_staging": {
+          "calls": 19,
+          "mean_ms": 0.523077052524681,
+          "p95_ms": 0.557471997308312
+        }
+      },
+      "online_events": 23,
+      "visual_review": {},
+      "mirror_windows": 19
+    }
+  ],
+  "pipeline": {
+    "ball": "TensorRT FP16, continuity with dual exposure retry",
+    "table": "ONNX Runtime CPU",
+    "pose": "ONNX Runtime CPU",
+    "ball_execution": "three-stage",
+    "pose_threads": 6,
+    "source_mode": "file_replay",
+    "queue_depth": 4,
+    "cuda_graph": true,
+    "prepare_ahead": true,
+    "ball_input": "512x288",
+    "input_transform": "gain",
+    "save_track": true,
+    "views": "continuity",
+    "early_retry": true,
+    "online": "only",
+    "adaptive_delay": true,
+    "visual_review": true,
+    "read_depth": 1,
+    "wrist_review": {
+      "eligible_events": 0,
+      "pose_frames": 0,
+      "rejected_events": 0
+    },
+    "occlusion_review": {
+      "proposals": 0,
+      "verified": 0,
+      "pose_frames": 0
+    },
+    "net_review": {
+      "turn_windows": 0,
+      "tapes_located": 0,
+      "rejected": 0
+    }
+  }
+}
