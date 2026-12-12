@@ -1,7 +1,7 @@
 """Compare Eagle Eye deployment paths on the existing Jetson replay harness."""
 
 import argparse
-from collections import defaultdict
+from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing, contextmanager
 import json
@@ -199,9 +199,9 @@ def one_ahead_frames(read, detect, count, decode_ahead):
                 yield item
 
 
-def queued_frames(read, detect, count, depth, stages):
+def queued_frames(read, detect, count, depth, stages, read_depth=None):
     """Run ordered I/O and inference ahead of intermittent CPU work."""
-    decoded = Queue(maxsize=depth)
+    decoded = Queue(maxsize=read_depth or depth)
     ready = Queue(maxsize=depth)
     stopping = Event()
 
@@ -255,7 +255,8 @@ def queued_frames(read, detect, count, depth, stages):
 
 def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count, *,
                   decode_ahead, size, camera_index, camera_raw, stages, track_path, queue_depth, prepare_ahead,
-                  ball_size, source_video=None, camera_buffers=2):
+                  ball_size, source_video=None, online=None, online_path=None, adaptive_delay=False,
+                  read_depth=None, camera_buffers=2, visual_review=False):
     """Overlap ordered frame I/O, detection and CPU postprocessing."""
     live = camera_index is not None
     width, height = size
@@ -270,12 +271,19 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
     point = None
     wait_seconds = 0.0
     stages.samples.clear()
+    arrivals = deque(maxlen=64)
+    online_count = 0
+    if online:
+        from online_landings import OnlineLandings, process_online_frame
+        stream = OnlineLandings(video, adaptive_delay)
 
     def read(index):
         with stages.measure("camera_read" if live else "file_decode"):
             available, pixels = decoder.read()
         if not available:
             raise RuntimeError(f"Unexpected frame in {video_id} at {start_frame + index}")
+        if online:
+            arrivals.append((index, perf_counter()))
         if live:
             timestamps.append(decoder.get(cv2.CAP_PROP_POS_MSEC))
         if camera_raw:
@@ -305,6 +313,34 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
     def ready_point(_rgb, _width, _height):
         return point
 
+    def log_point(observation):
+        track.write(json.dumps({"frame_id": start_frame + observation["frame_id"],
+                                "x": observation["x"], "y": observation["y"],
+                                "confidence": observation["conf"]}) + "\n")
+
+    def decide(target, index, tail=False):
+        with stages.measure("online_motion"):
+            result = stream.step(solution, target, tail)
+        if stream.visual:
+            stream.visual.submit(solution, stream, target, result, arrivals)
+            for event, kind, read_at in stream.visual.ready():
+                publish(event, kind, read_at, index, tail)
+        elif result is not None:
+            event, kind = result
+            publish(event, kind, dict(arrivals.copy())[event.frame_id], index, tail)
+
+    def publish(event, kind, read_at, index, tail):
+        nonlocal online_count
+        if online == "only":
+            events.append(event)
+        online_count += 1
+        elapsed_ms = (perf_counter() - read_at) * 1000
+        row = {**event.to_dict(), "video_id": video_id, "kind": kind, "tail": tail,
+               "frame_id": start_frame + event.frame_id, "emit_frame": start_frame + index,
+               "read_to_decision_ms": round(elapsed_ms, 3)}
+        output.write(json.dumps(row) + "\n")
+        output.flush()
+
     try:
         if live:
             configure_camera(decoder, width, height, camera_raw, camera_buffers)
@@ -313,19 +349,51 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         solution.reset(video)
         detector.detect = ready_point
         loop_start = perf_counter()
-        frames = (queued_frames(read, detect_frame, frame_count, queue_depth, stages) if queue_depth else
+        frames = (queued_frames(read, detect_frame, frame_count, queue_depth, stages, read_depth) if queue_depth else
                   one_ahead_frames(read, detect_frame, frame_count, decode_ahead))
-        with closing(frames):
+        with closing(frames), ExitStack() as files:
+            # Online-only keeps a bounded history. Stream observations before eviction.
+            track = None
+            if track_path is not None and online == "only":
+                track = files.enter_context((track_path / f"{video_id}-track.jsonl").open("w", encoding="utf-8"))
+            if online:
+                output = files.enter_context(online_path.open("a", encoding="utf-8"))
+                if visual_review:
+                    from visual_review import VisualReview
+                    worker = files.enter_context(ThreadPoolExecutor(max_workers=1))
+                    stream.visual = VisualReview(video, worker)
             for index in range(frame_count):
                 wait = perf_counter()
                 rgb, point = next(frames)
                 wait_seconds += perf_counter() - wait
+                if track is not None and point is not None:
+                    log_point(point)
                 metadata = {"video_id": video_id, "frame_id": index, "width": video.width,
                             "height": video.height, "pts": index / video.fps}
                 with stages.measure("cpu_frame_processing"):
-                    events.extend(solution.process_frame(rgb, metadata))
-        finish_begin = perf_counter()
-        events.extend(solution.finish_video(video))
+                    if online == "only":
+                        process_online_frame(solution, rgb, metadata)
+                    else:
+                        events.extend(solution.process_frame(rgb, metadata))
+                    if online:
+                        if stream.visual:
+                            stream.visual.remember(index, rgb)
+                        decide(index - stream.delay, index)
+            finish_begin = perf_counter()
+            if online:
+                # All inference tasks have completed. Append the two remaining
+                # detector observations once, then score only unvisited targets.
+                for d in detector.flush():
+                    if track is not None:
+                        log_point(d)
+                    solution.trajectory.append((d["frame_id"], d["x"], d["y"], d["conf"]))
+                for target in range(max(0, frame_count - stream.delay), frame_count - 2):
+                    decide(target, frame_count - 1, tail=True)
+                if stream.visual:
+                    for event, kind, read_at in stream.visual.ready(flush=True):
+                        publish(event, kind, read_at, frame_count - 1, True)
+            if online != "only":
+                events.extend(solution.finish_video(video))
         finished = perf_counter()
     finally:
         detector.detect = detect
@@ -336,7 +404,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         if not (0 <= event.frame_id < frame_count and 0 <= event.x < video.width and 0 <= event.y < video.height):
             raise RuntimeError(f"Invalid landing in {video_id}: {event}")
         rows.append({**event.to_dict(), "video_id": video_id, "frame_id": event.frame_id + start_frame})
-    if track_path is not None:
+    if track_path is not None and online != "only":
         with (track_path / f"{video_id}-track.jsonl").open("w", encoding="utf-8") as track:
             for frame_id, x, y, confidence in solution.trajectory:
                 track.write(json.dumps({"frame_id": frame_id + start_frame, "x": x, "y": y,
@@ -350,6 +418,10 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
              "stages": stages.summary()}
     if live:
         stats["camera"] = camera_stats(timestamps)
+    if online:
+        stats["online_events"] = online_count
+        if stream.visual:
+            stats["visual_review"] = dict(stream.visual.counts)
     if hasattr(detector, "mirrors"):
         stats["mirror_windows"] = detector.mirrors
     print(json.dumps({key: value for key, value in stats.items() if key != "stages"}), flush=True)
@@ -361,6 +433,7 @@ def main():
     parser.add_argument("variant", choices=("reference", "batch", "pipeline", "batch-pipeline",
                                             "three-stage", "batch-three-stage"))
     parser.add_argument("--start", type=int, help="override the initial frame for each clip")
+    parser.add_argument("--clip-offset", type=int, default=0, help="shift each Nano replay start by N frames")
     parser.add_argument("--manifest", type=Path, help="run every video using its manifest geometry and FPS")
     parser.add_argument("--angles", nargs="+", choices=("0", "45", "90"), default=["0", "45", "90"])
     parser.add_argument("--frames", type=int)
@@ -377,6 +450,11 @@ def main():
     parser.add_argument("--camera-buffers", type=int, choices=range(2, 13), default=2)
     parser.add_argument("--camera-raw", action="store_true", help="convert YUYV directly to RGB")
     parser.add_argument("--save-track", action="store_true", help="save replay ball observations for comparison")
+    parser.add_argument("--online", choices=("audit", "only"),
+                        help="write online.jsonl immediately, with or without offline review")
+    parser.add_argument("--adaptive-delay", action="store_true", help="choose 4, 6 or 9 frames of lookahead")
+    parser.add_argument("--visual-review", action="store_true", help="check ambiguous contacts using recent images")
+    parser.add_argument("--read-depth", type=int, choices=range(1, 9), help="override the decode queue depth")
     parser.add_argument("--queue-depth", type=int, choices=range(1, 9),
                         help="decouple the three stages with bounded queues of this depth")
     parser.add_argument("--cuda-graph", action="store_true", help="replay inference and transfers as a CUDA Graph")
@@ -385,6 +463,18 @@ def main():
                         help="set the CPU pose pool size and disable worker spinning")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.visual_review and (args.online != "only" or not args.adaptive_delay):
+        parser.error("visual-review requires --online only --adaptive-delay")
+    if args.adaptive_delay and not args.online:
+        parser.error("adaptive-delay requires online mode")
+    if args.read_depth and not args.queue_depth:
+        parser.error("read-depth requires queue-depth")
+    if args.clip_offset:
+        if args.start is not None or args.manifest is not None or args.camera_index is not None:
+            parser.error("clip-offset requires default Nano starts")
+        if any(clip[3] + args.clip_offset < 0 for clip in benchmark.CLIPS):
+            parser.error("clip-offset would seek before frame zero")
+        benchmark.CLIPS = tuple((*clip[:3], clip[3] + args.clip_offset) for clip in benchmark.CLIPS)
     if (args.frames is not None and args.frames < 1) or (args.start is not None and args.start < 0):
         parser.error("frames must be positive and start must be nonnegative")
     pipelined = args.variant.endswith(("pipeline", "three-stage"))
@@ -394,6 +484,8 @@ def main():
         parser.error("camera-raw requires camera-index")
     if args.save_track and (not pipelined or args.camera_index is not None):
         parser.error("save-track requires lossless file replay in a pipeline variant")
+    if args.online and not pipelined:
+        parser.error("online requires a pipeline")
     if args.queue_depth is not None and not args.variant.endswith("three-stage"):
         parser.error("queue-depth requires a three-stage variant")
     if args.prepare_ahead and not args.variant.endswith("three-stage"):
@@ -452,7 +544,9 @@ def main():
                                  camera_raw=args.camera_raw, stages=stages,
                                  track_path=args.output if args.save_track else None, queue_depth=args.queue_depth,
                                  prepare_ahead=args.prepare_ahead, ball_size=ball_size, source_video=source_video,
-                                 camera_buffers=args.camera_buffers)
+                                 online=args.online, online_path=args.output / "online.jsonl",
+                                 adaptive_delay=args.adaptive_delay, read_depth=args.read_depth,
+                                 camera_buffers=args.camera_buffers, visual_review=args.visual_review)
 
         if args.manifest is None:
             runner.run_clip = replay_pipeline
@@ -474,8 +568,13 @@ def main():
         context.info["cuda_graph"] = args.cuda_graph
         context.info["prepare_ahead"] = args.prepare_ahead
         context.info["ball_input"] = args.ball_input
+        context.info["save_track"] = args.save_track
         context.info["views"] = args.views
         context.info["early_retry"] = args.early_retry
+        context.info["online"] = args.online
+        context.info["adaptive_delay"] = args.adaptive_delay
+        context.info["visual_review"] = args.visual_review
+        context.info["read_depth"] = args.read_depth or args.queue_depth
         if args.camera_index is not None:
             context.info["camera_buffers"] = args.camera_buffers
         if args.views != "both":
