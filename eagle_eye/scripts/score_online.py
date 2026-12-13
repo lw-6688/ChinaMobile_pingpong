@@ -14,6 +14,8 @@ from pp_eval import agg, eval_video, load_jsonl
 def score(directory, labels):
     timing = json.loads((directory / "timing.json").read_text(encoding="utf8"))
     videos = {v["video_id"]: v for v in timing["videos"]}
+    if any(v.get("fixture_repeats", 1) != 1 for v in videos.values()):
+        raise ValueError("Repeated stress timelines cannot be scored against original labels")
     online = load_jsonl(directory / "online.jsonl")
     predictions = load_jsonl(directory / "predictions.jsonl")
     seen = {}
