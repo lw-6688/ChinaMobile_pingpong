@@ -125,6 +125,24 @@ class SessionTests(unittest.TestCase):
             finally:
                 feed.close()
 
+    def test_deadline_stops_session(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            feed = EventFeed(poll=0.02)
+            config = make_config(tmp)
+            config.update({"grace_seconds": 0, "deadline_poll": 0.02})
+            proc = FakeProc()
+            manager = SessionManager(config, feed, runner=lambda m: proc)
+            try:
+                ok, _ = manager.start(1)
+                self.assertTrue(ok)
+                with manager.lock:
+                    manager.ends_at = time.time() - 1
+                self.assertTrue(wait_until(lambda: manager.state == "idle", timeout=5))
+                self.assertTrue(proc.done.is_set())
+            finally:
+                feed.close()
+
     def test_worker_env_frames(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:

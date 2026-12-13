@@ -23,6 +23,8 @@ DEFAULTS = {
     "stream_path": "eagle",
     "privileged": True,
     "irq_cpu": 2,
+    "grace_seconds": 30,
+    "deadline_poll": 2.0,
     "stream": {"size": "540p", "bitrate": 1500000},
     "worker_env": {},
 }
@@ -139,6 +141,7 @@ class SessionManager:
         self.minutes = None
         self.proc = None
         self.monitor = None
+        self.deadline = None
         self.saved_mode = None
         self.irq_path = None
         self.irq_before = None
@@ -228,6 +231,19 @@ class SessionManager:
         proc.wait()
         self._finish()
 
+    def _watch_deadline(self, session_id):
+        grace = float(self.config.get("grace_seconds", 30))
+        poll = float(self.config.get("deadline_poll", 2.0))
+        while True:
+            with self.lock:
+                if self.state != "running" or self.session_id != session_id:
+                    return
+                expired = self.ends_at is not None and time.time() > self.ends_at + grace
+            if expired:
+                self.stop()
+                return
+            time.sleep(poll)
+
     def start(self, minutes):
         try:
             minutes = int(minutes)
@@ -258,6 +274,9 @@ class SessionManager:
             self.monitor = threading.Thread(target=self._watch, args=(proc,),
                                             name="session-monitor", daemon=True)
             self.monitor.start()
+            self.deadline = threading.Thread(target=self._watch_deadline, args=(self.session_id,),
+                                             name="session-deadline", daemon=True)
+            self.deadline.start()
         return True, self.session_id
 
     def stop(self):
