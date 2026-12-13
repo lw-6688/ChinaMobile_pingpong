@@ -1,0 +1,55 @@
+{
+  "source_sha256": "d0703d40d19f3921da51ae725402d5fdae4d2478c7442072d3101bd396f370d8",
+  "features": {
+    "onnx::Shape_971": [
+      1,
+      1,
+      40,
+      40
+    ],
+    "onnx::Transpose_972": [
+      1,
+      4,
+      40,
+      40
+    ],
+    "onnx::Transpose_973": [
+      1,
+      17,
+      40,
+      40
+    ],
+    "onnx::Transpose_974": [
+      1,
+      256,
+      40,
+      40
+    ],
+    "onnx::Transpose_1001": [
+      1,
+      1,
+      20,
+      20
+    ],
+    "onnx::Transpose_1002": [
+      1,
+      4,
+      20,
+      20
+    ],
+    "onnx::Transpose_1003": [
+      1,
+      17,
+      20,
+      20
+    ],
+    "onnx::Transpose_1004": [
+      1,
+      256,
+      20,
+      20
+    ]
+  },
+  "conv_nodes": 359,
+  "decode_nodes": 368
+}

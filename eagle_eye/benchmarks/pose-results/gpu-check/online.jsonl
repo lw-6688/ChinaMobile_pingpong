@@ -1,0 +1,3 @@
+{"frame_id": 35, "x": 887.9656809134258, "y": 591.1611947154294, "video_id": "v000028", "kind": "occlusion", "tail": false, "emit_frame": 45, "read_to_decision_ms": 671.538, "capture_to_decision_ms": 795.373}
+{"frame_id": 58, "x": 917.7190007642339, "y": 580.1821025983951, "video_id": "v000028", "kind": "early", "tail": false, "emit_frame": 62, "read_to_decision_ms": 336.593, "capture_to_decision_ms": 372.423}
+{"frame_id": 66, "x": 1024.0629303495762, "y": 589.0090042372881, "video_id": "v000028", "kind": "early", "tail": false, "emit_frame": 70, "read_to_decision_ms": 190.024, "capture_to_decision_ms": 226.169}

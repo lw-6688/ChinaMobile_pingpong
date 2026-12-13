@@ -1,0 +1,79 @@
+{
+  "fps": 22.70858815816591,
+  "frames": 101,
+  "emitted": 3,
+  "wait_frames": {
+    "35": 1,
+    "28": 1,
+    "20": 1
+  },
+  "tail": 0,
+  "rebounds": 0,
+  "read_to_decision_ms": {
+    "median": 1063.33,
+    "p95": 1541.48
+  },
+  "online": {
+    "overall": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "per_video": {
+      "v000028": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 2,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      }
+    }
+  },
+  "before_end": {
+    "overall": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "per_video": {
+      "v000028": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 2,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      }
+    }
+  },
+  "without_rebound_rows": {
+    "overall": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "per_video": {
+      "v000028": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "n_pred": 3,
+        "n_gt": 2,
+        "n_ignored": 0,
+        "n_invalid_gt": 1
+      }
+    }
+  }
+}
