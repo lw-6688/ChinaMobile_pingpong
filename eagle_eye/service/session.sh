@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# One paid session: run the frozen pipeline and write events into the session dir.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+repo=$(cd "$here/../.." && pwd)
+board=${EAGLE_BOARD_DIR:-$HOME/board-tests/net-review-84dca69}
+deps=${EAGLE_DEPS:-$HOME/china-mobile-pingpong/python_deps}
+: "${SESSION_DIR:?SESSION_DIR must be set}"
+: "${SESSION_FRAMES:?SESSION_FRAMES must be set}"
+
+export LD_LIBRARY_PATH="/usr/local/cuda/lib64:${LD_LIBRARY_PATH:-}"
+export PYTHONPATH="$board:$deps:${PYTHONPATH:-}"
+export EAGLE_BOARD_DIR="$board"
+export INPUT_TRANSFORM="${INPUT_TRANSFORM:-auto}"
+export STREAM_THREAD_CPUS="${STREAM_THREAD_CPUS:-5,6,7}"
+
+if [[ -n ${STREAM_RTMP:-} && -z ${LD_PRELOAD:-} && -e /lib/aarch64-linux-gnu/libGLdispatch.so.0 ]]; then
+    export LD_PRELOAD=/lib/aarch64-linux-gnu/libGLdispatch.so.0
+fi
+
+pose_args=()
+if [[ -n ${POSE_DIR:-} ]]; then
+    pose_args=(--pose-dir "$POSE_DIR")
+fi
+
+cd "$board"
+exec python3 "$repo/eagle_eye/src/replay.py" three-stage \
+    --pose-threads 6 --queue-depth 4 --cuda-graph --prepare-ahead \
+    --ball-input 512x288 --input-transform "$INPUT_TRANSFORM" \
+    --views cached --early-retry --online only --adaptive-delay \
+    --read-depth 8 --visual-review --refresh-surface \
+    --camera-index "${CAMERA_INDEX:-4}" --size 1080p --angles "${ANGLE:-0}" \
+    --camera-buffers 6 --frames "$SESSION_FRAMES" \
+    --stream-rtmp "${STREAM_RTMP:-}" --stream-size "${STREAM_SIZE:-540p}" \
+    --stream-bitrate "${STREAM_BITRATE:-1500000}" \
+    "${pose_args[@]}" \
+    --output "$SESSION_DIR/results" >> "$SESSION_DIR/worker.log" 2>&1

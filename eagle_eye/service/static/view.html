@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鹰眼 · 实时落点</title>
+<style>
+  :root { --bg:#0b0e13; --panel:#151a22; --line:#232b37; --text:#e8edf4; --muted:#8b98a8; --accent:#ffd54a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .bar { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .brand { font-weight:600; letter-spacing:.08em; }
+  .brand small { color:var(--muted); font-weight:400; margin-left:8px; }
+  .timer { font-variant-numeric:tabular-nums; color:var(--accent); font-size:18px; }
+  .stage { position:relative; width:100%; aspect-ratio:16/9; background:#000; max-height:78vh; margin:0 auto; overflow:hidden; }
+  .stage video, .stage canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .stage video { object-fit:contain; background:#000; }
+  .stage canvas { pointer-events:none; }
+  .banner { position:absolute; left:12px; right:12px; bottom:12px; background:rgba(21,26,34,.86); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:14px; color:var(--muted); display:none; }
+  .banner.show { display:block; }
+  .bar2 { display:flex; gap:10px; padding:10px 16px; flex-wrap:wrap; align-items:center; }
+  .chip { background:var(--panel); border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:6px 12px; font-size:13px; }
+  .chip b { color:var(--text); font-weight:600; }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:14px; }
+  button:active { transform:scale(.98); }
+  .right { margin-left:auto; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="brand">鹰眼<small>实时落点</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </div>
+  <div class="stage">
+    <video id="video" autoplay muted playsinline></video>
+    <canvas id="overlay"></canvas>
+    <div class="banner" id="banner"></div>
+  </div>
+  <div class="bar2">
+    <span class="chip" id="stateChip">连接中…</span>
+    <span class="chip">落点 <b id="count">0</b></span>
+    <button class="right" id="modeBtn">兼容模式</button>
+  </div>
+<script>
+const video = document.getElementById('video');
+const canvas = document.getElementById('overlay');
+const ctx = canvas.getContext('2d');
+const banner = document.getElementById('banner');
+const timer = document.getElementById('timer');
+const stateChip = document.getElementById('stateChip');
+const countEl = document.getElementById('count');
+let status = { state: 'connecting', remaining_s: 0, video_delay_ms: 700 };
+let statusLoaded = false;
+let pc = null, retries = 0, hlsMode = false, connecting = false;
+const markers = [];
+let landed = 0;
+
+function say(text, sticky) {
+  banner.textContent = text;
+  banner.classList.add('show');
+  if (!sticky) setTimeout(() => banner.classList.remove('show'), 4000);
+}
+function hideBanner() { banner.classList.remove('show'); }
+
+function whepUrl() { return `http://${location.hostname}:8889/eagle/whep`; }
+
+function waitIce(peer, ms) {
+  return new Promise(resolve => {
+    if (peer.iceGatheringState === 'complete') return resolve();
+    const t = setTimeout(resolve, ms);
+    peer.addEventListener('icegatheringstatechange', () => {
+      if (peer.iceGatheringState === 'complete') { clearTimeout(t); resolve(); }
+    });
+  });
+}
+
+async function connect() {
+  if (hlsMode || connecting) return;
+  if (statusLoaded && status.state === 'idle') { say('本场已结束', true); return; }
+  connecting = true;
+  try {
+    if (pc) { try { pc.close(); } catch (e) {} }
+    pc = new RTCPeerConnection();
+    pc.addTransceiver('video', { direction: 'recvonly' });
+    pc.ontrack = e => { video.srcObject = e.streams[0]; video.play().catch(() => {}); };
+    pc.onconnectionstatechange = () => {
+      const s = pc.connectionState;
+      if (s === 'connected') { retries = 0; stateChip.textContent = '低延迟模式'; hideBanner(); }
+      if (s === 'failed' || s === 'disconnected') scheduleRetry();
+    };
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await waitIce(pc, 2500);
+    const res = await fetch(whepUrl(), {
+      method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: pc.localDescription.sdp
+    });
+    if (!res.ok) throw new Error('WHEP ' + res.status);
+    await pc.setRemoteDescription({ type: 'answer', sdp: await res.text() });
+  } catch (err) {
+    scheduleRetry();
+  } finally {
+    connecting = false;
+  }
+}
+
+function scheduleRetry() {
+  if (hlsMode) return;
+  retries += 1;
+  if (retries > 4) { say('低延迟连接不稳定，已切到兼容模式', true); switchHls(); return; }
+  setTimeout(connect, 1500);
+}
+
+function switchHls() {
+  hlsMode = true;
+  stateChip.textContent = '兼容模式 (HLS)';
+  if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+  video.srcObject = null;
+  video.src = `http://${location.hostname}:8888/eagle/index.m3u8`;
+  video.controls = true;
+  say('兼容模式延迟较大，仅在不支持低延迟时使用', false);
+}
+document.getElementById('modeBtn').addEventListener('click', switchHls);
+
+const source = new EventSource('/api/events/sse');
+source.onmessage = msg => {
+  const ev = JSON.parse(msg.data);
+  setTimeout(() => addMarker(ev), Math.max(0, status.video_delay_ms || 700));
+};
+
+function addMarker(ev) {
+  landed += 1;
+  countEl.textContent = landed;
+  markers.push({ x: ev.x, y: ev.y, t: performance.now() });
+}
+
+async function poll() {
+  try {
+    const res = await fetch('/api/status', { cache: 'no-store' });
+    status = await res.json();
+    statusLoaded = true;
+    const s = status.remaining_s;
+    timer.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    if (status.state === 'running') {
+      if (stateChip.textContent !== '低延迟模式' && stateChip.textContent !== '兼容模式 (HLS)') {
+        stateChip.textContent = '低延迟模式';
+      }
+      if (!pc && !hlsMode && !connecting) connect();
+    } else if (status.state === 'idle') {
+      stateChip.textContent = '已结束';
+      if (banner.classList.contains('show') && banner.textContent.indexOf('结束') < 0) hideBanner();
+    } else {
+      stateChip.textContent = status.state === 'stopping' ? '结束中…' : '准备中…';
+    }
+  } catch (err) {
+    stateChip.textContent = '服务离线';
+  }
+}
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function draw() {
+  const rect = canvas.getBoundingClientRect();
+  const now = performance.now();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  for (let i = markers.length - 1; i >= 0; i--) {
+    const m = markers[i];
+    const age = now - m.t;
+    if (age > 4000) { markers.splice(i, 1); continue; }
+    const x = (m.x / 1920) * rect.width;
+    const y = (m.y / 1080) * rect.height;
+    const pulse = (age % 1200) / 1200;
+    ctx.beginPath();
+    ctx.arc(x, y, 6 + pulse * 20, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255,90,90,${(1 - pulse) * 0.9})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    const fade = Math.min(1, Math.max(0, (4000 - age) / 800));
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,213,74,${fade})`;
+    ctx.fill();
+    ctx.strokeStyle = `rgba(11,14,19,${fade})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize', resize);
+resize();
+requestAnimationFrame(draw);
+poll().then(connect);
+setInterval(poll, 2000);
+</script>
+</body>
+</html>

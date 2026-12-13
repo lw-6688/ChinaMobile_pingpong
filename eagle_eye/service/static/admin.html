@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鹰眼 · 管理</title>
+<style>
+  :root { --bg:#0b0e13; --panel:#151a22; --line:#232b37; --text:#e8edf4; --muted:#8b98a8; --accent:#ffd54a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:520px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:19px; letter-spacing:.06em; margin:4px 0 18px; }
+  h1 small { color:var(--muted); font-weight:400; margin-left:8px; font-size:13px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .row { display:flex; justify-content:space-between; align-items:center; margin:6px 0; font-size:14px; color:var(--muted); }
+  .row b { color:var(--text); font-variant-numeric:tabular-nums; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
+  button { background:#1b2230; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px 0; font-size:14px; }
+  button:active { transform:scale(.98); }
+  .primary { background:var(--accent); color:#111; border:none; font-weight:600; }
+  .danger { background:#3a1c1c; border-color:#5c2a2a; color:#ff9a9a; }
+  .wide { width:100%; margin-top:10px; }
+  .hint { color:var(--muted); font-size:13px; line-height:1.6; margin-top:8px; }
+  code { background:#0f141c; border:1px solid var(--line); border-radius:6px; padding:2px 6px; font-size:12px; color:var(--text); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>鹰眼管理台<small>本地服务</small></h1>
+
+  <div class="card">
+    <div class="row"><span>状态</span><b id="state">--</b></div>
+    <div class="row"><span>场次</span><b id="session">--</b></div>
+    <div class="row"><span>剩余时间</span><b id="remaining">--:--</b></div>
+    <div class="row"><span>本场落点</span><b id="events">0</b></div>
+    <button class="wide danger" id="stop" disabled>结束本场</button>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-top:0"><span>开新场</span><b>选择时长</b></div>
+    <div class="grid">
+      <button data-min="15">15 分</button>
+      <button data-min="30">30 分</button>
+      <button data-min="45">45 分</button>
+      <button data-min="60">60 分</button>
+    </div>
+    <div class="hint">收款后点时长即开场。用户扫码打开观看页，时间到自动结束。</div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-top:0"><span>观看地址</span></div>
+    <div class="hint">
+      手机连同一个 WiFi，浏览器打开：<br>
+      <code id="viewUrl">--</code><br>
+      <a id="openView" href="/view" target="_blank">在本机打开</a>
+    </div>
+  </div>
+</div>
+<script>
+const stateEl = document.getElementById('state');
+const sessionEl = document.getElementById('session');
+const remainingEl = document.getElementById('remaining');
+const eventsEl = document.getElementById('events');
+const stopBtn = document.getElementById('stop');
+const viewUrl = document.getElementById('viewUrl');
+viewUrl.textContent = `http://${location.hostname}:${location.port}/view`;
+
+let busy = false;
+
+async function poll() {
+  try {
+    const res = await fetch('/api/status', { cache: 'no-store' });
+    const s = await res.json();
+    stateEl.textContent = { idle: '空闲', starting: '准备中', running: '进行中', stopping: '结束中' }[s.state] || s.state;
+    sessionEl.textContent = s.session_id || '--';
+    const sec = s.remaining_s || 0;
+    remainingEl.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    eventsEl.textContent = s.events || 0;
+    stopBtn.disabled = busy || s.state !== 'running';
+  } catch (err) {
+    stateEl.textContent = '服务离线';
+  }
+}
+
+async function post(path, body) {
+  const res = await fetch(path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {})
+  });
+  return res.json();
+}
+
+document.querySelectorAll('[data-min]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    const minutes = Number(btn.dataset.min);
+    const result = await post('/api/session/start', { minutes });
+    busy = false;
+    if (!result.ok) alert(result.message || '开场失败');
+    poll();
+  });
+});
+
+stopBtn.addEventListener('click', async () => {
+  if (busy) return;
+  if (!confirm('确认结束本场？')) return;
+  busy = true;
+  const result = await post('/api/session/stop');
+  busy = false;
+  if (!result.ok) alert(result.message || '结束失败');
+  poll();
+});
+
+poll();
+setInterval(poll, 2000);
+</script>
+</body>
+</html>

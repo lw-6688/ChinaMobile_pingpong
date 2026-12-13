@@ -1,0 +1,25 @@
+{
+  "host": "0.0.0.0",
+  "port": 8080,
+  "session_root": "/var/lib/eagle-eye/sessions",
+  "default_minutes": 30,
+  "max_minutes": 180,
+  "video_delay_ms": 700,
+  "webrtc_port": 8889,
+  "hls_port": 8888,
+  "stream_path": "eagle",
+  "privileged": true,
+  "irq_cpu": 2,
+  "stream": {
+    "size": "540p",
+    "bitrate": 1500000
+  },
+  "worker_env": {
+    "EAGLE_BOARD_DIR": "/home/nvidia/board-tests/net-review-84dca69",
+    "EAGLE_DEPS": "/home/nvidia/china-mobile-pingpong/python_deps",
+    "POSE_DIR": "/home/nvidia/board-tests/net-review-84dca69/eagle-pose.oqiJzw8z",
+    "CAMERA_INDEX": "4",
+    "STREAM_RTMP": "rtmp://127.0.0.1:1935/eagle",
+    "STREAM_THREAD_CPUS": "5,6,7"
+  }
+}

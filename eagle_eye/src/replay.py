@@ -260,7 +260,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                   decode_ahead, size, camera_index, camera_raw, stages, track_path, queue_depth, prepare_ahead,
                   ball_size, transform, source_video=None, online=None, online_path=None, adaptive_delay=False,
                   read_depth=None, camera_buffers=2, visual_review=False, inject=False, repeats=1,
-                  refresh_surface=False, stream_url=None, stream_bitrate=4_000_000):
+                  refresh_surface=False, stream_url=None, stream_bitrate=2_500_000,
+                  stream_height=None):
     """Overlap ordered frame I/O, detection and CPU postprocessing."""
     live = camera_index is not None
     width, height = size
@@ -285,7 +286,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
     profile = None
     arrivals = deque(maxlen=64)
     online_count = 0
-    tap = StreamTap(stream_url, stream_bitrate) if stream_url else None
+    tap = StreamTap(stream_url, stream_bitrate, target_height=stream_height) if stream_url else None
     if online:
         from online_landings import OnlineLandings, process_online_frame
         stream = OnlineLandings(video, adaptive_delay)
@@ -525,8 +526,10 @@ def main():
     parser.add_argument("--input-transform", choices=(*MODES, "auto"), default="raw",
                         help="ball-only RGB correction. auto selects a fixed profile on the first frame")
     parser.add_argument("--stream-rtmp", help="also encode every camera frame to this RTMP URL")
-    parser.add_argument("--stream-bitrate", type=int, default=4_000_000,
+    parser.add_argument("--stream-bitrate", type=int, default=2_500_000,
                         help="H.264 bitrate for the stream tap")
+    parser.add_argument("--stream-size", choices=("1080p", "720p", "540p"), default="720p",
+                        help="downscale the stream on the GPU; inference keeps its own frames")
     parser.add_argument("--pose-threads", type=int, choices=range(1, 9),
                         help="set the CPU pose pool size and disable worker spinning")
     parser.add_argument("--output", type=Path, required=True)
@@ -647,7 +650,8 @@ def main():
                                  camera_buffers=args.camera_buffers, visual_review=args.visual_review,
                                  inject=args.inject_rally, repeats=args.rally_repeats,
                                  refresh_surface=args.refresh_surface,
-                                 stream_url=args.stream_rtmp, stream_bitrate=args.stream_bitrate)
+                                 stream_url=args.stream_rtmp, stream_bitrate=args.stream_bitrate,
+                                 stream_height=int(args.stream_size.rstrip("p")))
 
         if args.manifest is None:
             runner.run_clip = replay_pipeline

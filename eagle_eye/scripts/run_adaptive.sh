@@ -52,6 +52,9 @@ if [[ ${1:-} == online-* ]]; then
         if [[ -n ${STREAM_BITRATE:-} ]]; then
             mode+=(--stream-bitrate "$STREAM_BITRATE")
         fi
+        if [[ -n ${STREAM_SIZE:-} ]]; then
+            mode+=(--stream-size "$STREAM_SIZE")
+        fi
         # The GL dispatcher must be resident before nvvidconv is dlopened by OpenCV.
         if [[ -z ${LD_PRELOAD:-} && -e /lib/aarch64-linux-gnu/libGLdispatch.so.0 ]]; then
             export LD_PRELOAD=/lib/aarch64-linux-gnu/libGLdispatch.so.0

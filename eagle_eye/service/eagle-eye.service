@@ -1,0 +1,16 @@
+[Unit]
+Description=Eagle Eye local service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Environment=HOME=/home/nvidia
+WorkingDirectory=/home/nvidia/eagle-eye-p0
+ExecStart=/usr/bin/python3 /home/nvidia/eagle-eye-p0/eagle_eye/service/server.py --config /home/nvidia/eagle-eye-p0/eagle_eye/service/config.json
+Restart=on-failure
+TimeoutStopSec=25
+
+[Install]
+WantedBy=multi-user.target
