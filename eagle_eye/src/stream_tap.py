@@ -8,9 +8,9 @@ import cv2
 
 DEFAULT_PIPELINE = (
     "appsrc is-live=true do-timestamp=true ! "
-    "video/x-raw,format=RGB,width={width},height={height},framerate={fps}/1 ! "
+    "video/x-raw,format=BGR,width={width},height={height},framerate={fps}/1 ! "
     "queue max-size-buffers=2 leaky=downstream ! "
-    "videoconvert ! video/x-raw,format=RGBx ! "
+    "videoconvert ! video/x-raw,format=BGRx ! "
     "nvvidconv ! video/x-raw(memory:NVMM),format=NV12 ! "
     "nvv4l2h264enc bitrate={bitrate} iframeinterval={fps} insert-sps-pps=true "
     "preset-level=1 control-rate=1 ! "
@@ -53,7 +53,21 @@ class StreamTap:
         except Full:
             self.counts["dropped"] += 1
 
+    def _pin(self):
+        spec = os.environ.get("STREAM_THREAD_CPUS")
+        if not spec or not hasattr(os, "sched_setaffinity"):
+            return
+        try:
+            cpus = set()
+            for part in spec.split(","):
+                start, _, end = part.partition("-")
+                cpus.update(range(int(start), int(end or start) + 1))
+            os.sched_setaffinity(0, cpus)
+        except Exception:
+            pass
+
     def _run(self):
+        self._pin()
         writer = None
         try:
             while not self.stopping.is_set():

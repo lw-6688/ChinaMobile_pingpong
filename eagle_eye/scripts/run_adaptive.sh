@@ -52,6 +52,19 @@ if [[ ${1:-} == online-* ]]; then
         if [[ -n ${STREAM_BITRATE:-} ]]; then
             mode+=(--stream-bitrate "$STREAM_BITRATE")
         fi
+        # The GL dispatcher must be resident before nvvidconv is dlopened by OpenCV.
+        if [[ -z ${LD_PRELOAD:-} && -e /lib/aarch64-linux-gnu/libGLdispatch.so.0 ]]; then
+            export LD_PRELOAD=/lib/aarch64-linux-gnu/libGLdispatch.so.0
+        fi
+        # Keep the encoder off the USB interrupt core so captures stay gap-free.
+        if [[ -z ${STREAM_THREAD_CPUS:-} && -n ${USB_IRQ_CPU:-} ]]; then
+            cpus=
+            for cpu in 1 2 3 4 5 6 7; do
+                [[ $cpu == "$USB_IRQ_CPU" ]] || cpus+="${cpus:+,}$cpu"
+            done
+            export STREAM_THREAD_CPUS=$cpus
+            echo "Stream encoder CPUs: $STREAM_THREAD_CPUS"
+        fi
     fi
 fi
 views=${2:-continuity}

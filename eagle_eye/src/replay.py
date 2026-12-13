@@ -315,13 +315,13 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
             expected_size = (height, width) if live or source_video is not None else (1080, 1920)
             if pixels.shape[:2] != expected_size:
                 raise RuntimeError(f"Unexpected image dimensions {pixels.shape} in {video_id}")
+            if tap is not None:
+                tap.offer(pixels)
             with stages.measure("color_conversion"):
                 rgb = cv2.cvtColor(pixels, cv2.COLOR_BGR2RGB)
         if not live and source_video is None and size != FRAME_SIZES["1080p"]:
             with stages.measure("simulated_downscale"):
                 rgb = cv2.resize(rgb, size, interpolation=cv2.INTER_AREA)
-        if tap is not None:
-            tap.offer(rgb)
         if prepare_ahead:
             with stages.measure("ball_normalize"):
                 if transform is None:
@@ -572,6 +572,8 @@ def main():
         parser.error("online requires a pipeline")
     if args.stream_rtmp and not pipelined:
         parser.error("stream-rtmp requires a pipeline variant")
+    if args.stream_rtmp and args.camera_raw:
+        parser.error("stream-rtmp does not support camera-raw")
     if args.queue_depth is not None and not args.variant.endswith("three-stage"):
         parser.error("queue-depth requires a three-stage variant")
     if args.prepare_ahead and not args.variant.endswith("three-stage"):
