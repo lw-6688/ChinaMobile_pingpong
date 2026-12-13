@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys
-from concurrent.futures import Future
+from concurrent.futures import Future, ThreadPoolExecutor
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -69,6 +69,24 @@ class OnlineTests(unittest.TestCase):
         self.assertEqual([item[0].frame_id for item in review.ready()], [0, 5])
         self.assertEqual(list(review.ready(flush=True)), [])
 
+    def test_timed_review_blocks_later_publication(self):
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            review = VisualReview(self.stream.video, pool)
+            def confirm(view, frame):
+                return frame == 0
+            future = review._schedule(confirm, None, 0)
+            review.pending.append((self.anchor, "occlusion", future, 0))
+            later = Landing(5, 15, 20)
+            review.submit(SimpleNamespace(trajectory=[]), self.stream, 5, (later, "motion"), {5: 1})
+            self.assertEqual([x[0] for x in review.ready(flush=True)], [self.anchor, later])
+            first, second = review.timings
+            self.assertTrue(first["accepted"])
+            self.assertGreaterEqual(first["work_ms"], 0)
+            self.assertGreaterEqual(first["queue_ms"], 0)
+            self.assertEqual(second["check"], "ordered_wait")
+            self.assertGreaterEqual(second["wait_ms"], 0)
+            self.assertFalse(review.waiting)
+
     def test_rejected_review_and_bounded_frames(self):
         review = VisualReview(self.stream.video, None)
         for i in range(100):
@@ -88,6 +106,23 @@ class OnlineTests(unittest.TestCase):
         with patch("visual_review.torso_regions", return_value=outside):
             self.assertFalse(review._torso(view, 15, np.zeros(2), np.ones(2)))
         self.assertEqual(view._pose_at.call_count, 1)
+
+    def test_refresh_needs_distinct_frames_and_does_not_mutate_history(self):
+        review = VisualReview(self.stream.video, None, refresh_surface=True)
+        hull = np.array([[0, 0], [180, 0], [180, 170], [0, 170]], np.float32)
+        track = [(0, 10, 95, .9), (6, 70, 100, .9), (7, 80, 90, .9), (8, 90, 80, .9)]
+        points = {f: (x, y) for f, x, y, _ in track}
+        solution = SimpleNamespace(trajectory=track, surfaces=[(6, hull)], table_boxes=self.boxes,
+                                   motion_params={"motion_noise": 2})
+        with patch("visual_review.find_surface", return_value=hull) as locate:
+            review.remember(6, object())
+            self.assertIsNone(review._refresh(solution, 6, points))
+            locate.assert_not_called()
+            review.remember(8, object())
+            self.assertEqual(review._refresh(solution, 6, points).frame_id, 6)
+            self.assertEqual(len(solution.surfaces), 1)
+            self.assertIsNone(review._refresh(solution, 6, {**points, 4: (40, 90)}))
+            locate.assert_called_once()
 
 
 if __name__ == "__main__":

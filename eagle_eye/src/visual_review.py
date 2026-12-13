@@ -1,24 +1,44 @@
 """Bounded visual confirmation for uncertain online contact events."""
 from collections import Counter, deque
 from copy import copy
+from time import perf_counter
 
 import numpy as np
 
 from participant.body_occlusion_trial import CHECK_OFFSETS, exits_torso, torso_regions
 from participant.corner_contact_trial import boundaries, crosses_corner
 from participant.gap_reappearance_trial import recover_reappearances
+from participant.partial_track import supported_inside
 from participant.pose_streaming_trial import MIN_APPROACH, MIN_IMPULSE, resize_pose_view, turn_impulse
 from participant.surface_filter import find_surface
 
 
 class VisualReview:
-    def __init__(self, video, pool):
+    def __init__(self, video, pool, refresh_surface=False):
         self.video = video
         self.pool = pool
+        self.refresh_surface = refresh_surface
         self.frames = {}
         self.pending = deque()
         self.counts = Counter()
         self.last_sent = -100
+        self.timings = []
+        self.waiting = {}
+
+    def _schedule(self, fn, view, frame, *args):
+        timing = {"frame": frame, "check": fn.__name__.lstrip("_")}
+        self.timings.append(timing)
+        submitted = perf_counter()
+
+        def review():
+            started = perf_counter()
+            accepted = fn(view, frame, *args)
+            ended = perf_counter()
+            timing.update(queue_ms=round(1000 * (started - submitted), 2),
+                          work_ms=round(1000 * (ended - started), 2), accepted=bool(accepted))
+            return accepted
+
+        return self.pool.submit(review)
 
     def remember(self, index, rgb):
         self.frames[index] = rgb
@@ -72,6 +92,36 @@ class VisualReview:
                        and d-d2 >= MIN_APPROACH * length
                        for side, s, length, d in at for side2, s2, _, d2 in following)
 
+    def _refresh(self, solution, target, points):
+        """Complete sparse surface evidence only after a valid gap and rising track."""
+        prior = max((f for f in points if f < target), default=None)
+        if prior is None or not 4 <= target - prior - 1 <= 8:
+            return None
+        y, first, second = (points[target + i][1] for i in range(3))
+        noise = solution.motion_params["motion_noise"]
+        if min(y - first, first - second) < noise * self.video.width / 1920:
+            return None
+        boxes = [(abs(t - target), box) for t, box, _, _ in solution.table_boxes
+                 if box is not None and abs(t - target) <= 15]
+        if not boxes:
+            return None
+        box = min(boxes, key=lambda item: item[0])[1]
+        evidence = list(solution.surfaces)
+        used = {f for f, _ in evidence}
+        center = tuple(map(float, points[target]))
+        for f in (target, target + 2, target - 2):
+            if f in used or f not in self.frames:
+                continue
+            hull = find_surface(self.frames[f], box)
+            self.counts["reappearance_surface_checks"] += 1
+            if hull is None:
+                continue
+            evidence.append((f, hull))
+            if supported_inside(target, center, evidence, margin=0):
+                candidates = recover_reappearances([], solution.trajectory, evidence, self.video.width, noise)
+                return next((p for p in candidates if p.frame_id == target), None)
+        return None
+
     def submit(self, solution, stream, target, result, arrivals):
         future = None
         points = {f: np.array([x, y]) for f, x, y, c in solution.trajectory if c >= .75}
@@ -83,12 +133,14 @@ class VisualReview:
             candidates = recover_reappearances([], solution.trajectory, solution.surfaces,
                                                self.video.width, solution.motion_params["motion_noise"])
             event = next((p for p in candidates if p.frame_id == target), None)
+            if event is None and self.refresh_surface:
+                event = self._refresh(solution, target, points)
             if event is None or not all(target+i in self.frames for i in CHECK_OFFSETS):
                 return
             view = copy(solution)
             view.occlusion_frames = {target+i: resize_pose_view(self.frames[target+i]) for i in CHECK_OFFSETS}
             view.occlusion_recent = {}
-            future = self.pool.submit(self._torso, view, target, points[target], points[target+1]-points[target])
+            future = self._schedule(self._torso, view, target, points[target], points[target+1]-points[target])
             kind = "occlusion"
             self.counts["torso_checks"] += 1
         else:
@@ -101,9 +153,11 @@ class VisualReview:
                 view = copy(solution)
                 view.review_frames = {i: resize_pose_view(self.frames[i]) for i in (f, f+1)}
                 view.recent_frames = {}
-                future = self.pool.submit(self._wrist, view, f, points[f], points[f+1])
+                future = self._schedule(self._wrist, view, f, points[f], points[f+1])
                 self.counts["wrist_checks"] += 1
         self.pending.append((event, kind, future, dict(arrivals.copy())[event.frame_id]))
+        if future is None and len(self.pending) > 1:
+            self.waiting[id(event)] = perf_counter()
 
     def ready(self, flush=False):
         # Keep publication ordered. Backpressure prevents unbounded pose jobs.
@@ -117,6 +171,10 @@ class VisualReview:
                     self.pending.popleft()
                     continue
             self.pending.popleft()
+            queued = self.waiting.pop(id(event), None)
+            if queued is not None:
+                self.timings.append({"frame": event.frame_id, "check": "ordered_wait",
+                                     "wait_ms": round(1000 * (perf_counter() - queued), 2)})
             if event.frame_id - self.last_sent >= 3:
                 self.last_sent = event.frame_id
                 yield event, kind, read_at
