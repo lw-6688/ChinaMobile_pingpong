@@ -2,6 +2,8 @@
 
 [答辩摘要](../docs/defense/README.md) · [逐轮结果](benchmarks/README.md) · [相机诊断](camera/) · [回放入口](src/replay.py)
 
+算法冻结在第 30 轮 cached 配置，不再改模型与规则。现场剩余验证清单见[交接](../docs/HANDOFF.md)。
+
 ## 板端启动
 
 保留 `src/` 和 `scripts/` 的相对位置。在板上已有的 benchmark 环境中，从仓库根目录运行以下命令。默认读取 `~/board-tests/net-review-84dca69` 下的 benchmark.py、官方框架、模型、引擎和素材，可通过 `EAGLE_BOARD_DIR` 指定其他目录。还需配置板端 Python 依赖。
