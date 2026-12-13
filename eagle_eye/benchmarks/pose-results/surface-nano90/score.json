@@ -1,0 +1,78 @@
+{
+  "fps": 29.172304870959877,
+  "frames": 800,
+  "emitted": 38,
+  "wait_frames": {
+    "6": 24,
+    "4": 14
+  },
+  "tail": 0,
+  "rebounds": 5,
+  "read_to_decision_ms": {
+    "median": 231.62,
+    "p95": 334.59
+  },
+  "online": {
+    "overall": {
+      "tp": 36,
+      "fp": 2,
+      "fn": 8,
+      "precision": 0.9474,
+      "recall": 0.8182,
+      "f1": 0.878
+    },
+    "per_video": {
+      "nano_90deg": {
+        "tp": 36,
+        "fp": 2,
+        "fn": 8,
+        "n_pred": 38,
+        "n_gt": 44,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  },
+  "before_end": {
+    "overall": {
+      "tp": 36,
+      "fp": 2,
+      "fn": 8,
+      "precision": 0.9474,
+      "recall": 0.8182,
+      "f1": 0.878
+    },
+    "per_video": {
+      "nano_90deg": {
+        "tp": 36,
+        "fp": 2,
+        "fn": 8,
+        "n_pred": 38,
+        "n_gt": 44,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  },
+  "without_rebound_rows": {
+    "overall": {
+      "tp": 31,
+      "fp": 2,
+      "fn": 13,
+      "precision": 0.9394,
+      "recall": 0.7045,
+      "f1": 0.8052
+    },
+    "per_video": {
+      "nano_90deg": {
+        "tp": 31,
+        "fp": 2,
+        "fn": 13,
+        "n_pred": 33,
+        "n_gt": 44,
+        "n_ignored": 0,
+        "n_invalid_gt": 0
+      }
+    }
+  }
+}
