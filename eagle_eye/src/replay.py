@@ -258,10 +258,18 @@ def queued_frames(read, detect, count, depth, stages, read_depth=None):
 def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count, *,
                   decode_ahead, size, camera_index, camera_raw, stages, track_path, queue_depth, prepare_ahead,
                   ball_size, transform, source_video=None, online=None, online_path=None, adaptive_delay=False,
-                  read_depth=None, camera_buffers=2, visual_review=False):
+                  read_depth=None, camera_buffers=2, visual_review=False, inject=False, repeats=1,
+                  refresh_surface=False):
     """Overlap ordered frame I/O, detection and CPU postprocessing."""
     live = camera_index is not None
     width, height = size
+    if inject:
+        from load_probe import preload
+        fixture = preload(benchmark.DATA / relative, start_frame, frame_count)
+        if repeats > 1:
+            # A synthetic timeline must not silently match a single clip's labels.
+            video_id = f"stress_{video_id}_x{repeats}"
+            frame_count *= repeats
     path = f"/dev/video{camera_index}" if live else str(benchmark.DATA / relative)
     video = source_video or benchmark.VideoMeta(video_id, path, angle, 30, width, height, frame_count)
     begin = perf_counter()
@@ -290,6 +298,12 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
             arrivals.append((index, perf_counter()))
         if live:
             timestamps.append(decoder.get(cv2.CAP_PROP_POS_MSEC))
+            age = perf_counter() - timestamps[-1] / 1000
+            if 0 <= age < 30:
+                stages.record("capture_to_read", age)
+            if inject:
+                # Keep actual USB/V4L2 capture and decode. Only substitute the BGR pixels.
+                pixels = fixture[index % len(fixture)]
         if camera_raw:
             if pixels.size != width * height * 2:
                 raise RuntimeError(f"Unexpected camera YUYV size {pixels.shape}")
@@ -345,8 +359,14 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         row = {**event.to_dict(), "video_id": video_id, "kind": kind, "tail": tail,
                "frame_id": start_frame + event.frame_id, "emit_frame": start_frame + index,
                "read_to_decision_ms": round(elapsed_ms, 3)}
+        if live:
+            age = perf_counter() * 1000 - timestamps[event.frame_id]
+            if 0 <= age - elapsed_ms < 30000:
+                row["capture_to_decision_ms"] = round(age, 3)
         output.write(json.dumps(row) + "\n")
         output.flush()
+        if "capture_to_decision_ms" in row:
+            stages.record("capture_to_flush", perf_counter() - timestamps[event.frame_id] / 1000)
 
     try:
         if live:
@@ -368,7 +388,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                 if visual_review:
                     from visual_review import VisualReview
                     worker = files.enter_context(ThreadPoolExecutor(max_workers=1))
-                    stream.visual = VisualReview(video, worker)
+                    stream.visual = VisualReview(video, worker, refresh_surface)
             for index in range(frame_count):
                 wait = perf_counter()
                 rgb, point = next(frames)
@@ -386,6 +406,10 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                         if stream.visual:
                             stream.visual.remember(index, rgb)
                         decide(index - stream.delay, index)
+                if live:
+                    age = perf_counter() - timestamps[index] / 1000
+                    if 0 <= age < 30:
+                        stages.record("capture_to_processed", age)
             finish_begin = perf_counter()
             if online:
                 # All inference tasks have completed. Append the two remaining
@@ -427,12 +451,27 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         stats["input_profile"] = profile
     if live:
         stats["camera"] = camera_stats(timestamps)
+        stats["loop_monotonic"] = [loop_start, finished]
+        if inject:
+            stats["injected_bgr"] = relative
+            stats["fixture_frames"] = len(fixture)
+            stats["fixture_repeats"] = repeats
+        for stage in ("capture_to_read", "capture_to_processed", "capture_to_flush"):
+            values = stages.samples.get(stage)
+            if values:
+                stats["stages"][stage].update(median_ms=float(np.median(values)),
+                                               max_ms=float(max(values)), p99_ms=float(np.quantile(values, .99)))
     if online:
         stats["online_events"] = online_count
         if stream.visual:
             stats["visual_review"] = dict(stream.visual.counts)
+            stats["review_timings"] = stream.visual.timings
     if hasattr(detector, "mirrors"):
         stats["mirror_windows"] = detector.mirrors
+        if detector.policy in ("budget", "burst", "priority"):
+            stats["mirror_limited_targets"] = detector.limited_targets
+        if detector.policy == "priority":
+            stats["priority_passes"] = detector.priority_passes
     print(json.dumps({key: value for key, value in stats.items() if key != "stages"}), flush=True)
     return rows, stats
 
@@ -456,6 +495,13 @@ def main():
     parser.add_argument("--early-retry", action="store_true",
                         help="skip the second exposure pass when the first fails")
     parser.add_argument("--camera-index", type=int, help="read V4L2 RGB camera instead of video files")
+    parser.add_argument("--inject-rally", action="store_true",
+                        help="stress only: replace each captured BGR image with an in-memory rally frame")
+    parser.add_argument("--stress-video", help="inject one complete 1080p public clip by manifest ID")
+    parser.add_argument("--pose-dir", type=Path, help="opt in to a split TensorRT/CPU pose model")
+    parser.add_argument("--refresh-surface", action="store_true", help="check table evidence for occluded turns")
+    parser.add_argument("--rally-repeats", type=int, default=1, choices=range(1, 11),
+                        help="repeat injected frames on a continuous synthetic timeline")
     parser.add_argument("--camera-buffers", type=int, choices=range(2, 13), default=2)
     parser.add_argument("--camera-raw", action="store_true", help="convert YUYV directly to RGB")
     parser.add_argument("--save-track", action="store_true", help="save replay ball observations for comparison")
@@ -474,6 +520,22 @@ def main():
                         help="set the CPU pose pool size and disable worker spinning")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if (args.pose_dir or args.refresh_surface) and not args.visual_review:
+        parser.error("pose-dir and refresh-surface require visual-review")
+    if args.stress_video:
+        if not args.inject_rally or args.frames is not None or args.start is not None or args.clip_offset:
+            parser.error("stress-video requires inject-rally and a complete clip")
+        folder = BOARD_DIR / "public-data"
+        clips = json.loads((folder / "manifest.json").read_text())["videos"]
+        match = [v for v in clips if v["video_id"] == args.stress_video]
+        if len(match) != 1 or (match[0]["width"], match[0]["height"]) != FRAME_SIZES["1080p"]:
+            parser.error("expected a unique 1080p public video")
+        clip = match[0]
+        args.angles = [clip["angle"].rstrip("度")]
+        args.frames = clip["n_frames"]
+        benchmark.CLIPS = ((clip["video_id"], args.angles[0], str(folder / clip["path"]), 0),)
+    if args.rally_repeats != 1 and not args.inject_rally:
+        parser.error("rally-repeats requires inject-rally")
     if args.visual_review and (args.online != "only" or not args.adaptive_delay):
         parser.error("visual-review requires --online only --adaptive-delay")
     if args.adaptive_delay and not args.online:
@@ -521,7 +583,11 @@ def main():
     if args.camera_index is not None:
         if len(args.angles) != 1 or args.start is not None:
             parser.error("camera replay requires one angle and no start frame")
-        benchmark.CLIPS = (("live_camera", args.angles[0], "", 0),)
+        if not args.inject_rally:
+            benchmark.CLIPS = (("live_camera", args.angles[0], "", 0),)
+    if args.inject_rally and (args.camera_index is None or args.camera_raw or args.size != "1080p"
+                              or args.online != "only" or args.angles[0] not in ("0", "45", "90")):
+        parser.error("inject-rally requires a 1080p BGR camera and online-only mode with a Nano angle")
     if args.start is not None:
         benchmark.CLIPS = tuple((*clip[:3], args.start) for clip in benchmark.CLIPS)
     if args.manifest is None:
@@ -563,7 +629,9 @@ def main():
                                  transform=None if auto_profile else transform,
                                  online=args.online, online_path=args.output / "online.jsonl",
                                  adaptive_delay=args.adaptive_delay, read_depth=args.read_depth,
-                                 camera_buffers=args.camera_buffers, visual_review=args.visual_review)
+                                 camera_buffers=args.camera_buffers, visual_review=args.visual_review,
+                                 inject=args.inject_rally, repeats=args.rally_repeats,
+                                 refresh_surface=args.refresh_surface)
 
         if args.manifest is None:
             runner.run_clip = replay_pipeline
@@ -579,7 +647,9 @@ def main():
     def prepare_candidate(solution, context):
         prepare(solution, context)
         context.info["ball_execution"] = args.variant
-        context.info["pose_threads"] = args.pose_threads or 2
+        if args.pose_dir:
+            context.info["pose"] = "RTMO-S TensorRT FP16 convolutions + ONNX Runtime CPU decoder"
+        context.info["pose_threads"] = 1 if args.pose_dir else (args.pose_threads or 2)
         context.info["source_mode"] = ("camera_yuyv" if args.camera_raw else "camera_bgr") if args.camera_index is not None else "file_replay"
         context.info["queue_depth"] = args.queue_depth
         context.info["cuda_graph"] = args.cuda_graph
@@ -592,14 +662,20 @@ def main():
         context.info["online"] = args.online
         context.info["adaptive_delay"] = args.adaptive_delay
         context.info["visual_review"] = args.visual_review
+        context.info["refresh_surface"] = args.refresh_surface
         context.info["read_depth"] = args.read_depth or args.queue_depth
         if args.camera_index is not None:
             context.info["camera_buffers"] = args.camera_buffers
+            if args.inject_rally:
+                context.info["source_mode"] = "camera_with_injected_rally"
         if args.views != "both":
             context.info["ball"] = f"TensorRT FP16, {args.views} with dual exposure retry"
 
     runner.prepare_ball = prepare_candidate
     with ExitStack() as resources:
+        if args.pose_dir:
+            from jetson_pose import split_review
+            runner.CpuWristReview = split_review(benchmark.CpuWristReview, args.pose_dir, resources)
         if args.variant.startswith("batch"):
             infer_pair, pair_input = resources.enter_context(
                 pair_engine(PAIR_ENGINE, lambda stage, elapsed: stages.record(f"trt_pair_{stage}", elapsed),
