@@ -1,0 +1,148 @@
+{
+  "preparation_seconds": 1.545793791999813,
+  "frames": 1800,
+  "seconds": 60.74260787200001,
+  "fps": 29.633235434887055,
+  "videos": [
+    {
+      "video_id": "live_camera",
+      "angle": "0",
+      "source": "/dev/video4",
+      "first_frame": 0,
+      "last_frame": 1799,
+      "frames": 1800,
+      "events": 0,
+      "seconds": 60.74260787200001,
+      "frame_loop_seconds": 60.07664835200012,
+      "finish_seconds": 0.0012605760000496957,
+      "wait_seconds": 41.728545087996736,
+      "fps": 29.633235434887055,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 1800,
+          "mean_ms": 1.9907413688907936,
+          "p95_ms": 2.3671600000739086
+        },
+        "ball_step": {
+          "calls": 1800,
+          "mean_ms": 23.00106663111276,
+          "p95_ms": 23.83207039985109
+        },
+        "camera_read": {
+          "calls": 1800,
+          "mean_ms": 30.620222080001565,
+          "p95_ms": 32.90805280017821
+        },
+        "capture_to_processed": {
+          "calls": 1800,
+          "mean_ms": 81.45161483110478,
+          "p95_ms": 164.48769040006255,
+          "median_ms": 67.48136800001703,
+          "max_ms": 205.4528720000235,
+          "p99_ms": 171.62545447993807
+        },
+        "capture_to_read": {
+          "calls": 1800,
+          "mean_ms": 37.237532484440536,
+          "p95_ms": 39.01894720004293,
+          "median_ms": 38.41806399998404,
+          "max_ms": 41.59511200009547,
+          "p99_ms": 39.09816951994571
+        },
+        "color_conversion": {
+          "calls": 1800,
+          "mean_ms": 0.6032428622266808,
+          "p95_ms": 1.045417599959819
+        },
+        "cpu_frame_processing": {
+          "calls": 1800,
+          "mean_ms": 10.175624355556213,
+          "p95_ms": 100.64470240010905
+        },
+        "online_motion": {
+          "calls": 1804,
+          "mean_ms": 0.11194382261982115,
+          "p95_ms": 0.16574560005437888
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 1800,
+          "mean_ms": 31.366247519996477,
+          "p95_ms": 89.67424799996024
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 1800,
+          "mean_ms": 20.675086222224635,
+          "p95_ms": 21.33949120008083
+        },
+        "trt_original_host_staging": {
+          "calls": 1800,
+          "mean_ms": 0.000866026666951964,
+          "p95_ms": 0.0013760000001639128
+        }
+      },
+      "input_profile": {
+        "mode": "raw",
+        "y50": 6.0,
+        "y99": 23.0,
+        "neutral_r_minus_b": null,
+        "neutral_pixels": 0
+      },
+      "camera": {
+        "timestamp_gaps_available": true,
+        "timestamp_observed_fps": 29.979221683079473,
+        "interval_p95_ms": 33.36199999996461,
+        "gaps_over_1_5_frame_intervals": 0,
+        "gap_end_indexes": [],
+        "max_interval_ms": 33.40100000007078,
+        "estimated_unread_frames": 0
+      },
+      "loop_monotonic": [
+        1043.336155264,
+        1103.414064192
+      ],
+      "online_events": 0,
+      "visual_review": {},
+      "mirror_windows": 0
+    }
+  ],
+  "pipeline": {
+    "ball": "TensorRT FP16, continuity with dual exposure retry",
+    "table": "ONNX Runtime CPU",
+    "pose": "ONNX Runtime CPU",
+    "ball_execution": "three-stage",
+    "pose_threads": 6,
+    "source_mode": "camera_bgr",
+    "queue_depth": 4,
+    "cuda_graph": true,
+    "prepare_ahead": true,
+    "ball_input": "512x288",
+    "input_transform": "auto",
+    "save_track": false,
+    "views": "continuity",
+    "early_retry": true,
+    "online": "only",
+    "adaptive_delay": true,
+    "visual_review": true,
+    "read_depth": 1,
+    "camera_buffers": 2,
+    "wrist_review": {
+      "eligible_events": 0,
+      "pose_frames": 0,
+      "rejected_events": 0
+    },
+    "occlusion_review": {
+      "proposals": 0,
+      "verified": 0,
+      "pose_frames": 0
+    },
+    "net_review": {
+      "turn_windows": 0,
+      "tapes_located": 0,
+      "rejected": 0
+    }
+  }
+}

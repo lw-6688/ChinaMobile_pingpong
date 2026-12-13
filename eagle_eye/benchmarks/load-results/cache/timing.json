@@ -1,0 +1,167 @@
+{
+  "preparation_seconds": 1.1983294399999522,
+  "frames": 900,
+  "seconds": 30.78235510400009,
+  "fps": 29.237528998651804,
+  "videos": [
+    {
+      "video_id": "nano_00deg",
+      "angle": "0",
+      "source": "/dev/video4",
+      "first_frame": 4161,
+      "last_frame": 5060,
+      "frames": 900,
+      "events": 36,
+      "seconds": 30.78235510400009,
+      "frame_loop_seconds": 30.05967203199998,
+      "finish_seconds": 0.05773273600016182,
+      "wait_seconds": 18.845584640000197,
+      "fps": 29.237528998651804,
+      "size": [
+        1920,
+        1080
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 900,
+          "mean_ms": 2.1552720355516106,
+          "p95_ms": 3.6808383999186836
+        },
+        "ball_step": {
+          "calls": 900,
+          "mean_ms": 28.38621795555557,
+          "p95_ms": 91.719945599948
+        },
+        "camera_read": {
+          "calls": 900,
+          "mean_ms": 30.24954577777963,
+          "p95_ms": 33.244628799957354
+        },
+        "capture_to_flush": {
+          "calls": 36,
+          "mean_ms": 285.16936066666983,
+          "p95_ms": 433.93731200001184,
+          "median_ms": 271.2711560000116,
+          "max_ms": 477.7795120000974,
+          "p99_ms": 474.56443440009934
+        },
+        "capture_to_processed": {
+          "calls": 900,
+          "mean_ms": 130.50150744000047,
+          "p95_ms": 281.5252951997649,
+          "median_ms": 116.14816799988148,
+          "max_ms": 417.23956799978623,
+          "p99_ms": 364.8969010397467
+        },
+        "capture_to_read": {
+          "calls": 900,
+          "mean_ms": 36.759603511111685,
+          "p95_ms": 38.636212800020076,
+          "median_ms": 35.9094800001003,
+          "max_ms": 65.85687200004031,
+          "p99_ms": 39.449992320130605
+        },
+        "color_conversion": {
+          "calls": 900,
+          "mean_ms": 0.6263166933298534,
+          "p95_ms": 0.935630399965248
+        },
+        "cpu_frame_processing": {
+          "calls": 900,
+          "mean_ms": 12.439020053335904,
+          "p95_ms": 107.0067647998485
+        },
+        "online_motion": {
+          "calls": 904,
+          "mean_ms": 2.0215686017741166,
+          "p95_ms": 3.7280143999510065
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 900,
+          "mean_ms": 78.42659303110648,
+          "p95_ms": 233.81049120007438
+        },
+        "trt_original_graph_transfers_and_execute": {
+          "calls": 900,
+          "mean_ms": 20.732288035555435,
+          "p95_ms": 21.44140160007737
+        },
+        "trt_original_host_staging": {
+          "calls": 900,
+          "mean_ms": 0.0008640355571919321,
+          "p95_ms": 0.001407999889124767
+        },
+        "trt_reflected_graph_transfers_and_execute": {
+          "calls": 221,
+          "mean_ms": 20.831830009043532,
+          "p95_ms": 21.624991999942722
+        },
+        "trt_reflected_host_staging": {
+          "calls": 221,
+          "mean_ms": 0.5750887963900962,
+          "p95_ms": 0.6607999998777814
+        }
+      },
+      "input_profile": {
+        "mode": "gain",
+        "y50": 92.0,
+        "y99": 167.0,
+        "neutral_r_minus_b": -29.0,
+        "neutral_pixels": 2818
+      },
+      "camera": {
+        "timestamp_gaps_available": true,
+        "timestamp_observed_fps": 29.97926995175435,
+        "interval_p95_ms": 33.364000000059605,
+        "gaps_over_1_5_frame_intervals": 0,
+        "gap_end_indexes": [],
+        "max_interval_ms": 33.46200000005774,
+        "estimated_unread_frames": 0
+      },
+      "loop_monotonic": [
+        1337.333565664,
+        1367.450970432
+      ],
+      "injected_bgr": "0deg/20261208_venueA_0deg_1080p30_exp120_gain96_take02.mp4",
+      "online_events": 36,
+      "visual_review": {},
+      "mirror_windows": 221
+    }
+  ],
+  "pipeline": {
+    "ball": "TensorRT FP16, cached with dual exposure retry",
+    "table": "ONNX Runtime CPU",
+    "pose": "ONNX Runtime CPU",
+    "ball_execution": "three-stage",
+    "pose_threads": 6,
+    "source_mode": "camera_with_injected_rally",
+    "queue_depth": 4,
+    "cuda_graph": true,
+    "prepare_ahead": true,
+    "ball_input": "512x288",
+    "input_transform": "auto",
+    "save_track": false,
+    "views": "cached",
+    "early_retry": true,
+    "online": "only",
+    "adaptive_delay": true,
+    "visual_review": true,
+    "read_depth": 8,
+    "camera_buffers": 2,
+    "wrist_review": {
+      "eligible_events": 0,
+      "pose_frames": 0,
+      "rejected_events": 0
+    },
+    "occlusion_review": {
+      "proposals": 0,
+      "verified": 0,
+      "pose_frames": 0
+    },
+    "net_review": {
+      "turn_windows": 0,
+      "tapes_located": 0,
+      "rejected": 0
+    }
+  }
+}
