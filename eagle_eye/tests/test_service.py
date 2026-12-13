@@ -174,6 +174,8 @@ class HttpTests(unittest.TestCase):
                     self.assertEqual(res.status, 200)
                     payload = json.loads(res.read())
                     self.assertEqual(payload["state"], "idle")
+                    self.assertEqual(payload["webrtc_port"], 8889)
+                    self.assertEqual(payload["stream_path"], "eagle")
                 with urlopen(base + "/view", timeout=5) as res:
                     self.assertEqual(res.status, 200)
                     self.assertIn("鹰眼", res.read().decode("utf-8"))

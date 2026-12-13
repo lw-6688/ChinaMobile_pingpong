@@ -66,7 +66,11 @@ function say(text, sticky) {
 }
 function hideBanner() { banner.classList.remove('show'); }
 
-function whepUrl() { return `http://${location.hostname}:8889/eagle/whep`; }
+function whepUrl() {
+  const port = status.webrtc_port || 8889;
+  const name = status.stream_path || 'eagle';
+  return `http://${location.hostname}:${port}/${name}/whep`;
+}
 
 function waitIce(peer, ms) {
   return new Promise(resolve => {
@@ -123,7 +127,9 @@ function switchHls() {
   stateChip.textContent = '兼容模式 (HLS)';
   if (pc) { try { pc.close(); } catch (e) {} pc = null; }
   video.srcObject = null;
-  video.src = `http://${location.hostname}:8888/eagle/index.m3u8`;
+  const port = status.hls_port || 8888;
+  const name = status.stream_path || 'eagle';
+  video.src = `http://${location.hostname}:${port}/${name}/index.m3u8`;
   video.controls = true;
   say('兼容模式延迟较大，仅在不支持低延迟时使用', false);
 }

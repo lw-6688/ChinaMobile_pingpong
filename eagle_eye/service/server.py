@@ -306,6 +306,9 @@ class SessionManager:
                 "remaining_s": remaining,
                 "events": len(self.feed.events),
                 "video_delay_ms": self.config["video_delay_ms"],
+                "webrtc_port": self.config["webrtc_port"],
+                "hls_port": self.config["hls_port"],
+                "stream_path": self.config["stream_path"],
             }
 
 
