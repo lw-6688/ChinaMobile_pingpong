@@ -11,7 +11,8 @@ sys.path[:0] = [
     str(ROOT / "submission/src/participant/pingpang"),
     str(ROOT / "archive/preliminary/participant/pingpang"),  # Official core types
 ]
-from adaptive_views import AdaptiveDetector, POLICIES
+from adaptive_views import AdaptiveDetector, POLICIES, cached_gap_fill
+from participant import ball_vote_detector
 from participant.exposure_recovery import ExposureRetry
 
 
@@ -56,14 +57,54 @@ def run(policy, length, early=False):
                 assert len(detector.windows) <= 2
         points.extend(detector.flush())
         assert not detector.flush()
+        if policy in ("budget", "burst"):
+            rate = 3 if policy == "budget" else 4
+            assert 0 <= detector.mirror_credit <= rate * 10
+            assert detector.mirrors * 10 <= rate * (10 + max(0, length - 1))
         detector.reset()
         assert not detector.pending and detector.previous is None
+        if policy:
+            assert not detector.mirrors and not detector.limited_targets
         return points, original.calls, mirror.calls
     finally:
         detector.pool.shutdown()
 
 
 class AdaptiveTests(unittest.TestCase):
+    def test_priority_borrows_only_for_sustained_descent(self):
+        detector = object.__new__(AdaptiveDetector)
+        detector.policy = "priority"
+        detector.width, detector.height = 1920, 1080
+        detector.pending = {3: {}}
+        detector.windows = {end: () for end in (3, 4, 5)}
+        detector._supported = lambda target: True
+        for heights, expected in [((12, 18, 24), [4, 5]), ((12, 18, 15), [])]:
+            with self.subTest(heights=heights):
+                filled = []
+                detector._fill = lambda target, only: filled.append(only)
+                detector.recent = [{"frame_id": f, "y": y} for f, y in enumerate(heights)]
+                detector.mirror_credit = detector.priority_passes = detector.limited_targets = 0
+                detector._cascade(3, detector.pending[3])
+                self.assertEqual(filled, expected)
+                self.assertEqual(detector.mirror_credit, -10 * len(expected))
+                self.assertEqual(detector.priority_passes, len(expected))
+                self.assertEqual(detector.limited_targets, 1)
+
+    def test_cached_vote_order_and_incremental_mirrors(self):
+        for columns in ((3, 4, 5, 6, 7, 8), (0, 5, 23, 24, 23, 4), (0, 0, 0, 0, 0, 0)):
+            votes, cache = {}, {}
+            for channel, x in zip((2, 1, 0, 4, 3, 5), columns):
+                heat = np.zeros((16, 32), dtype=np.float32)
+                if x:
+                    heat[5, x] = .73 if channel == 1 else .9
+                votes[channel] = heat
+                self.assertEqual(cached_gap_fill(votes, cache, 1920, 1080),
+                                 ball_vote_detector.fuse(votes, 1920, 1080, "gap_fill"))
+
+    def test_full_mirror_cache_equivalence(self):
+        for early in (False, True):
+            self.assertEqual(run("continuity", 24, early), run("cached", 24, early))
+
     def test_baseline(self):
         for length in (0, 1, 2, 3, 21):
             with self.subTest(length=length):

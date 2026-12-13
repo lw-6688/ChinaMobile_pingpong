@@ -8,16 +8,46 @@ from participant import ball_vote_detector
 from participant.ball_detector import IN_W, SCORE_TH
 from participant.exposure_recovery import ExposureRetry
 
-CASCADE_THRESHOLDS = {"cascade": .75, "balanced": .85, "refine": .90, "continuity": .85}
+CASCADE_THRESHOLDS = {"cascade": .75, "balanced": .85, "refine": .90, "continuity": .85,
+                      "budget": .85, "cached": .85, "burst": .85, "priority": .85}
 POLICIES = ("deferred", "supported", "original", *CASCADE_THRESHOLDS)
+CACHED_POLICIES = ("cached", "burst", "priority")
+CREDIT_RATES = {"budget": 3, "burst": 4, "priority": 4}
+
+
+def cached_gap_fill(votes, cache, width, height):
+    """Match gap_fill's cluster and tie order without stacking or rescanning old maps."""
+    for channel, heat in votes.items():
+        if channel not in cache:
+            cache[channel] = ball_vote_detector.centroid(heat, width, height)
+    middle = cache.get(1)
+    if middle and middle["conf"] >= .75:
+        return middle
+    points = [cache[k] for k in votes if cache[k] is not None]
+    if len(points) < 2:
+        return middle
+    def close(a, b):
+        return np.hypot(a["x"] - b["x"], a["y"] - b["y"]) <= 8 * width / IN_W
+    groups = ([p for p in points if close(p, anchor)] for anchor in points)
+    best = max(groups, key=lambda group: (len(group), sum(p["conf"] for p in group)))
+    if len(best) < 2:
+        return middle
+    total = sum(p["conf"] for p in best)
+    center = {axis: sum(p[axis] * p["conf"] for p in best) / total for axis in ("x", "y")}
+    center["conf"] = max(p["conf"] for p in best)
+    if middle is None:
+        return center
+    if close(center, middle):
+        return {**middle, "conf": max(middle["conf"], center["conf"])}
+    return middle
 
 
 class AdaptiveDetector(ExposureRetry):
     def __init__(self, *args, policy, early_retry=False, **kwargs):
+        self.policy = policy  # BallDetector.__init__ calls reset().
         super().__init__(*args, **kwargs)
         if self.mode != "gap_fill" or policy not in POLICIES:
             raise ValueError("Adaptive views require gap_fill voting and a known policy")
-        self.policy = policy
         self.early_retry = early_retry
         self.mirror_input = np.empty_like(self._input_buffer)
 
@@ -25,6 +55,9 @@ class AdaptiveDetector(ExposureRetry):
         super().reset()
         self.windows = {}
         self.mirrors = 0
+        self.mirror_credit = CREDIT_RATES.get(self.policy, 0) * 10
+        self.limited_targets = 0
+        self.priority_passes = 0
         self.recent = deque(maxlen=3)
 
     def _fill(self, target, only=None):
@@ -50,10 +83,15 @@ class AdaptiveDetector(ExposureRetry):
                 and following is not None and following.max() >= .75)
 
     def _cascade(self, target, votes):
-        point = ball_vote_detector.fuse(votes, self.width, self.height, self.mode)
+        cache = {}
+        def fuse():
+            if self.policy in CACHED_POLICIES:
+                return cached_gap_fill(votes, cache, self.width, self.height)
+            return ball_vote_detector.fuse(votes, self.width, self.height, self.mode)
+        point = fuse()
         following = self.pending.get(target + 1, {}).get(1)
         protect = False
-        if self.policy == "continuity" and len(self.recent) == 3:
+        if self.policy in ("continuity", "budget", *CACHED_POLICIES) and len(self.recent) == 3:
             # Allow a short gap after a sustained descent, even if the
             # unreflected detector has lost the ball in all three windows.
             a, b, c = self.recent
@@ -67,8 +105,18 @@ class AdaptiveDetector(ExposureRetry):
             if point is not None and point["conf"] >= threshold:
                 break
             if self.windows.get(end) is not None:
+                if self.policy in CREDIT_RATES:
+                    # Credit is measured in tenths of an extra inference.
+                    # Never discard an input frame or its primary inference.
+                    if self.mirror_credit < 10:
+                        # Borrow up to two extra passes after a sustained descent.
+                        if self.policy != "priority" or not protect or self.mirror_credit < -10:
+                            self.limited_targets += 1
+                            break
+                        self.priority_passes += 1
+                    self.mirror_credit -= 10
                 self._fill(target, only=end)
-                point = ball_vote_detector.fuse(votes, self.width, self.height, self.mode)
+                point = fuse()
         return point
 
     def _resolve(self, target):
@@ -89,6 +137,9 @@ class AdaptiveDetector(ExposureRetry):
 
     def detect(self, frame, width, height):
         history = self._buf
+        rate = CREDIT_RATES.get(self.policy)
+        if rate:
+            self.mirror_credit = min(10 * rate, self.mirror_credit + rate)
         self.frame += 1
         self.width, self.height = width, height
         self._buf = history[-2:] + [self._normalize(frame)]
@@ -121,7 +172,7 @@ class AdaptiveDetector(ExposureRetry):
         return [point for point in points if point is not None]
 
     def recover(self, history, frame, width, height):
-        if not self.early_retry:
+        if not self.early_retry and self.policy != "priority":
             return super().recover(history, frame, width, height)
         # Same acceptance tests as ExposureRetry. On a single GPU, don't run
         # the enhanced reflection if the first view already fails the pair.
@@ -129,16 +180,25 @@ class AdaptiveDetector(ExposureRetry):
         if last is not None and last["frame_id"] != frame - 1:
             last = None
         pending = self.pending.get(frame + 1)
-        after = ball_vote_detector.fuse(pending, width, height, "gap_fill") if pending else None
+        after = None
+        if pending:
+            if self.policy in CACHED_POLICIES:
+                after = cached_gap_fill(pending, {}, width, height)
+            else:
+                after = ball_vote_detector.fuse(pending, width, height, "gap_fill")
         if after is not None and after["conf"] < .75:
             after = None
         if (last is None and after is None) or not self.enhance(history):
             return None
         self.last_retry = frame
+        if self.policy == "priority":
+            self.mirror_credit = max(-20, self.mirror_credit - 10)
         a = ball_vote_detector.centroid(self._infer(self.retry_input)[0, 1], width, height)
         if a is None or a["conf"] < .75:
             return None
         np.copyto(self.mirror_input, self.retry_input[..., ::-1])
+        if self.policy == "priority":
+            self.mirror_credit = max(-20, self.mirror_credit - 10)
         b = ball_vote_detector.centroid(self._reflected(self.mirror_input)[1], width, height)
         scale = width / IN_W
         if b is None or b["conf"] < .75 or hypot(a["x"] - b["x"], a["y"] - b["y"]) > 4 * scale:
