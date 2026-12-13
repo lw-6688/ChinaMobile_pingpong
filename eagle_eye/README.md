@@ -1,6 +1,6 @@
 # 鹰眼 · Orin NX
 
-[答辩摘要](../docs/defense/README.md) · [逐轮结果](benchmarks/README.md) · [相机诊断](camera/) · [回放入口](src/replay.py)
+[答辩摘要](../docs/defense/README.md) · [逐轮结果](benchmarks/README.md) · [相机诊断](camera/) · [直播推流](stream/README.md) · [回放入口](src/replay.py)
 
 算法冻结在第 30 轮 cached 配置，不再改模型与规则。现场剩余验证清单见[交接](../docs/HANDOFF.md)。
 

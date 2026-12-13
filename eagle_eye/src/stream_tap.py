@@ -1,0 +1,92 @@
+"""Optional H.264 tap for LAN playback; drops frames instead of backpressuring."""
+
+import os
+from queue import Empty, Full, Queue
+from threading import Event, Thread
+
+import cv2
+
+DEFAULT_PIPELINE = (
+    "appsrc is-live=true do-timestamp=true ! "
+    "video/x-raw,format=RGB,width={width},height={height},framerate={fps}/1 ! "
+    "queue max-size-buffers=2 leaky=downstream ! "
+    "videoconvert ! video/x-raw,format=RGBx ! "
+    "nvvidconv ! video/x-raw(memory:NVMM),format=NV12 ! "
+    "nvv4l2h264enc bitrate={bitrate} iframeinterval={fps} insert-sps-pps=true "
+    "preset-level=1 control-rate=1 ! "
+    "h264parse config-interval=1 ! flvmux streamable=true ! "
+    "rtmpsink location={url} sync=false"
+)
+
+
+class StreamTap:
+    """Encode offered RGB frames on a bounded queue; inference never waits."""
+
+    def __init__(self, url, bitrate=4_000_000, fps=30, queue_size=3, pipeline=None,
+                 writer_factory=None):
+        self.url = url
+        self.bitrate = bitrate
+        self.fps = fps
+        self.template = pipeline or os.environ.get("STREAM_PIPELINE", DEFAULT_PIPELINE)
+        self.frames = Queue(maxsize=queue_size)
+        self.stopping = Event()
+        self.counts = {"offered": 0, "written": 0, "dropped": 0}
+        self.error = None
+        self.writer_factory = writer_factory or self._open_writer
+        self.thread = Thread(target=self._run, name="stream-encoder", daemon=True)
+        self.thread.start()
+
+    def _pipeline(self, width, height):
+        return self.template.format(width=width, height=height, fps=self.fps,
+                                    bitrate=self.bitrate, url=self.url)
+
+    def _open_writer(self, width, height):
+        return cv2.VideoWriter(self._pipeline(width, height), cv2.CAP_GSTREAMER, 0,
+                               self.fps, (width, height))
+
+    def offer(self, frame):
+        self.counts["offered"] += 1
+        if self.error is not None:
+            return
+        try:
+            self.frames.put_nowait(frame)
+        except Full:
+            self.counts["dropped"] += 1
+
+    def _run(self):
+        writer = None
+        try:
+            while not self.stopping.is_set():
+                try:
+                    frame = self.frames.get(timeout=0.2)
+                except Empty:
+                    continue
+                if writer is None:
+                    height, width = frame.shape[:2]
+                    try:
+                        writer = self.writer_factory(width, height)
+                    except Exception as exc:
+                        self.error = f"{type(exc).__name__}: {exc}"
+                        return
+                    if writer is None or not writer.isOpened():
+                        self.error = "cannot open the GStreamer writer"
+                        return
+                try:
+                    writer.write(frame)
+                except Exception as exc:
+                    self.error = f"{type(exc).__name__}: {exc}"
+                    return
+                self.counts["written"] += 1
+        finally:
+            if writer is not None:
+                try:
+                    writer.release()
+                except Exception:
+                    pass
+
+    def stats(self):
+        return {**self.counts, "error": self.error}
+
+    def close(self):
+        self.stopping.set()
+        self.thread.join(timeout=2)

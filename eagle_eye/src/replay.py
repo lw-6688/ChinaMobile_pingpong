@@ -21,6 +21,7 @@ from input_transform import MODES, build_transform, select_profile
 from jetson_ball_runtime import trt_ball
 from participant import ball_detector, ball_vote_detector, exposure_recovery
 from participant.exposure_recovery import ExposureRetry
+from stream_tap import StreamTap
 
 
 BOARD_DIR = Path(benchmark.__file__).resolve().parent
@@ -259,7 +260,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                   decode_ahead, size, camera_index, camera_raw, stages, track_path, queue_depth, prepare_ahead,
                   ball_size, transform, source_video=None, online=None, online_path=None, adaptive_delay=False,
                   read_depth=None, camera_buffers=2, visual_review=False, inject=False, repeats=1,
-                  refresh_surface=False):
+                  refresh_surface=False, stream_url=None, stream_bitrate=4_000_000):
     """Overlap ordered frame I/O, detection and CPU postprocessing."""
     live = camera_index is not None
     width, height = size
@@ -284,6 +285,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
     profile = None
     arrivals = deque(maxlen=64)
     online_count = 0
+    tap = StreamTap(stream_url, stream_bitrate) if stream_url else None
     if online:
         from online_landings import OnlineLandings, process_online_frame
         stream = OnlineLandings(video, adaptive_delay)
@@ -318,6 +320,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         if not live and source_video is None and size != FRAME_SIZES["1080p"]:
             with stages.measure("simulated_downscale"):
                 rgb = cv2.resize(rgb, size, interpolation=cv2.INTER_AREA)
+        if tap is not None:
+            tap.offer(rgb)
         if prepare_ahead:
             with stages.measure("ball_normalize"):
                 if transform is None:
@@ -428,6 +432,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         finished = perf_counter()
     finally:
         detector.detect = detect
+        if tap is not None:
+            tap.close()
         decoder.release()
 
     rows = []
@@ -461,6 +467,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
             if values:
                 stats["stages"][stage].update(median_ms=float(np.median(values)),
                                                max_ms=float(max(values)), p99_ms=float(np.quantile(values, .99)))
+    if tap is not None:
+        stats["stream"] = tap.stats()
     if online:
         stats["online_events"] = online_count
         if stream.visual:
@@ -516,6 +524,9 @@ def main():
     parser.add_argument("--prepare-ahead", action="store_true", help="normalize ball input on the decode thread")
     parser.add_argument("--input-transform", choices=(*MODES, "auto"), default="raw",
                         help="ball-only RGB correction. auto selects a fixed profile on the first frame")
+    parser.add_argument("--stream-rtmp", help="also encode every camera frame to this RTMP URL")
+    parser.add_argument("--stream-bitrate", type=int, default=4_000_000,
+                        help="H.264 bitrate for the stream tap")
     parser.add_argument("--pose-threads", type=int, choices=range(1, 9),
                         help="set the CPU pose pool size and disable worker spinning")
     parser.add_argument("--output", type=Path, required=True)
@@ -559,6 +570,8 @@ def main():
         parser.error("save-track requires lossless file replay in a pipeline variant")
     if args.online and not pipelined:
         parser.error("online requires a pipeline")
+    if args.stream_rtmp and not pipelined:
+        parser.error("stream-rtmp requires a pipeline variant")
     if args.queue_depth is not None and not args.variant.endswith("three-stage"):
         parser.error("queue-depth requires a three-stage variant")
     if args.prepare_ahead and not args.variant.endswith("three-stage"):
@@ -631,7 +644,8 @@ def main():
                                  adaptive_delay=args.adaptive_delay, read_depth=args.read_depth,
                                  camera_buffers=args.camera_buffers, visual_review=args.visual_review,
                                  inject=args.inject_rally, repeats=args.rally_repeats,
-                                 refresh_surface=args.refresh_surface)
+                                 refresh_surface=args.refresh_surface,
+                                 stream_url=args.stream_rtmp, stream_bitrate=args.stream_bitrate)
 
         if args.manifest is None:
             runner.run_clip = replay_pipeline
@@ -663,6 +677,7 @@ def main():
         context.info["adaptive_delay"] = args.adaptive_delay
         context.info["visual_review"] = args.visual_review
         context.info["refresh_surface"] = args.refresh_surface
+        context.info["stream_rtmp"] = bool(args.stream_rtmp)
         context.info["read_depth"] = args.read_depth or args.queue_depth
         if args.camera_index is not None:
             context.info["camera_buffers"] = args.camera_buffers

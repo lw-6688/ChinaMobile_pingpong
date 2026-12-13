@@ -47,6 +47,12 @@ if [[ ${1:-} == online-* ]]; then
     if [[ ${REFRESH_SURFACE:-0} == 1 ]]; then
         mode+=(--refresh-surface)
     fi
+    if [[ -n ${STREAM_RTMP:-} ]]; then
+        mode+=(--stream-rtmp "$STREAM_RTMP")
+        if [[ -n ${STREAM_BITRATE:-} ]]; then
+            mode+=(--stream-bitrate "$STREAM_BITRATE")
+        fi
+    fi
 fi
 views=${2:-continuity}
 [[ $views =~ ^(continuity|balanced|cached|budget|burst|priority)$ ]] || exit 2
