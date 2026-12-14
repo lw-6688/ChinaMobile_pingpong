@@ -37,6 +37,7 @@ class StreamTap:
         self.frames = Queue(maxsize=queue_size + self.delay)
         self.landings = deque()
         self.track_points = deque()
+        self.show_trail = os.environ.get("EAGLE_OVERLAY_TRAIL", "0") == "1"
         self.trail_frames = max(4, round(self.fps * 0.8))
         self.stopping = Event()
         self.counts = {"offered": 0, "written": 0, "dropped": 0, "tracked": 0}
@@ -77,7 +78,7 @@ class StreamTap:
             self.landings.append((index, round(x), round(y)))
 
     def track(self, index, x, y, confidence=1.0):
-        if self.delay and confidence >= 0.6:
+        if self.delay and self.show_trail and confidence >= 0.6:
             self.track_points.append((index, round(x), round(y)))
             self.counts["tracked"] += 1
             while len(self.track_points) > 512:
