@@ -1,16 +1,14 @@
 [Unit]
-Description=Eagle Eye local service
-After=network-online.target
-Wants=network-online.target
-
+Description=Eagle Eye venue
+After=eagle-media.service
+Wants=eagle-media.service
 [Service]
-Type=simple
-User=root
-Environment=HOME=/home/nvidia
-WorkingDirectory=/home/nvidia/eagle-eye-p0
-ExecStart=/usr/bin/python3 /home/nvidia/eagle-eye-p0/eagle_eye/service/server.py --config /home/nvidia/eagle-eye-p0/eagle_eye/service/config.json
+WorkingDirectory=%h/eagle-eye-v1
+ExecStart=/usr/bin/python3 -u eagle_eye/service/server.py
 Restart=on-failure
-TimeoutStopSec=25
-
+RestartSec=3
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=yes
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
