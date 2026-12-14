@@ -1,0 +1,1 @@
+{"session_id": "20261214-064758-aa4cf32b", "minutes": 1, "events": 0, "reason": "视频流中断", "error": "视频流中断", "last_health": {"processed": 478, "captured": 487, "gaps": 197, "fps": 21.3, "stream": {"offered": 487, "written": 466, "dropped": 0, "markers": 0, "late": 0, "max_late_frames": 0, "error": null}, "camera": true, "media": false}}

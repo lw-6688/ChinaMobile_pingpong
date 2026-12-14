@@ -1,0 +1,1599 @@
+{
+  "sid": "20261214-112251-d6d14ab0",
+  "samples": [
+    {
+      "elapsed": 7.25,
+      "maxn": true,
+      "health": {
+        "processed": 72,
+        "captured": 72,
+        "gaps": 0,
+        "fps": 31.3,
+        "stream": {
+          "offered": 72,
+          "written": 51,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 52.2,
+        "gpu": 51.4,
+        "watts": 18.4
+      },
+      "remaining": 60
+    },
+    {
+      "elapsed": 8.28,
+      "maxn": true,
+      "health": {
+        "processed": 103,
+        "captured": 103,
+        "gaps": 0,
+        "fps": 30.1,
+        "stream": {
+          "offered": 103,
+          "written": 82,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 52.8,
+        "gpu": 51.8,
+        "watts": 20.5
+      },
+      "remaining": 59
+    },
+    {
+      "elapsed": 9.3,
+      "maxn": true,
+      "health": {
+        "processed": 133,
+        "captured": 134,
+        "gaps": 0,
+        "fps": 29.4,
+        "stream": {
+          "offered": 134,
+          "written": 113,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 52.7,
+        "gpu": 51.8,
+        "watts": 20.4
+      },
+      "remaining": 58
+    },
+    {
+      "elapsed": 10.33,
+      "maxn": true,
+      "health": {
+        "processed": 164,
+        "captured": 164,
+        "gaps": 0,
+        "fps": 30.6,
+        "stream": {
+          "offered": 164,
+          "written": 143,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 53.1,
+        "gpu": 53.1,
+        "watts": 19.3
+      },
+      "remaining": 57
+    },
+    {
+      "elapsed": 11.34,
+      "maxn": true,
+      "health": {
+        "processed": 192,
+        "captured": 195,
+        "gaps": 0,
+        "fps": 27.8,
+        "stream": {
+          "offered": 195,
+          "written": 174,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 53.7,
+        "gpu": 52.9,
+        "watts": 20.2
+      },
+      "remaining": 56
+    },
+    {
+      "elapsed": 12.36,
+      "maxn": true,
+      "health": {
+        "processed": 223,
+        "captured": 227,
+        "gaps": 0,
+        "fps": 29.0,
+        "stream": {
+          "offered": 227,
+          "written": 206,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 54.0,
+        "gpu": 53.7,
+        "watts": 20.4
+      },
+      "remaining": 55
+    },
+    {
+      "elapsed": 13.39,
+      "maxn": true,
+      "health": {
+        "processed": 256,
+        "captured": 259,
+        "gaps": 0,
+        "fps": 30.1,
+        "stream": {
+          "offered": 259,
+          "written": 238,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 54.0,
+        "gpu": 53.5,
+        "watts": 21.2
+      },
+      "remaining": 54
+    },
+    {
+      "elapsed": 14.41,
+      "maxn": true,
+      "health": {
+        "processed": 287,
+        "captured": 290,
+        "gaps": 0,
+        "fps": 30.9,
+        "stream": {
+          "offered": 290,
+          "written": 269,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 54.5,
+        "gpu": 54.3,
+        "watts": 19.7
+      },
+      "remaining": 53
+    },
+    {
+      "elapsed": 15.44,
+      "maxn": true,
+      "health": {
+        "processed": 318,
+        "captured": 320,
+        "gaps": 0,
+        "fps": 30.9,
+        "stream": {
+          "offered": 320,
+          "written": 299,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 54.4,
+        "gpu": 53.7,
+        "watts": 19.6
+      },
+      "remaining": 52
+    },
+    {
+      "elapsed": 16.47,
+      "maxn": true,
+      "health": {
+        "processed": 347,
+        "captured": 350,
+        "gaps": 0,
+        "fps": 29.0,
+        "stream": {
+          "offered": 350,
+          "written": 329,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 55.1,
+        "gpu": 54.5,
+        "watts": 19.4
+      },
+      "remaining": 51
+    },
+    {
+      "elapsed": 17.47,
+      "maxn": true,
+      "health": {
+        "processed": 376,
+        "captured": 384,
+        "gaps": 0,
+        "fps": 25.2,
+        "stream": {
+          "offered": 384,
+          "written": 363,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 55.5,
+        "gpu": 54.0,
+        "watts": 21.5
+      },
+      "remaining": 50
+    },
+    {
+      "elapsed": 18.49,
+      "maxn": true,
+      "health": {
+        "processed": 414,
+        "captured": 414,
+        "gaps": 0,
+        "fps": 37.7,
+        "stream": {
+          "offered": 414,
+          "written": 393,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 55.2,
+        "gpu": 54.4,
+        "watts": 18.8
+      },
+      "remaining": 49
+    },
+    {
+      "elapsed": 19.5,
+      "maxn": true,
+      "health": {
+        "processed": 442,
+        "captured": 445,
+        "gaps": 0,
+        "fps": 27.8,
+        "stream": {
+          "offered": 445,
+          "written": 423,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 55.4,
+        "gpu": 54.4,
+        "watts": 19.8
+      },
+      "remaining": 48
+    },
+    {
+      "elapsed": 20.52,
+      "maxn": true,
+      "health": {
+        "processed": 475,
+        "captured": 475,
+        "gaps": 0,
+        "fps": 32.1,
+        "stream": {
+          "offered": 475,
+          "written": 454,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 55.7,
+        "gpu": 54.7,
+        "watts": 18.5
+      },
+      "remaining": 47
+    },
+    {
+      "elapsed": 21.52,
+      "maxn": true,
+      "health": {
+        "processed": 505,
+        "captured": 505,
+        "gaps": 0,
+        "fps": 29.9,
+        "stream": {
+          "offered": 505,
+          "written": 484,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 56.0,
+        "gpu": 54.8,
+        "watts": 18.3
+      },
+      "remaining": 46
+    },
+    {
+      "elapsed": 22.53,
+      "maxn": true,
+      "health": {
+        "processed": 536,
+        "captured": 536,
+        "gaps": 0,
+        "fps": 30.1,
+        "stream": {
+          "offered": 536,
+          "written": 515,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 56.2,
+        "gpu": 55.3,
+        "watts": 19.2
+      },
+      "remaining": 45
+    },
+    {
+      "elapsed": 23.56,
+      "maxn": true,
+      "health": {
+        "processed": 566,
+        "captured": 566,
+        "gaps": 0,
+        "fps": 29.9,
+        "stream": {
+          "offered": 566,
+          "written": 545,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 56.3,
+        "gpu": 55.3,
+        "watts": 19.2
+      },
+      "remaining": 44
+    },
+    {
+      "elapsed": 24.59,
+      "maxn": true,
+      "health": {
+        "processed": 596,
+        "captured": 596,
+        "gaps": 0,
+        "fps": 29.9,
+        "stream": {
+          "offered": 596,
+          "written": 575,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 56.5,
+        "gpu": 55.5,
+        "watts": 18.4
+      },
+      "remaining": 43
+    },
+    {
+      "elapsed": 25.59,
+      "maxn": true,
+      "health": {
+        "processed": 626,
+        "captured": 626,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 626,
+          "written": 605,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 56.7,
+        "gpu": 55.7,
+        "watts": 18.4
+      },
+      "remaining": 42
+    },
+    {
+      "elapsed": 26.61,
+      "maxn": true,
+      "health": {
+        "processed": 656,
+        "captured": 656,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 656,
+          "written": 635,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 57.0,
+        "gpu": 56.1,
+        "watts": 19.9
+      },
+      "remaining": 41
+    },
+    {
+      "elapsed": 27.61,
+      "maxn": true,
+      "health": {
+        "processed": 686,
+        "captured": 686,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 686,
+          "written": 665,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 57.3,
+        "gpu": 55.6,
+        "watts": 18.6
+      },
+      "remaining": 40
+    },
+    {
+      "elapsed": 28.64,
+      "maxn": true,
+      "health": {
+        "processed": 716,
+        "captured": 716,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 716,
+          "written": 695,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 57.8,
+        "gpu": 55.8,
+        "watts": 18.5
+      },
+      "remaining": 39
+    },
+    {
+      "elapsed": 29.66,
+      "maxn": true,
+      "health": {
+        "processed": 747,
+        "captured": 747,
+        "gaps": 0,
+        "fps": 30.1,
+        "stream": {
+          "offered": 747,
+          "written": 726,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 57.7,
+        "gpu": 55.9,
+        "watts": 18.4
+      },
+      "remaining": 38
+    },
+    {
+      "elapsed": 30.66,
+      "maxn": true,
+      "health": {
+        "processed": 776,
+        "captured": 778,
+        "gaps": 0,
+        "fps": 28.0,
+        "stream": {
+          "offered": 778,
+          "written": 757,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 57.8,
+        "gpu": 57.0,
+        "watts": 19.5
+      },
+      "remaining": 37
+    },
+    {
+      "elapsed": 31.66,
+      "maxn": true,
+      "health": {
+        "processed": 808,
+        "captured": 808,
+        "gaps": 0,
+        "fps": 32.0,
+        "stream": {
+          "offered": 808,
+          "written": 787,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 58.1,
+        "gpu": 56.7,
+        "watts": 19.0
+      },
+      "remaining": 36
+    },
+    {
+      "elapsed": 32.69,
+      "maxn": true,
+      "health": {
+        "processed": 838,
+        "captured": 838,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 838,
+          "written": 817,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 58.2,
+        "gpu": 56.6,
+        "watts": 19.1
+      },
+      "remaining": 35
+    },
+    {
+      "elapsed": 33.83,
+      "maxn": true,
+      "health": {
+        "processed": 868,
+        "captured": 871,
+        "gaps": 0,
+        "fps": 28.0,
+        "stream": {
+          "offered": 871,
+          "written": 849,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 58.2,
+        "gpu": 56.9,
+        "watts": 20.1
+      },
+      "remaining": 34
+    },
+    {
+      "elapsed": 34.84,
+      "maxn": true,
+      "health": {
+        "processed": 901,
+        "captured": 905,
+        "gaps": 0,
+        "fps": 29.0,
+        "stream": {
+          "offered": 905,
+          "written": 884,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 58.7,
+        "gpu": 58.3,
+        "watts": 19.5
+      },
+      "remaining": 33
+    },
+    {
+      "elapsed": 35.84,
+      "maxn": true,
+      "health": {
+        "processed": 901,
+        "captured": 905,
+        "gaps": 0,
+        "fps": 29.0,
+        "stream": {
+          "offered": 905,
+          "written": 884,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 58.9,
+        "gpu": 58.4,
+        "watts": 21.5
+      },
+      "remaining": 32
+    },
+    {
+      "elapsed": 36.84,
+      "maxn": true,
+      "health": {
+        "processed": 931,
+        "captured": 938,
+        "gaps": 0,
+        "fps": 26.9,
+        "stream": {
+          "offered": 938,
+          "written": 917,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 59.5,
+        "gpu": 58.9,
+        "watts": 21.3
+      },
+      "remaining": 31
+    },
+    {
+      "elapsed": 37.88,
+      "maxn": true,
+      "health": {
+        "processed": 960,
+        "captured": 968,
+        "gaps": 0,
+        "fps": 28.8,
+        "stream": {
+          "offered": 968,
+          "written": 947,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 59.0,
+        "gpu": 57.8,
+        "watts": 22.3
+      },
+      "remaining": 30
+    },
+    {
+      "elapsed": 38.89,
+      "maxn": true,
+      "health": {
+        "processed": 998,
+        "captured": 998,
+        "gaps": 0,
+        "fps": 37.9,
+        "stream": {
+          "offered": 998,
+          "written": 977,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 59.4,
+        "gpu": 58.8,
+        "watts": 18.7
+      },
+      "remaining": 29
+    },
+    {
+      "elapsed": 39.91,
+      "maxn": true,
+      "health": {
+        "processed": 1028,
+        "captured": 1028,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1028,
+          "written": 1007,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 59.4,
+        "gpu": 58.6,
+        "watts": 21.1
+      },
+      "remaining": 28
+    },
+    {
+      "elapsed": 40.91,
+      "maxn": true,
+      "health": {
+        "processed": 1051,
+        "captured": 1059,
+        "gaps": 0,
+        "fps": 22.5,
+        "stream": {
+          "offered": 1059,
+          "written": 1038,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 59.8,
+        "gpu": 59.3,
+        "watts": 19.5
+      },
+      "remaining": 27
+    },
+    {
+      "elapsed": 41.94,
+      "maxn": true,
+      "health": {
+        "processed": 1088,
+        "captured": 1090,
+        "gaps": 0,
+        "fps": 36.3,
+        "stream": {
+          "offered": 1090,
+          "written": 1069,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 59.7,
+        "gpu": 58.7,
+        "watts": 21.7
+      },
+      "remaining": 26
+    },
+    {
+      "elapsed": 42.95,
+      "maxn": true,
+      "health": {
+        "processed": 1120,
+        "captured": 1120,
+        "gaps": 0,
+        "fps": 31.1,
+        "stream": {
+          "offered": 1120,
+          "written": 1099,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 59.9,
+        "gpu": 59.1,
+        "watts": 18.7
+      },
+      "remaining": 25
+    },
+    {
+      "elapsed": 43.99,
+      "maxn": true,
+      "health": {
+        "processed": 1149,
+        "captured": 1151,
+        "gaps": 0,
+        "fps": 28.5,
+        "stream": {
+          "offered": 1151,
+          "written": 1130,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.3,
+        "gpu": 59.7,
+        "watts": 20.3
+      },
+      "remaining": 24
+    },
+    {
+      "elapsed": 44.99,
+      "maxn": true,
+      "health": {
+        "processed": 1176,
+        "captured": 1181,
+        "gaps": 0,
+        "fps": 26.7,
+        "stream": {
+          "offered": 1181,
+          "written": 1160,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.1,
+        "gpu": 59.2,
+        "watts": 22.1
+      },
+      "remaining": 23
+    },
+    {
+      "elapsed": 46.0,
+      "maxn": true,
+      "health": {
+        "processed": 1207,
+        "captured": 1212,
+        "gaps": 0,
+        "fps": 30.4,
+        "stream": {
+          "offered": 1212,
+          "written": 1191,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.3,
+        "gpu": 59.4,
+        "watts": 19.5
+      },
+      "remaining": 22
+    },
+    {
+      "elapsed": 47.02,
+      "maxn": true,
+      "health": {
+        "processed": 1242,
+        "captured": 1242,
+        "gaps": 0,
+        "fps": 34.3,
+        "stream": {
+          "offered": 1242,
+          "written": 1221,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.4,
+        "gpu": 59.5,
+        "watts": 19.4
+      },
+      "remaining": 21
+    },
+    {
+      "elapsed": 48.05,
+      "maxn": true,
+      "health": {
+        "processed": 1273,
+        "captured": 1273,
+        "gaps": 0,
+        "fps": 30.1,
+        "stream": {
+          "offered": 1273,
+          "written": 1252,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.9,
+        "gpu": 60.1,
+        "watts": 20.4
+      },
+      "remaining": 20
+    },
+    {
+      "elapsed": 49.05,
+      "maxn": true,
+      "health": {
+        "processed": 1303,
+        "captured": 1303,
+        "gaps": 0,
+        "fps": 29.9,
+        "stream": {
+          "offered": 1303,
+          "written": 1282,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.4,
+        "gpu": 59.2,
+        "watts": 19.7
+      },
+      "remaining": 19
+    },
+    {
+      "elapsed": 50.06,
+      "maxn": true,
+      "health": {
+        "processed": 1333,
+        "captured": 1333,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1333,
+          "written": 1312,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.7,
+        "gpu": 59.2,
+        "watts": 18.6
+      },
+      "remaining": 18
+    },
+    {
+      "elapsed": 51.08,
+      "maxn": true,
+      "health": {
+        "processed": 1363,
+        "captured": 1363,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1363,
+          "written": 1342,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.8,
+        "gpu": 59.5,
+        "watts": 19.1
+      },
+      "remaining": 17
+    },
+    {
+      "elapsed": 52.08,
+      "maxn": true,
+      "health": {
+        "processed": 1393,
+        "captured": 1393,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1393,
+          "written": 1372,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 60.7,
+        "gpu": 59.7,
+        "watts": 18.5
+      },
+      "remaining": 16
+    },
+    {
+      "elapsed": 53.11,
+      "maxn": true,
+      "health": {
+        "processed": 1423,
+        "captured": 1423,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1423,
+          "written": 1402,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 61.0,
+        "gpu": 60.0,
+        "watts": 18.4
+      },
+      "remaining": 15
+    },
+    {
+      "elapsed": 54.12,
+      "maxn": true,
+      "health": {
+        "processed": 1454,
+        "captured": 1454,
+        "gaps": 0,
+        "fps": 30.1,
+        "stream": {
+          "offered": 1454,
+          "written": 1433,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 61.1,
+        "gpu": 59.6,
+        "watts": 20.0
+      },
+      "remaining": 14
+    },
+    {
+      "elapsed": 55.14,
+      "maxn": true,
+      "health": {
+        "processed": 1484,
+        "captured": 1484,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1484,
+          "written": 1463,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 61.4,
+        "gpu": 59.7,
+        "watts": 18.5
+      },
+      "remaining": 13
+    },
+    {
+      "elapsed": 56.16,
+      "maxn": true,
+      "health": {
+        "processed": 1514,
+        "captured": 1514,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1514,
+          "written": 1493,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 61.4,
+        "gpu": 60.1,
+        "watts": 18.4
+      },
+      "remaining": 12
+    },
+    {
+      "elapsed": 57.19,
+      "maxn": true,
+      "health": {
+        "processed": 1544,
+        "captured": 1544,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1544,
+          "written": 1523,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 61.6,
+        "gpu": 60.3,
+        "watts": 19.2
+      },
+      "remaining": 10
+    },
+    {
+      "elapsed": 58.22,
+      "maxn": true,
+      "health": {
+        "processed": 1571,
+        "captured": 1575,
+        "gaps": 0,
+        "fps": 26.7,
+        "stream": {
+          "offered": 1575,
+          "written": 1554,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 61.6,
+        "gpu": 60.5,
+        "watts": 19.8
+      },
+      "remaining": 9
+    },
+    {
+      "elapsed": 59.24,
+      "maxn": true,
+      "health": {
+        "processed": 1605,
+        "captured": 1605,
+        "gaps": 0,
+        "fps": 33.3,
+        "stream": {
+          "offered": 1605,
+          "written": 1584,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 61.6,
+        "gpu": 59.9,
+        "watts": 18.5
+      },
+      "remaining": 8
+    },
+    {
+      "elapsed": 60.25,
+      "maxn": true,
+      "health": {
+        "processed": 1635,
+        "captured": 1635,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1635,
+          "written": 1614,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 62.2,
+        "gpu": 61.1,
+        "watts": 18.5
+      },
+      "remaining": 7
+    },
+    {
+      "elapsed": 61.28,
+      "maxn": true,
+      "health": {
+        "processed": 1665,
+        "captured": 1665,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1665,
+          "written": 1644,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 62.1,
+        "gpu": 61.7,
+        "watts": 20.3
+      },
+      "remaining": 6
+    },
+    {
+      "elapsed": 62.28,
+      "maxn": true,
+      "health": {
+        "processed": 1692,
+        "captured": 1697,
+        "gaps": 0,
+        "fps": 25.7,
+        "stream": {
+          "offered": 1697,
+          "written": 1676,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 62.1,
+        "gpu": 61.4,
+        "watts": 22.1
+      },
+      "remaining": 5
+    },
+    {
+      "elapsed": 63.31,
+      "maxn": true,
+      "health": {
+        "processed": 1756,
+        "captured": 1760,
+        "gaps": 0,
+        "fps": 30.8,
+        "stream": {
+          "offered": 1760,
+          "written": 1739,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 62.1,
+        "gpu": 61.0,
+        "watts": 21.5
+      },
+      "remaining": 4
+    },
+    {
+      "elapsed": 64.33,
+      "maxn": true,
+      "health": {
+        "processed": 1787,
+        "captured": 1790,
+        "gaps": 0,
+        "fps": 31.0,
+        "stream": {
+          "offered": 1790,
+          "written": 1769,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 62.0,
+        "gpu": 61.1,
+        "watts": 18.7
+      },
+      "remaining": 3
+    },
+    {
+      "elapsed": 65.36,
+      "maxn": true,
+      "health": {
+        "processed": 1819,
+        "captured": 1820,
+        "gaps": 0,
+        "fps": 31.9,
+        "stream": {
+          "offered": 1820,
+          "written": 1799,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 62.2,
+        "gpu": 61.1,
+        "watts": 18.6
+      },
+      "remaining": 2
+    },
+    {
+      "elapsed": 66.36,
+      "maxn": true,
+      "health": {
+        "processed": 1849,
+        "captured": 1850,
+        "gaps": 0,
+        "fps": 30.0,
+        "stream": {
+          "offered": 1850,
+          "written": 1829,
+          "dropped": 0,
+          "markers": 0,
+          "late": 0,
+          "max_late_frames": 0,
+          "error": null
+        },
+        "camera": true,
+        "media": true
+      },
+      "sensors": {
+        "cpu": 62.1,
+        "gpu": 61.0,
+        "watts": 18.5
+      },
+      "remaining": 1
+    }
+  ],
+  "reason": "\u5df2\u5230\u65f6"
+}

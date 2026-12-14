@@ -1,0 +1,1 @@
+{"session_id": "20261214-064843-c5745802", "minutes": 1, "events": 0, "reason": "已到时", "error": "", "last_health": {"processed": 1351, "captured": 1364, "gaps": 534, "fps": 18.5, "stream": {"offered": 1364, "written": 1342, "dropped": 0, "markers": 0, "late": 0, "max_late_frames": 0, "error": null}, "camera": true, "media": true}}

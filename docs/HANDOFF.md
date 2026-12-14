@@ -1,5 +1,9 @@
 # 项目交接
 
+## 2026-12-14 场馆服务 V1.0
+
+当前部署在 Orin NX 的 `~/eagle-eye-v1`，由 nvidia 的 systemd 用户服务 eagle-eye 和 eagle-media 启动。使用[新版操作和部署说明](../eagle_eye/service/README.md)，下方 12 月 13 日的 root 启动、固定观看地址和前端延时绘制方案仅作历史记录。前台登录管理页后开场，直播就绪后显示每场专属二维码。编码前按帧号绘制，推理仍使用第 30 轮 cached。现场重点核对高性能模式、采集缺口、真实击球、手机兼容性和长时稳定性，见[验收记录](../eagle_eye/benchmarks/service-v1/README.md)。
+
 ## 2026-12-13 本地服务层
 
 板端增加[本地服务层](../eagle_eye/service/README.md)：管理页开场/计时/结束，`/view` 手机观看页走 WebRTC 并在 canvas 叠加落点（事件经 SSE 推送，按 `video_delay_ms` 对齐视频延迟），无云依赖。会话自动切换 MAXN、绑 USB 中断，结束或服务退出时恢复 25W。2 分钟端到端试跑通过：开场→推流→事件→自动收场→功耗恢复。服务以 root 运行，需 `HOME=/home/nvidia`。管理员鉴权、回放录像、支付未做。

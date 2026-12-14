@@ -1,0 +1,306 @@
+[
+  {
+    "tag": "initial",
+    "depth": "8",
+    "cap": "0",
+    "frames": 900,
+    "events": 36,
+    "fps": 29.871,
+    "stream": {
+      "offered": 900,
+      "written": 900,
+      "dropped": 0,
+      "markers": 36,
+      "late": 0,
+      "max_late_frames": 0,
+      "error": null
+    },
+    "gaps": 2,
+    "lag": 432.58726424937777,
+    "oc": 233,
+    "peakCpu": 65.468,
+    "peakGpu": 65.031,
+    "rpm": 2853,
+    "peakQueue": 10,
+    "gap_end_indexes": [
+      713,
+      715
+    ],
+    "max_interval_ms": 66.72699999809265,
+    "capture_to_read_max_ms": 79.43220300148823,
+    "fan": "quiet",
+    "worker_cpus": "0-7",
+    "samples": 31,
+    "cpu_khz": [
+      1984000
+    ],
+    "gpu_hz": [
+      918000000
+    ]
+  },
+  {
+    "tag": "cool",
+    "depth": "8",
+    "cap": "0",
+    "frames": 900,
+    "events": 36,
+    "fps": 29.908,
+    "stream": {
+      "offered": 900,
+      "written": 900,
+      "dropped": 0,
+      "markers": 36,
+      "late": 0,
+      "max_late_frames": 0,
+      "error": null
+    },
+    "gaps": 1,
+    "lag": 450.7855887504775,
+    "oc": 200,
+    "peakCpu": 61.062,
+    "peakGpu": 60.593,
+    "rpm": 3957,
+    "peakQueue": 11,
+    "gap_end_indexes": [
+      467
+    ],
+    "max_interval_ms": 66.71700000017881,
+    "capture_to_read_max_ms": 78.67290200010757,
+    "fan": "cool",
+    "worker_cpus": "0-7",
+    "samples": 31,
+    "cpu_khz": [
+      1984000
+    ],
+    "gpu_hz": [
+      918000000
+    ]
+  },
+  {
+    "tag": "midcpu",
+    "depth": "8",
+    "cap": "1651200",
+    "frames": 900,
+    "events": 36,
+    "fps": 29.936,
+    "stream": {
+      "offered": 900,
+      "written": 900,
+      "dropped": 0,
+      "markers": 36,
+      "late": 0,
+      "max_late_frames": 0,
+      "error": null
+    },
+    "gaps": 0,
+    "lag": 510.82193149704835,
+    "oc": 0,
+    "peakCpu": 57.562,
+    "peakGpu": 56.187,
+    "rpm": 3378,
+    "peakQueue": 12,
+    "gap_end_indexes": [],
+    "max_interval_ms": 33.381999999284744,
+    "capture_to_read_max_ms": 113.51697699865326,
+    "fan": "cool",
+    "worker_cpus": "0-7",
+    "samples": 29,
+    "cpu_khz": [
+      1651200
+    ],
+    "gpu_hz": [
+      918000000
+    ]
+  },
+  {
+    "tag": "lowcpu",
+    "depth": "8",
+    "cap": "1497600",
+    "frames": 900,
+    "events": 36,
+    "fps": 29.868,
+    "stream": {
+      "offered": 900,
+      "written": 900,
+      "dropped": 0,
+      "markers": 36,
+      "late": 0,
+      "max_late_frames": 0,
+      "error": null
+    },
+    "gaps": 2,
+    "lag": 558.39580175234,
+    "oc": 0,
+    "peakCpu": 59.25,
+    "peakGpu": 57.5,
+    "rpm": 3726,
+    "peakQueue": 13,
+    "gap_end_indexes": [
+      109,
+      152
+    ],
+    "max_interval_ms": 66.72399999946356,
+    "capture_to_read_max_ms": 143.00938199812663,
+    "fan": "cool",
+    "worker_cpus": "0-7",
+    "samples": 30,
+    "cpu_khz": [
+      1497600
+    ],
+    "gpu_hz": [
+      918000000
+    ]
+  },
+  {
+    "tag": "deep",
+    "depth": "12",
+    "cap": "1651200",
+    "frames": 900,
+    "events": 36,
+    "fps": 29.902,
+    "stream": {
+      "offered": 900,
+      "written": 900,
+      "dropped": 0,
+      "markers": 36,
+      "late": 0,
+      "max_late_frames": 0,
+      "error": null
+    },
+    "gaps": 1,
+    "lag": 508.8239932510987,
+    "oc": 0,
+    "peakCpu": 59.593,
+    "peakGpu": 58.437,
+    "rpm": 3877,
+    "peakQueue": 13,
+    "gap_end_indexes": [
+      775
+    ],
+    "max_interval_ms": 66.71099999919534,
+    "capture_to_read_max_ms": 41.869898999721045,
+    "fan": "cool",
+    "worker_cpus": "0-7",
+    "samples": 29,
+    "cpu_khz": [
+      1651200
+    ],
+    "gpu_hz": [
+      918000000
+    ]
+  },
+  {
+    "tag": "highcpu",
+    "depth": "8",
+    "cap": "1804800",
+    "frames": 900,
+    "events": 36,
+    "fps": 29.901,
+    "stream": {
+      "offered": 900,
+      "written": 900,
+      "dropped": 0,
+      "markers": 36,
+      "late": 0,
+      "max_late_frames": 0,
+      "error": null
+    },
+    "gaps": 1,
+    "lag": 467.6794602519294,
+    "oc": 2,
+    "peakCpu": 59.906,
+    "peakGpu": 58.843,
+    "rpm": 3894,
+    "peakQueue": 10,
+    "gap_end_indexes": [
+      746
+    ],
+    "max_interval_ms": 66.71299999952316,
+    "capture_to_read_max_ms": 81.826091001858,
+    "fan": "cool",
+    "worker_cpus": "0-7",
+    "samples": 30,
+    "cpu_khz": [
+      1804800
+    ],
+    "gpu_hz": [
+      918000000
+    ]
+  },
+  {
+    "tag": "highdeep",
+    "depth": "12",
+    "cap": "1804800",
+    "frames": 900,
+    "events": 36,
+    "fps": 29.903,
+    "stream": {
+      "offered": 900,
+      "written": 900,
+      "dropped": 0,
+      "markers": 36,
+      "late": 0,
+      "max_late_frames": 0,
+      "error": null
+    },
+    "gaps": 1,
+    "lag": 461.3181605009231,
+    "oc": 0,
+    "peakCpu": 60.406,
+    "peakGpu": 59.375,
+    "rpm": 4014,
+    "peakQueue": 11,
+    "gap_end_indexes": [
+      2
+    ],
+    "max_interval_ms": 66.72499999776483,
+    "capture_to_read_max_ms": 40.926848003437044,
+    "fan": "cool",
+    "worker_cpus": "0-7",
+    "samples": 29,
+    "cpu_khz": [
+      1804800
+    ],
+    "gpu_hz": [
+      918000000
+    ]
+  },
+  {
+    "tag": "isolated",
+    "depth": "12",
+    "cap": "1804800",
+    "frames": 3600,
+    "events": 144,
+    "fps": 29.96,
+    "stream": {
+      "offered": 3600,
+      "written": 3600,
+      "dropped": 0,
+      "markers": 144,
+      "late": 0,
+      "max_late_frames": 0,
+      "error": null
+    },
+    "gaps": 1,
+    "lag": 492.660552349298,
+    "oc": 1,
+    "peakCpu": 62.031,
+    "peakGpu": 61.093,
+    "rpm": 4235,
+    "peakQueue": 12,
+    "gap_end_indexes": [
+      2357
+    ],
+    "max_interval_ms": 66.7199999988079,
+    "capture_to_read_max_ms": 45.98969099970418,
+    "fan": "cool",
+    "worker_cpus": "1,3-7",
+    "samples": 119,
+    "cpu_khz": [
+      1804800
+    ],
+    "gpu_hz": [
+      918000000
+    ]
+  }
+]
