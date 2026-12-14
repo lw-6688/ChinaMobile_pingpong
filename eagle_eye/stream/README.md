@@ -46,7 +46,7 @@ READ_DEPTH=8 CAMERA_BUFFERS=6 CAMERA_SIZE=1080p \
 
 注入对打 144 条落点，采集时间戳至写出 P95 477.7 ms、最长 499.8 ms（第 30 轮无推流基线 P95 447 ms、最长 603 ms）。GPU 平均从 72.19% 升至 77.86%，CPU 平均从 16.56% 升至 20.49%。
 
-未绑核时两次推流各出现 1 次 66.7 ms 缺口；`STREAM_THREAD_CPUS` 避开 USB 中断核后，空场三次（1,800+1,800+3,600 帧）均无缺口。证据见 [camera-stream](../../benchmarks/stream-results/camera-stream/timing.json) 和 [stress-stream](../../benchmarks/stream-results/stress-stream/timing.json)。
+未绑核时两次推流各出现 1 次 66.7 ms 缺口；`STREAM_THREAD_CPUS` 避开 USB 中断核后，空场三次（1,800+1,800+3,600 帧）均无缺口。证据见 [camera-stream](../benchmarks/stream-results/camera-stream/timing.json) 和 [stress-stream](../benchmarks/stream-results/stress-stream/timing.json)。
 
 尚未验证 25W 模式下的长时会话、现场实打和手机端播放；以上均为 MAXN 固定时钟。
 

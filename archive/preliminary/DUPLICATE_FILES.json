@@ -1,0 +1,1042 @@
+{
+  "created": "2026-12-14",
+  "scope": "archive/preliminary",
+  "description": "Removed duplicate large weights and prediction files from historical snapshots; kept one canonical copy for each unique SHA-256. Removed paths remain recoverable from git history.",
+  "removed_files": 172,
+  "saved_bytes": 1443033845,
+  "saved_mb": 1376.2,
+  "entries": [
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_ensemble/weights/reid_large.onnx",
+      "canonical": "archive/preliminary/experiments/round4/training/reid_resnet18.onnx",
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_large_cpu/weights/reid_large.onnx",
+      "canonical": "archive/preliminary/experiments/round4/training/reid_resnet18.onnx",
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_large_gpu/weights/reid_large.onnx",
+      "canonical": "archive/preliminary/experiments/round4/training/reid_resnet18.onnx",
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_flip/weights/reid_large.onnx",
+      "canonical": "archive/preliminary/experiments/round4/training/reid_resnet18.onnx",
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride1/weights/reid_large.onnx",
+      "canonical": "archive/preliminary/experiments/round4/training/reid_resnet18.onnx",
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride2/weights/reid_large.onnx",
+      "canonical": "archive/preliminary/experiments/round4/training/reid_resnet18.onnx",
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate98/weights/reid_large.onnx",
+      "canonical": "archive/preliminary/experiments/round4/training/reid_resnet18.onnx",
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate99/weights/reid_large.onnx",
+      "canonical": "archive/preliminary/experiments/round4/training/reid_resnet18.onnx",
+      "sha256": "6be168acc6f0339a3138fe63f486dda242f09c1dc9e283e6935770c455161003",
+      "bytes": 44708298
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/basketball/reid_resnet18_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_flip/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride1/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride2/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate98/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate99/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/basketball/clock/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/basketball/reset/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/basketball/edges/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/basketball/global/weights/reid_half.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid_half.onnx",
+      "sha256": "c4b22f5e1bf9121170fa8c14e06d501fc223cdb6629d027eb8d4cc5fd6b0fa4b",
+      "bytes": 22360760
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/kalman_scene_gate/weights/player.onnx",
+      "canonical": "archive/preliminary/experiments/snapshots/camera_v1/weights/player.onnx",
+      "sha256": "e64d60e76524a629adb0d222d03d132bf66c05440bd4251a02869d56dc05b3b4",
+      "bytes": 10151850
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/reid_v1/weights/player.onnx",
+      "canonical": "archive/preliminary/experiments/snapshots/camera_v1/weights/player.onnx",
+      "sha256": "e64d60e76524a629adb0d222d03d132bf66c05440bd4251a02869d56dc05b3b4",
+      "bytes": 10151850
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/reid_v2/weights/player.onnx",
+      "canonical": "archive/preliminary/experiments/snapshots/camera_v1/weights/player.onnx",
+      "sha256": "e64d60e76524a629adb0d222d03d132bf66c05440bd4251a02869d56dc05b3b4",
+      "bytes": 10151850
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/reid_v3/weights/player.onnx",
+      "canonical": "archive/preliminary/experiments/snapshots/camera_v1/weights/player.onnx",
+      "sha256": "e64d60e76524a629adb0d222d03d132bf66c05440bd4251a02869d56dc05b3b4",
+      "bytes": 10151850
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/basketball_joint_stride2/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/basketball_joint_stride5/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_every_frame_capture/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_online_stride1/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_online_stride2/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_scene_flip/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_ensemble/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_large_cpu/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_large_gpu/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_flip/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride1/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride2/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate98/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate99/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/basketball/clock/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/basketball/reset/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/basketball/edges/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/basketball/global/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_reid_v2/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_reid_v3/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_reid_v4/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_scene_v1/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_scene_v2/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_v1/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_v2/weights/player.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/training/train_player_v1/player_v1.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/player.onnx",
+      "sha256": "1c34b5355ea099c25a8462734efe5766fdb55624ae7218fe9fbe95f1d4ce6287",
+      "bytes": 9966883
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/pingpang_consensus/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/pingpang_gap_fill/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/pingpang_short_reversal/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/pingpang_reflected_gap_fill/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/pingpang_table_roi/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/pingpang_heat_calibrated/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/pingpang_heat_geometric/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/pingpang_heat_mean/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/pingpang/noise95/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/pingpang/smooth90/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/pingpang/smooth95/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/pingpang/speed_only/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/pingpang/axis_rescue4/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/pingpang/rescue4/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/pingpang/rescue5/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/pingpong_table/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/pingpong_table_v2/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/pingpong_table_v3/weights/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/training/train_table_detector_v1/table.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/table.onnx",
+      "sha256": "1606965f379e25eaf99761b0cc1e11bc93ae9ac18887ebc63c84ae9058c091e0",
+      "bytes": 9756885
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/basketball_joint_stride2/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/basketball_joint_stride5/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_every_frame_capture/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_online_stride1/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_online_stride2/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_scene_flip/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_ensemble/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_large_cpu/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_large_gpu/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_flip/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride1/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride2/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate98/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate99/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/basketball/clock/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/basketball/reset/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/basketball/edges/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/basketball/global/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_scene_v1/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_scene_v2/weights/clf.onnx",
+      "canonical": "archive/preliminary/experiments/models/scene_v3.onnx",
+      "sha256": "a9c8ce928770cfc631272c9c9724eab6b083b23f20eab0b44c68f29696251638",
+      "bytes": 6092127
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/pingpang_consensus/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/pingpang_gap_fill/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/pingpang_short_reversal/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/pingpang_reflected_gap_fill/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/pingpang_table_roi/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/pingpang_heat_calibrated/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/pingpang_heat_geometric/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/pingpang_heat_mean/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/pingpang/noise95/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/pingpang/smooth90/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/pingpang/smooth95/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/pingpang/speed_only/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/pingpang/axis_rescue4/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/pingpang/rescue4/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/pingpang/rescue5/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/landing_window/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/pingpong_table/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/pingpong_table_v2/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/pingpong_table_v3/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/projected_velocity/weights/ball.onnx",
+      "canonical": "archive/preliminary/participant/pingpang/participant/weights/ball.onnx",
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+      "bytes": 5318190
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/basketball_joint_stride2/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/snapshots/basketball_joint_stride5/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_every_frame_capture/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_online_stride1/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_online_stride2/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/snapshots/basketball_scene_flip/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_ensemble/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_large_cpu/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/snapshots/basketball_large_gpu/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_flip/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride1/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_half_stride2/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate98/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/snapshots/basketball_scene_gate99/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/basketball/clock/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/snapshots/basketball/reset/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/basketball/edges/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/snapshots/basketball/global/weights/reid.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_reid_v3/weights/reid_v1.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_reid_v4/weights/reid_v1.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/reid_v3/weights/reid_v1.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/training/train_reid_v2/reid_v1.onnx",
+      "canonical": "archive/preliminary/participant/basketball/participant/weights/reid.onnx",
+      "sha256": "10273adc702d7fb0aa4acdb0db5e7a704d529eeba8530c505abd2652accd24a4",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/player_reid_v2/weights/reid_v1.onnx",
+      "canonical": "archive/preliminary/experiments/training/train_reid_v1/reid_v1.onnx",
+      "sha256": "bc66c60d93cd1308359daf36be59561ec7f676870420d0cd4749bd01b12eb0b5",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/reid_v1/weights/reid_v1.onnx",
+      "canonical": "archive/preliminary/experiments/training/train_reid_v1/reid_v1.onnx",
+      "sha256": "bc66c60d93cd1308359daf36be59561ec7f676870420d0cd4749bd01b12eb0b5",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/snapshots/reid_v2/weights/reid_v1.onnx",
+      "canonical": "archive/preliminary/experiments/training/train_reid_v1/reid_v1.onnx",
+      "sha256": "bc66c60d93cd1308359daf36be59561ec7f676870420d0cd4749bd01b12eb0b5",
+      "bytes": 3732515
+    },
+    {
+      "path": "archive/preliminary/experiments/buffered_basketball/active_gpu/predictions.jsonl",
+      "canonical": "archive/preliminary/analysis/basketball_round3/predictions.jsonl",
+      "sha256": "ccfe58278e8493587f1bbb93c967184a42b47020f7201d685f15dbdad13fafa8",
+      "bytes": 1586676
+    },
+    {
+      "path": "archive/preliminary/experiments/buffered_basketball/gate_buffered/predictions.jsonl",
+      "canonical": "archive/preliminary/analysis/basketball_round3/predictions.jsonl",
+      "sha256": "ccfe58278e8493587f1bbb93c967184a42b47020f7201d685f15dbdad13fafa8",
+      "bytes": 1586676
+    },
+    {
+      "path": "archive/preliminary/experiments/buffered_basketball/gate_buffered_gpu/predictions.jsonl",
+      "canonical": "archive/preliminary/analysis/basketball_round3/predictions.jsonl",
+      "sha256": "ccfe58278e8493587f1bbb93c967184a42b47020f7201d685f15dbdad13fafa8",
+      "bytes": 1586676
+    },
+    {
+      "path": "archive/preliminary/experiments/buffered_basketball/gate_fast/predictions.jsonl",
+      "canonical": "archive/preliminary/analysis/basketball_round3/predictions.jsonl",
+      "sha256": "ccfe58278e8493587f1bbb93c967184a42b47020f7201d685f15dbdad13fafa8",
+      "bytes": 1586676
+    },
+    {
+      "path": "archive/preliminary/experiments/buffered_basketball/opencode_v2/predictions.jsonl",
+      "canonical": "archive/preliminary/analysis/basketball_round3/predictions.jsonl",
+      "sha256": "ccfe58278e8493587f1bbb93c967184a42b47020f7201d685f15dbdad13fafa8",
+      "bytes": 1586676
+    },
+    {
+      "path": "archive/preliminary/experiments/kalman_scene_gate/predictions.jsonl",
+      "canonical": "archive/preliminary/analysis/basketball_round3/predictions.jsonl",
+      "sha256": "ccfe58278e8493587f1bbb93c967184a42b47020f7201d685f15dbdad13fafa8",
+      "bytes": 1586676
+    },
+    {
+      "path": "archive/preliminary/tools/bb/out/round3_stride5/predictions.jsonl",
+      "canonical": "archive/preliminary/analysis/basketball_round3/predictions.jsonl",
+      "sha256": "ccfe58278e8493587f1bbb93c967184a42b47020f7201d685f15dbdad13fafa8",
+      "bytes": 1586676
+    },
+    {
+      "path": "archive/preliminary/experiments/evaluations/player_scene_v2/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/formal_basketball/predictions.jsonl",
+      "sha256": "fe677efc8909c568e25cb428b7dcb8cbb1a1b8e5395daec322f198f3a5832cbf",
+      "bytes": 1473916
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/basketball/reference/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/formal_basketball/predictions.jsonl",
+      "sha256": "fe677efc8909c568e25cb428b7dcb8cbb1a1b8e5395daec322f198f3a5832cbf",
+      "bytes": 1473916
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/evaluations/basketball/capture/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/formal_basketball/predictions.jsonl",
+      "sha256": "fe677efc8909c568e25cb428b7dcb8cbb1a1b8e5395daec322f198f3a5832cbf",
+      "bytes": 1473916
+    },
+    {
+      "path": "archive/preliminary/experiments/evaluations/player_v1/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/evaluations/player_reid_v2/predictions.jsonl",
+      "sha256": "75e841e05c2fa08f35cf9e1c1506c07ab1d5daf6277e1136a7505d20dcc0f83a",
+      "bytes": 1373567
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/evaluations/basketball/online_dense/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round3/basketball/online_predictions.jsonl",
+      "sha256": "93d33199382e7c14df8652245daa25883725e9679c0b06c49e09157affc73a7c",
+      "bytes": 1362201
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/evaluations/basketball/online2/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round3/basketball/online_stride2_predictions.jsonl",
+      "sha256": "b0a38be33cdce2823643c36d78ffcb59cd45181cdcca1cf90036bc0aeb50d295",
+      "bytes": 1361731
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/evaluations/basketball/joint/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round2/basketball/joint_balanced/predictions.jsonl",
+      "sha256": "5bcb39621733cdce2467f1ecb7b066c1051342831bc52dabdc9a63ffb07b4085",
+      "bytes": 1361521
+    },
+    {
+      "path": "archive/preliminary/experiments/round2/evaluations/basketball/formal/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round2/evaluations/basketball/dense/predictions.jsonl",
+      "sha256": "6f63a3467f60a8ed3f1b26244acd4c3be5680d63cd75d5a70e36382306cb104c",
+      "bytes": 1361521
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/evaluations/basketball/formal/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round3/basketball/online_stride2_scene_flip_predictions.jsonl",
+      "sha256": "60d510d6a7c718641dd0e12866fca609ca656f8128e0fd1121e2c37eb2d9726c",
+      "bytes": 1361095
+    },
+    {
+      "path": "archive/preliminary/experiments/round3/evaluations/basketball/scene_flip/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round3/basketball/online_stride2_scene_flip_predictions.jsonl",
+      "sha256": "60d510d6a7c718641dd0e12866fca609ca656f8128e0fd1121e2c37eb2d9726c",
+      "bytes": 1361095
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/evaluations/basketball/formal/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round4/evaluations/basketball/cpu/predictions.jsonl",
+      "sha256": "a773ddfe2e5421d3363ff1575d3fb9d7b8a5340fb059726a0384fb081d1f95ce",
+      "bytes": 1361043
+    },
+    {
+      "path": "archive/preliminary/experiments/round4/evaluations/basketball/gpu/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round4/evaluations/basketball/cpu/predictions.jsonl",
+      "sha256": "a773ddfe2e5421d3363ff1575d3fb9d7b8a5340fb059726a0384fb081d1f95ce",
+      "bytes": 1361043
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/evaluations/basketball/half2/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round4/evaluations/basketball/cpu/predictions.jsonl",
+      "sha256": "a773ddfe2e5421d3363ff1575d3fb9d7b8a5340fb059726a0384fb081d1f95ce",
+      "bytes": 1361043
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/evaluations/basketball/formal_first/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round5/evaluations/basketball/formal/predictions.jsonl",
+      "sha256": "505e0a6ded9d407b19bbcf319cad92e2caeda4115f2d5fcd1f527e50276d6f8a",
+      "bytes": 1299358
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/evaluations/basketball/gate99/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round5/evaluations/basketball/formal/predictions.jsonl",
+      "sha256": "505e0a6ded9d407b19bbcf319cad92e2caeda4115f2d5fcd1f527e50276d6f8a",
+      "bytes": 1299358
+    },
+    {
+      "path": "archive/preliminary/experiments/round5/evaluations/basketball/repeat/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round5/evaluations/basketball/formal/predictions.jsonl",
+      "sha256": "505e0a6ded9d407b19bbcf319cad92e2caeda4115f2d5fcd1f527e50276d6f8a",
+      "bytes": 1299358
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/evaluations/basketball/capture/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round5/evaluations/basketball/formal/predictions.jsonl",
+      "sha256": "505e0a6ded9d407b19bbcf319cad92e2caeda4115f2d5fcd1f527e50276d6f8a",
+      "bytes": 1299358
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/evaluations/basketball/formal/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round6/evaluations/basketball/clock/predictions.jsonl",
+      "sha256": "4ef96cfa051cc4bd9e2bedc4373aa06001b385e9e04c9b310b4a35deafa75a88",
+      "bytes": 1299136
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/evaluations/basketball/formal_first/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round6/evaluations/basketball/clock/predictions.jsonl",
+      "sha256": "4ef96cfa051cc4bd9e2bedc4373aa06001b385e9e04c9b310b4a35deafa75a88",
+      "bytes": 1299136
+    },
+    {
+      "path": "archive/preliminary/experiments/round6/evaluations/basketball/repeat/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round6/evaluations/basketball/clock/predictions.jsonl",
+      "sha256": "4ef96cfa051cc4bd9e2bedc4373aa06001b385e9e04c9b310b4a35deafa75a88",
+      "bytes": 1299136
+    },
+    {
+      "path": "archive/preliminary/experiments/round9/evaluations/r9_bb_flip_cal/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round9/evaluations/r9_bb_flip/predictions.jsonl",
+      "sha256": "caa317f3cfecc9dd0042c84ddaa5845a4b3218332ad4e9b28fdd3788abeefdc4",
+      "bytes": 1298744
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/evaluations/basketball/formal_first/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round7/evaluations/basketball/formal/predictions.jsonl",
+      "sha256": "09ef91422443d88872ffd7da0649d84b661e075d7979b6bfce704c9cce6ce532",
+      "bytes": 1298196
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/evaluations/basketball/global/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round7/evaluations/basketball/formal/predictions.jsonl",
+      "sha256": "09ef91422443d88872ffd7da0649d84b661e075d7979b6bfce704c9cce6ce532",
+      "bytes": 1298196
+    },
+    {
+      "path": "archive/preliminary/experiments/round7/evaluations/basketball/repeat/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round7/evaluations/basketball/formal/predictions.jsonl",
+      "sha256": "09ef91422443d88872ffd7da0649d84b661e075d7979b6bfce704c9cce6ce532",
+      "bytes": 1298196
+    },
+    {
+      "path": "archive/preliminary/experiments/round8/evaluations/basketball/baseline/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round10/evaluations/r10_bb_pool80/predictions.jsonl",
+      "sha256": "37af6923657d5eebb6e33d6545c09781d15362da7b8b4851f9596957f6e0bc18",
+      "bytes": 1298181
+    },
+    {
+      "path": "archive/preliminary/experiments/round8/evaluations/basketball/candidate/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round10/evaluations/r10_bb_pool80/predictions.jsonl",
+      "sha256": "37af6923657d5eebb6e33d6545c09781d15362da7b8b4851f9596957f6e0bc18",
+      "bytes": 1298181
+    },
+    {
+      "path": "archive/preliminary/experiments/round8/evaluations/basketball/formal/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round10/evaluations/r10_bb_pool80/predictions.jsonl",
+      "sha256": "37af6923657d5eebb6e33d6545c09781d15362da7b8b4851f9596957f6e0bc18",
+      "bytes": 1298181
+    },
+    {
+      "path": "archive/preliminary/experiments/round8/evaluations/basketball/repeat/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round10/evaluations/r10_bb_pool80/predictions.jsonl",
+      "sha256": "37af6923657d5eebb6e33d6545c09781d15362da7b8b4851f9596957f6e0bc18",
+      "bytes": 1298181
+    },
+    {
+      "path": "archive/preliminary/experiments/round10/evaluations/r10_bb_repeat/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round10/evaluations/r10_bb_formal/predictions.jsonl",
+      "sha256": "7034f29b882c1a25f3338aec104249e5d1be5ecb192c6a9088cea3a9f5aaf5ce",
+      "bytes": 1296386
+    },
+    {
+      "path": "archive/preliminary/experiments/round10/evaluations/r10_bb_scene_finetune/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round10/evaluations/r10_bb_formal/predictions.jsonl",
+      "sha256": "7034f29b882c1a25f3338aec104249e5d1be5ecb192c6a9088cea3a9f5aaf5ce",
+      "bytes": 1296386
+    },
+    {
+      "path": "archive/preliminary/experiments/round11/evaluations/r11_bb_repeat/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round11/evaluations/r11_bb_formal/predictions.jsonl",
+      "sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
+      "bytes": 1295155
+    },
+    {
+      "path": "archive/preliminary/experiments/round11/evaluations/r11_bb_scene_extra20/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round11/evaluations/r11_bb_formal/predictions.jsonl",
+      "sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
+      "bytes": 1295155
+    },
+    {
+      "path": "archive/preliminary/experiments/round11/evaluations/r11_bb_scene_extra40/predictions.jsonl",
+      "canonical": "archive/preliminary/experiments/round11/evaluations/r11_bb_formal/predictions.jsonl",
+      "sha256": "fda6b699acd8e7292d2e4fbc4b05812252a6d9f0232390ea5bcdd94d3f0c45a3",
+      "bytes": 1295155
+    }
+  ]
+}

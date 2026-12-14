@@ -4,6 +4,8 @@
 
 本目录保存初赛工程。下文命令以本目录为根，初赛成绩和模型按当时的评测口径保留。[决赛提交](../../submission/README.md) · [鹰眼板端](../../eagle_eye/README.md) · [赛题详情](../../docs/competition/赛题详情.md)
 
+> 2026-12-14 去重清理：历史快照中重复的大权重与预测文件仅保留一份规范副本（优先 `participant/`、`experiments/models/`、`experiments/training/`），共移除 172 个重复文件、释放约 1.38 GB 工作区；被移除路径与规范副本映射见 [DUPLICATE_FILES.json](DUPLICATE_FILES.json)，原文件可在 Git 历史中恢复。
+
 ## 初赛阶段公开集本地验证（2026-10）
 
 | 任务 | 精度 /75 | FPS | 总分 /100 |

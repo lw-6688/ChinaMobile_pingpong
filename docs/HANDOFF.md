@@ -1,5 +1,14 @@
 # 项目交接
 
+## 2026-12-14 决赛材料与修复
+
+- 新增[决赛赛制通知](competition/决赛赛制通知.md)、[决赛评分规则](competition/决赛评分规则.md)、[评分口径说明](competition/评分口径说明.md)和[决赛方案文档草稿](technical/final_plan.md)。正式评测目标为 **2×RTX 4090**，单卡公开集结果仅作本地复跑参考。
+- 修复 `test_stream_tap.py` 与默认隐藏拖尾不一致：57 个单测全部通过；更新服务说明并修正 `eagle_eye/stream/README.md` 两个断链。
+- Orin NX 清理临时实验产物到 `~/archive-20261214`，并删除旧 `pingpong-*` 与 `mediamtx.tar.gz`（归档约 18 MB），部署目录仅保留运行文件并同步 README；三项服务保持 active。
+- 清理 `archive/preliminary` 重复大权重与预测文件 172 个（约 1.38 GB），规范副本与删除映射见 `archive/preliminary/DUPLICATE_FILES.json`；工作区跟踪文件约 247 MB。
+- Hugging Face `Vociepeak/ChinaMobile_pingpong` 已核验：最终覆盖包、V4/V5/V6、待续源码、验收记录、round14.csv 和视频齐全；同步更新了 `validation/` 下过时的路径文档到 revision `16ea9bf56c1f`。
+- 决赛仍需补齐：正式方案文档定稿、完整演示视频、决赛 PPT、咪咕仝学平台提交/部署信息和答辩邮件材料；双卡官方复跑与隐藏集成绩待验证。
+
 ## 2026-12-14 场馆服务 V1.0
 
 当前部署在 Orin NX 的 `~/eagle-eye-v1`，由 nvidia 的 systemd 用户服务 eagle-eye 和 eagle-media 启动。使用[新版操作和部署说明](../eagle_eye/service/README.md)，下方 12 月 13 日的 root 启动、固定观看地址和前端延时绘制方案仅作历史记录。前台登录管理页后开场，直播就绪后显示每场专属二维码。编码前按帧号绘制，推理仍使用第 30 轮 cached。现场重点核对高性能模式、采集缺口、真实击球、手机兼容性和长时稳定性，见[验收记录](../eagle_eye/benchmarks/service-v1/README.md)。
@@ -14,7 +23,7 @@
 
 ## 2026-12-13 鹰眼收尾
 
-算法冻结在第 30 轮 cached 配置，不再改模型、规则和默认参数。继续优化已验证会损失召回（`priority` 公开集多漏两球），20 个单测全过。
+算法冻结在第 30 轮 cached 配置，不再改模型、规则和默认参数。继续优化已验证会损失召回（`priority` 公开集多漏两球），全部单测通过。
 
 现场只剩三项验证，均不改代码：
 

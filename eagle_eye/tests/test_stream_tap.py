@@ -1,8 +1,10 @@
+import os
 from pathlib import Path
 import sys
 from threading import Event
 import time
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -85,8 +87,9 @@ class StreamTapTests(unittest.TestCase):
             def release(self):
                 pass
 
-        tap = StreamTap("rtmp://test/eagle", overlay_ms=200, fps=10,
-                        writer_factory=lambda *args: Writer())
+        with patch.dict(os.environ, {"EAGLE_OVERLAY_TRAIL": "1"}):
+            tap = StreamTap("rtmp://test/eagle", overlay_ms=200, fps=10,
+                            writer_factory=lambda *args: Writer())
         try:
             frame = np.zeros((100, 100, 3), np.uint8)
             tap.track(1, 20, 20, 0.9)
@@ -99,6 +102,36 @@ class StreamTapTests(unittest.TestCase):
             self.assertGreater(int(seen[1][20, 20, 1]), 0)
             self.assertFalse(frame.any())
             self.assertEqual(tap.stats()["tracked"], 2)
+            self.assertEqual(tap.stats()["late"], 0)
+        finally:
+            tap.close()
+
+    def test_track_is_hidden_by_default(self):
+        seen = []
+        class Writer:
+            def isOpened(self):
+                return True
+
+            def write(self, frame):
+                seen.append(frame.copy())
+
+            def release(self):
+                pass
+
+        with patch.dict(os.environ, {"EAGLE_OVERLAY_TRAIL": "0"}):
+            tap = StreamTap("rtmp://test/eagle", overlay_ms=200, fps=10,
+                            writer_factory=lambda *args: Writer())
+        try:
+            frame = np.zeros((100, 100, 3), np.uint8)
+            tap.track(1, 20, 20, 0.9)
+            tap.track(2, 40, 20, 0.9)
+            for _ in range(4):
+                tap.offer(frame)
+            self.assertTrue(wait_until(lambda: len(seen) == 2))
+            self.assertFalse(seen[0].any())
+            self.assertFalse(seen[1].any())
+            self.assertFalse(frame.any())
+            self.assertEqual(tap.stats()["tracked"], 0)
             self.assertEqual(tap.stats()["late"], 0)
         finally:
             tap.close()
