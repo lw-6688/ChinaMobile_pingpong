@@ -23,14 +23,24 @@ DEFAULTS = dict(host="0.0.0.0", port=8080, session_root="~/.local/share/eagle-ey
                 default_minutes=30, max_minutes=180, video_delay_ms=700, webrtc_port=8889,
                 hls_port=8888, media_api_port=9997, stream_path="eagle", deadline_poll=0.25,
                 startup_timeout=75, stall_timeout=15, stream=dict(size="540p", bitrate=1500000),
-                worker_env={})
+                analysis=dict(enabled=True, pose_every=15, topdown_every=4), worker_env={})
 
 
 def load_config(path=None):
     config = json.loads(json.dumps(DEFAULTS))
     if path:
-        config.update(json.loads(Path(path).read_text(encoding="utf-8")))
+        loaded = json.loads(Path(path).read_text(encoding="utf-8"))
+        if isinstance(loaded.get("analysis"), dict):
+            loaded["analysis"] = {**config["analysis"], **loaded["analysis"]}
+        config.update(loaded)
     config["session_root"] = str(Path(config["session_root"]).expanduser().resolve())
+    analysis = config.get("analysis")
+    if not isinstance(analysis, dict) or type(analysis.get("enabled", True)) is not bool:
+        raise ValueError("Invalid analysis config")
+    for key, limit in (("pose_every", 300), ("topdown_every", 60)):
+        value = analysis.get(key, DEFAULTS["analysis"][key])
+        if type(value) is not int or not 1 <= value <= limit:
+            raise ValueError("Invalid analysis config")
     if not 100 <= config["video_delay_ms"] <= 1500 or not re.fullmatch("[a-zA-Z0-9_-]+", config["stream_path"]):
         raise ValueError("Invalid overlay buffer or stream path")
     if config.get("cpu_khz", 0) not in (0, 1497600, 1651200, 1804800):
@@ -113,7 +123,7 @@ class Service:
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.send_header("X-Frame-Options", "DENY")
                 self.send_header("Content-Security-Policy", "default-src 'self'; media-src 'self' blob:; "
-                                 "worker-src 'self' blob:; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'")
+                                 "worker-src 'self' blob:; img-src 'self' data: blob:; base-uri 'none'; frame-ancestors 'none'")
                 super().end_headers()
 
             def send(self, status, data, mime="application/json", cookie=None):
@@ -183,6 +193,20 @@ class Service:
                             snapshot = manager.status(vid if re.fullmatch("[a-z0-9]{12,32}", vid) else "")
                     if not post and resource == "status":
                         return self.send(200, snapshot)
+                    if not post and resource == "analysis":
+                        if not manager.allowed(token):
+                            return self.fail(410, "本场已结束或观看码已失效")
+                        return self.send(200, manager.analysis_snapshot())
+                    if not post and resource == "topdown.jpg":
+                        if not manager.allowed(token):
+                            return self.fail(410, "本场已结束或观看码已失效")
+                        path = manager.analysis_topdown_path()
+                        if path is None:
+                            return self.fail(404, "暂无俯视图")
+                        try:
+                            return self.send(200, path.read_bytes(), "image/jpeg")
+                        except OSError:
+                            return self.fail(404, "暂无俯视图")
                     if not post and resource == "events":
                         return self.sse(lambda: manager.allowed(token))
                     if post and resource == "whep" and self.headers.get_content_type() == "application/sdp":
@@ -213,6 +237,8 @@ class Service:
                 if not post:
                     if path == "/api/status":
                         return self.send(200, manager.status())
+                    if path == "/api/analysis":
+                        return self.send(200, manager.analysis_snapshot())
                     if path == "/api/events":
                         return self.send(200, {"events": service.feed.since(int(query.get("since", ["0"])[0]))})
                     if path == "/api/events/sse":

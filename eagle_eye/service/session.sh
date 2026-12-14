@@ -19,12 +19,17 @@ if [[ -n ${STREAM_RTMP:-} && -z ${LD_PRELOAD:-} && -e /lib/aarch64-linux-gnu/lib
 fi
 
 pose_args=()
+analysis_args=()
 test_args=()
 if [[ ${1:-} == --inject-rally ]]; then
     test_args=(--inject-rally --rally-repeats "${EAGLE_REPEATS:-1}")
 fi
 if [[ -n ${POSE_DIR:-} ]]; then
     pose_args=(--pose-dir "$POSE_DIR")
+fi
+if [[ ${EAGLE_ANALYSIS:-0} == 1 ]]; then
+    analysis_args=(--analysis --analysis-pose-every "${EAGLE_ANALYSIS_POSE_EVERY:-15}" \
+        --analysis-topdown-every "${EAGLE_ANALYSIS_TOPDOWN_EVERY:-4}")
 fi
 
 cd "$board"
@@ -37,5 +42,5 @@ exec python3 "$repo/eagle_eye/src/replay.py" three-stage \
     --camera-buffers 6 --frames "$SESSION_FRAMES" \
     --stream-rtmp "${STREAM_RTMP:-}" --stream-size "${STREAM_SIZE:-540p}" \
     --stream-bitrate "${STREAM_BITRATE:-1500000}" \
-    "${pose_args[@]}" "${test_args[@]}" \
+    "${pose_args[@]}" "${analysis_args[@]}" "${test_args[@]}" \
     --output "$SESSION_DIR/results" >> "$SESSION_DIR/worker.log" 2>&1

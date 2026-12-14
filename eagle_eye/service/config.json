@@ -15,6 +15,11 @@
     "size": "540p",
     "bitrate": 1500000
   },
+  "analysis": {
+    "enabled": true,
+    "pose_every": 15,
+    "topdown_every": 4
+  },
   "worker_env": {
     "EAGLE_BOARD_DIR": "/home/nvidia/board-tests/net-review-84dca69",
     "EAGLE_DEPS": "/home/nvidia/china-mobile-pingpong/python_deps",

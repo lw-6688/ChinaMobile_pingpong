@@ -11,6 +11,8 @@ import subprocess
 import threading
 import time
 
+from analysis import AnalysisFeed, MatchAnalysis
+
 POWER_SOCKET = Path("/run/eagle-power/lease")
 
 
@@ -188,6 +190,8 @@ class SessionManager:
         self.runner = runner or self._spawn
         self.require_media = runner is None
         self.lock = threading.RLock()
+        self.match = MatchAnalysis()
+        self.analysis_feed = AnalysisFeed(on_record=self.match.ingest)
         self.state = "idle"
         self.session_id = self.session_dir = self.ends_at = self.minutes = None
         self.proc = self.monitor = self.token = None
@@ -210,6 +214,10 @@ class SessionManager:
                    STREAM_RTMP="rtmp://127.0.0.1:1935/" + self.media_path,
                    STREAM_SIZE=self.config["stream"]["size"],
                    STREAM_BITRATE=str(self.config["stream"]["bitrate"]))
+        analysis = self.config.get("analysis") or {}
+        env["EAGLE_ANALYSIS"] = "1" if analysis.get("enabled", True) else "0"
+        env["EAGLE_ANALYSIS_POSE_EVERY"] = str(analysis.get("pose_every", 15))
+        env["EAGLE_ANALYSIS_TOPDOWN_EVERY"] = str(analysis.get("topdown_every", 4))
         command = ["bash", str(Path(__file__).resolve().with_name("session.sh"))]
         if self.config.get("worker_cpus"):
             command = ["taskset", "-c", self.config["worker_cpus"]] + command
@@ -248,6 +256,8 @@ class SessionManager:
             try:
                 self.session_dir.mkdir(parents=True, mode=0o700)
                 self.feed.set_path(self.session_dir / "results" / "online.jsonl")
+                self.match.reset()
+                self.analysis_feed.set_path(self.session_dir / "results" / "analysis.jsonl")
                 self.initial_oc = cooling_metrics()
                 self.proc = self.runner(minutes)
             except Exception as exc:
@@ -365,10 +375,12 @@ class SessionManager:
             with self.lock:
                 self._release()
                 try:
+                    self.analysis_feed.sync()
                     with self.feed.condition:
                         self.feed._parse()
                     summary = dict(session_id=self.session_id, minutes=self.minutes, events=len(self.feed.events),
-                                   reason=self.reason, error=self.error, last_health=self.health)
+                                   reason=self.reason, error=self.error, last_health=self.health,
+                                   analysis=self.match.summary(self.feed.since(0)))
                     (self.session_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False),
                                                                    encoding="utf-8")
                 except OSError as exc:
@@ -392,6 +404,22 @@ class SessionManager:
         self.stop()
         if self.monitor:
             self.monitor.join(timeout=10)
+        self.analysis_feed.close()
+
+    def analysis_snapshot(self):
+        with self.lock:
+            session_dir = self.session_dir
+        if not session_dir:
+            return self.match.empty_snapshot()
+        return self.match.snapshot(self.feed.since(0), session_dir)
+
+    def analysis_topdown_path(self):
+        with self.lock:
+            session_dir = self.session_dir
+        if not session_dir:
+            return None
+        path = session_dir / "results" / "topdown.jpg"
+        return path if path.is_file() else None
 
     def allowed(self, token):
         with self.lock:

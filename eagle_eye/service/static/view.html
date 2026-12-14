@@ -16,4 +16,18 @@
 <div><small>本场落点</small><b id="count">0</b></div>
 <button id="switch" hidden>兼容模式</button></div>
 <p id="hint"></p>
+<section id="analysis" hidden>
+<div class="row sub"><h2>比赛分析</h2><span id="analysis-state">等待数据</span></div>
+<div class="analysis-grid">
+<article class="court-card">
+<div class="court-wrap"><canvas id="court" width="960" height="578" aria-label="球台俯视图、球轨迹与落点"></canvas></div>
+<div class="court-key"><span><i class="key trail"></i>球轨迹</span><span><i class="key landing"></i>落点</span><span><i class="key player"></i>站位</span><span><i class="key hit"></i>击球</span></div>
+</article>
+<aside class="analysis-side">
+<div class="analysis-stats" id="analysis-stats"></div>
+<div class="players" id="players"></div>
+</aside>
+</div>
+<p class="analysis-note">俯视图由球台位置透视校正生成；人物姿态与移动指标来自低帧率采样，仅供训练参考。</p>
+</section>
 </main></body></html>

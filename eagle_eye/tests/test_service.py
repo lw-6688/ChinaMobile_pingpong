@@ -235,12 +235,32 @@ class SessionTests(unittest.TestCase):
                 self.assertEqual(env["EAGLE_OVERLAY_MS"], "700")
                 self.assertEqual(env["SESSION_DIR"], str(manager.session_dir))
                 self.assertEqual(command[0], "bash")
-                manager.config.update(worker_cpus="1,3-7", read_depth=12)
+                self.assertEqual(env["EAGLE_ANALYSIS"], "1")
+                self.assertEqual(env["EAGLE_ANALYSIS_POSE_EVERY"], "15")
+                self.assertEqual(env["EAGLE_ANALYSIS_TOPDOWN_EVERY"], "4")
+                manager.config.update(worker_cpus="1,3-7", read_depth=12,
+                                      analysis=dict(enabled=False, pose_every=20, topdown_every=6))
                 command, env = manager._worker_command(30)
                 self.assertEqual(command[:4], ["taskset", "-c", "1,3-7", "bash"])
                 self.assertEqual(env["EAGLE_READ_DEPTH"], "12")
+                self.assertEqual(env["EAGLE_ANALYSIS"], "0")
+                self.assertEqual(env["EAGLE_ANALYSIS_POSE_EVERY"], "20")
+                self.assertEqual(env["EAGLE_ANALYSIS_TOPDOWN_EVERY"], "6")
             finally:
                 feed.close()
+
+    def test_analysis_config_defaults_and_validation(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            path.write_text(json.dumps({"analysis": {"topdown_every": 5}}))
+            config = load_config(path)
+            self.assertEqual(config["analysis"], {"enabled": True, "pose_every": 15,
+                                                  "topdown_every": 5})
+            for invalid in ({"pose_every": 0}, {"topdown_every": 61}, {"enabled": "yes"}):
+                path.write_text(json.dumps({"analysis": invalid}))
+                with self.assertRaises(ValueError):
+                    load_config(path)
 
 
 class HttpTests(unittest.TestCase):
@@ -298,6 +318,31 @@ class HttpTests(unittest.TestCase):
                 feed.path.parent.mkdir(parents=True)
                 feed.path.write_bytes(b'{"frame_id":1,"x":10,"y":20}\n')
                 self.assertTrue(wait_until(lambda: len(feed.events) == 1))
+                analysis_path = feed.path.parent / "analysis.jsonl"
+                rows = [
+                    {"t": "meta", "video_id": "cam", "w": 1000, "h": 600, "fps": 30, "angle": "90"},
+                    {"t": "table", "f": 0, "w": 1000, "h": 600,
+                     "q": [[100, 100], [900, 100], [900, 500], [100, 500]]},
+                    {"t": "track", "f": 1, "x": 300, "y": 200, "c": 0.9},
+                ]
+                analysis_path.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
+                self.assertTrue(wait_until(lambda: service.manager.match.track_count == 1))
+                with urlopen(watch + "analysis", timeout=3) as res:
+                    snapshot = json.loads(res.read())
+                    self.assertTrue(snapshot["ok"])
+                    self.assertTrue(snapshot["table"]["ready"])
+                    self.assertEqual(snapshot["stats"]["landings"], 1)
+                    self.assertEqual(snapshot["landings"][0]["side"], "left")
+                    self.assertEqual(len(snapshot["track"]), 1)
+                with self.assertRaises(HTTPError) as caught:
+                    urlopen(watch + "topdown.jpg", timeout=3)
+                self.assertEqual(caught.exception.code, 404)
+                (feed.path.parent / "topdown.jpg").write_bytes(b"\xff\xd8test")
+                with urlopen(watch + "topdown.jpg", timeout=3) as res:
+                    self.assertEqual(res.headers.get_content_type(), "image/jpeg")
+                    self.assertEqual(res.read(), b"\xff\xd8test")
+                with urlopen(base + "/api/analysis", timeout=5) as res:
+                    self.assertTrue(json.loads(res.read())["ok"])
                 with urlopen(watch + "events", timeout=3) as stream:
                     with feed.path.open("ab") as output:
                         output.write(b'{"frame_id":2,"x":11,"y":22}\n')
@@ -312,7 +357,7 @@ class HttpTests(unittest.TestCase):
                 post("session/start", minutes=1)
                 with self.assertRaises(HTTPError):
                     post("session/stop", session_id=sid)
-                for path in ["status", "events", "index.m3u8"]:
+                for path in ["status", "events", "analysis", "topdown.jpg", "index.m3u8"]:
                     with self.assertRaises(HTTPError) as caught:
                         urlopen(watch + path, timeout=3)
                     self.assertEqual(caught.exception.code, 410)

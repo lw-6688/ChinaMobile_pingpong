@@ -49,9 +49,19 @@ systemctl is-active eagle-power
 
 板端已启用 NVIDIA 自带的 cool 闭环风扇曲线，在待机和开场时都生效。原配置和原状态备份在板端 /var/lib/eagle-cooling。换板重装时，在服务目录内用 sudo bash install-cooling.sh 安装功耗服务并切换曲线。sudo bash install-cooling.sh --restore 可恢复本次首次备份的风扇配置。脚本仅适配本板，需在空闲时执行。仍使用 nvfancontrol 自动控温。参考 [NVIDIA 风扇及功耗说明](https://docs.nvidia.com/jetson/archives/r35.6.0/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html)。
 
-config.json 中 cpu_khz 仅允许 0、1804800、1651200 或 1497600。0 表示完整 MAXN 时钟。其他档位在 MAXN 校验后设置并读回两簇 CPU 频率，GPU 保持 MAXN。read_depth 为采集预读队列长度，上限 16。worker_cpus 默认 1,3-7，避开 CPU 0 和 USB 中断核 2。恢复之前的调度设置可用 cpu_khz 0、read_depth 8、worker_cpus 空字符串。配置变动后在球桌空闲时重启 eagle-eye 用户服务。
+config.json 中 cpu_khz 仅允许 0、1804800、1651200 或 1497600。0 表示完整 MAXN 时钟。其他档位在 MAXN 校验后设置并读回两簇 CPU 频率，GPU 保持 MAXN。read_depth 为采集预读队列长度，上限 16。worker_cpus 默认 1,3-7，避开 CPU 0 和 USB 中断核 2。analysis 中 pose_every 为姿态采样间隔帧数，topdown_every 为俯视图刷新间隔帧数，均须为正整数。恢复之前的调度设置可用 cpu_khz 0、read_depth 8、worker_cpus 空字符串。配置变动后在球桌空闲时重启 eagle-eye 用户服务。
 
 管理页分别显示相机时间戳计算的采集 FPS、推理完成 FPS 及最近约 5 秒的均值。积压帧数包含在处理中的帧，峰值在每次推理完成时更新。OC3 取自板端瞬时过流事件计数器，显示相对开场的累计增量。telemetry.jsonl 记录场次心跳、传感器和媒体状态，health 中为本场 OC 增量，sensors 中为开机累计值。WebRTC 在接收端丢帧与相机采集缺口分开统计。详见[实测对照](../benchmarks/service-v1/README.md)。
+
+### 比赛分析
+
+开场默认启用分析旁路（config.json 的 analysis）。worker 不改推理输入和落点判定，只把原始信号写到会话目录：`results/analysis.jsonl` 记录置信度不低于 0.6 的逐帧球心轨迹、球台四角（按机位角度校正长轴）和 RTMO-S 人物关键点；`results/topdown.jpg` 是透视拉成矩形的最新球台俯视图。姿态采样复用视觉复核的推理会话，默认每 15 帧一次，与复核任务在单线程内串行，采样未完成时丢弃新采样；俯视图也在独立线程生成，都不会反压推理。
+
+服务端实时把轨迹、落点和人体脚点投影到 2.74 m × 1.525 m 的归一化台面：
+- 直播画面由编码前叠加层同步绘制球心轨迹拖尾与球标记，落点标记仍按帧号绘制。
+- 观看页新增俯视图与比赛分析面板：显示台面热力分区、当前球轨迹、本场落点、双方站位、击球位置、球速估算、回合数、平均/最长回合落点、左右半台落点，以及双方击球次数、反应时间、移动距离/移速、站距/屈膝/侧倾（肩宽倍数）。
+- 回合按相邻落点间隔不超过 4 秒划分；落点分成左右半台 × 近网/中台/底线 × 左/中/右路共 18 区。球速、移动和击球点由台面投影估算，姿态来自低帧率采样，仅供训练参考。
+- 收场时 `summary.json` 写入 `analysis` 摘要。想降负载可在 config.json 增大 `analysis.pose_every` / `analysis.topdown_every`，或把 `analysis.enabled` 设为 false 关闭整个分析旁路。
 
 ### 网络和接口
 
@@ -59,11 +69,12 @@ config.json 中 cpu_khz 仅允许 0、1804800、1651200 或 1497600。0 表示�
 | --- | --- |
 | POST /api/login、/api/logout | JSON 密码登录，HttpOnly、SameSite=Strict 会话 Cookie |
 | GET /api/status | 管理员状态，包含观看路径和设备指标 |
+| GET /api/analysis | 管理员获取当前场次分析快照 |
 | POST /api/session/start | JSON 字段 minutes，整数分钟 |
 | POST /api/session/extend | session_id 和 minutes，原场次续时 |
 | POST /api/session/stop | session_id，防止旧页面结束新场次 |
 | GET /api/events?since=序号、/api/events/sse | 登录后获取历史增量或订阅新增事件 |
-| /v/本场随机码/ | 观看页，含相对路径 status、events、whep 和 HLS 资源 |
+| /v/本场随机码/ | 观看页，含相对路径 status、analysis、topdown.jpg、events、whep 和 HLS 资源 |
 
 对局域网开放 TCP 8080 和 WebRTC ICE 的 UDP/TCP 8189。用本目录 mediamtx.yml 启动专用实例，RTMP 1935、HLS 8888、WHEP 8889、内部 API 9997 仅监听回环地址。禁用 RTSP、SRT 和 MoQ。不要同时运行默认开放端口的旧版 MediaMTX。观看请求先在 Web 服务校验本场随机码，过期返回 410。前端不依赖外部 CDN。
 
@@ -72,7 +83,7 @@ config.json 中 cpu_khz 仅允许 0、1804800、1651200 或 1497600。0 表示�
 - 使用单调时钟计时。视频与落点在编码前按同一帧号合成，不改推理输入。video_delay_ms 在 30 FPS 下换算为帧数，700 对应 21 帧。实际秒数随帧率变化。晚到的标记会记录偏差。SSE 用于事件和计数，重新连接时以 Last-Event-ID 续传。
 - 采集缺口指相机相邻时间戳大于 50ms。编码丢帧指送往编码队列时因队列已满而丢弃的帧。两者都不能单独表示手机端画质。
 - 启动超过 75 秒仍未就绪或运行中直播失效超过 15 秒会停止本场并显示原因。进程异常退出会立即释放场次。排障后重新开场。服务重启后不自动重开旧场。
-- 场次目录在 `~/.local/share/eagle-eye/sessions/<场次号>/`。worker.log 保存进程输出，results/online.jsonl 保存原始落点，health.json 保存最近一次心跳，summary.json 保存收场摘要。不保存相机视频。需定期检查磁盘空间。
+- 场次目录在 `~/.local/share/eagle-eye/sessions/<场次号>/`。worker.log 保存进程输出，results/online.jsonl 保存原始落点，results/analysis.jsonl 保存轨迹/球台/姿态旁路记录，results/topdown.jpg 保存最新俯视图，health.json 保存最近一次心跳，summary.json 保存收场摘要（含 analysis 分析摘要）。不保存相机视频。需定期检查磁盘空间。
 - 日志命令为 `journalctl --user -u eagle-eye -u eagle-media -n 80`。回退前先结束场次，再运行 `systemctl --user disable --now eagle-eye eagle-media`。旧版目录保留。
 
 ## 验收
