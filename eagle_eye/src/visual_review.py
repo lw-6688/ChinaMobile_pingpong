@@ -122,6 +122,39 @@ class VisualReview:
                 return next((p for p in candidates if p.frame_id == target), None)
         return None
 
+    @staticmethod
+    def _extract_pose(solution, index, image, video):
+        review = getattr(solution, "review", None)
+        if review is None:
+            return None
+        if hasattr(solution, "_pose_at"):
+            view = copy(solution)
+            view.occlusion_frames = {index: image}
+            view.occlusion_recent = {}
+            return view._pose_at(index, {}, video)
+        height, width = image.shape[:2]
+        review.input.fill(114)
+        review.input[0, :, :height, :width] = image[..., ::-1].transpose(2, 0, 1)
+        boxes, poses = review.session.run(None, {review.input_name: review.input})
+        people = poses[0, boxes[0, :, 4] >= .45].copy()
+        people[..., :2] *= (video.width / width, video.height / height)
+        return people
+
+    def sample_pose(self, solution, index, rgb, callback):
+        """Run one pose sample on the review worker thread, serialized with checks."""
+        if getattr(solution, "review", None) is None:
+            return False
+
+        def job():
+            try:
+                people = self._extract_pose(solution, index, resize_pose_view(rgb), self.video)
+                callback(people)
+            except Exception as exc:
+                callback(None, exc)
+
+        self.pool.submit(job)
+        return True
+
     def submit(self, solution, stream, target, result, arrivals):
         future = None
         points = {f: np.array([x, y]) for f, x, y, c in solution.trajectory if c >= .75}

@@ -36,8 +36,10 @@ class StreamTap:
         self.delay = ceil(overlay_ms * fps / 1000)
         self.frames = Queue(maxsize=queue_size + self.delay)
         self.landings = deque()
+        self.track_points = deque()
+        self.trail_frames = max(4, round(self.fps * 0.8))
         self.stopping = Event()
-        self.counts = {"offered": 0, "written": 0, "dropped": 0}
+        self.counts = {"offered": 0, "written": 0, "dropped": 0, "tracked": 0}
         if self.delay:
             self.counts.update(markers=0, late=0, max_late_frames=0)
         self.error = None
@@ -74,7 +76,24 @@ class StreamTap:
         if self.delay:
             self.landings.append((index, round(x), round(y)))
 
-    def _overlay(self, index, frame, active):
+    def track(self, index, x, y, confidence=1.0):
+        if self.delay and confidence >= 0.6:
+            self.track_points.append((index, round(x), round(y)))
+            self.counts["tracked"] += 1
+            while len(self.track_points) > 512:
+                self.track_points.popleft()
+
+    def _overlay(self, index, frame, active, trail):
+        future = deque()
+        for _ in range(len(self.track_points)):
+            target, x, y = self.track_points.popleft()
+            if target > index:
+                future.append((target, x, y))
+            else:
+                trail.append((target, x, y))
+        self.track_points.extend(future)
+        trail[:] = [point for point in trail
+                    if index - self.trail_frames <= point[0] <= index]
         for _ in range(len(self.landings)):
             target, x, y = self.landings.popleft()
             if target > index:
@@ -86,15 +105,35 @@ class StreamTap:
             self.counts["max_late_frames"] = max(age, self.counts["max_late_frames"])
             active.append((target, x, y))
         painted = False
+
+        def copy_once():
+            nonlocal frame, painted
+            if not painted:
+                frame = frame.copy()  # never draw on the detector's input
+                painted = True
+            return frame
+
+        points = sorted(trail, key=lambda point: point[0])
+        if points and index - points[-1][0] <= 5:
+            copy_once()
+            for first, second in zip(points, points[1:]):
+                if second[0] - first[0] > 5:
+                    continue
+                age = index - first[0]
+                fade = max(0.0, 1.0 - age / self.trail_frames)
+                color = (int(35 + 25 * fade), int(95 + 140 * fade), int(85 + 155 * fade))
+                cv2.line(frame, (first[1], first[2]), (second[1], second[2]), color,
+                         2 if fade < 0.5 else 3, cv2.LINE_AA)
+            x, y = points[-1][1], points[-1][2]
+            cv2.circle(frame, (x, y), 8, (25, 55, 40), -1, cv2.LINE_AA)
+            cv2.circle(frame, (x, y), 5, (70, 245, 165), -1, cv2.LINE_AA)
         remaining = []
         for target, x, y in active:
             age = index - target
             if age >= self.fps:
                 continue
             remaining.append((target, x, y))
-            if not painted:
-                frame = frame.copy()  # never draw on the detector's input
-                painted = True
+            copy_once()
             radius = 14 + min(20, age * 2)
             cv2.circle(frame, (x, y), radius, (22, 30, 36), 7, cv2.LINE_AA)
             cv2.circle(frame, (x, y), radius, (28, 230, 255), 4, cv2.LINE_AA)
@@ -118,7 +157,7 @@ class StreamTap:
     def _run(self):
         self._pin()
         writer = None
-        delayed, active = deque(), []
+        delayed, active, trail = deque(), [], []
         try:
             while True:
                 if self.stopping.is_set() and self.frames.empty():
@@ -136,7 +175,7 @@ class StreamTap:
                             continue
                         index, frame = delayed.popleft()
                 if self.delay:
-                    frame = self._overlay(index, frame, active)
+                    frame = self._overlay(index, frame, active, trail)
                 if writer is None:
                     height, width = frame.shape[:2]
                     try:

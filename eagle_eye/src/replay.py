@@ -263,7 +263,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                   ball_size, transform, source_video=None, online=None, online_path=None, adaptive_delay=False,
                   read_depth=None, camera_buffers=2, visual_review=False, inject=False, repeats=1,
                   refresh_surface=False, stream_url=None, stream_bitrate=2_500_000,
-                  stream_height=None):
+                  stream_height=None, analysis=False, analysis_pose_every=15,
+                  analysis_topdown_every=4):
     """Overlap ordered frame I/O, detection and CPU postprocessing."""
     live = camera_index is not None
     width, height = size
@@ -295,6 +296,38 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
     if online:
         from online_landings import OnlineLandings, process_online_frame
         stream = OnlineLandings(video, adaptive_delay)
+    analysis_tap = None
+    if analysis and online:
+        from analysis_tap import AnalysisTap
+
+        def pose_sampler(index, rgb, callback):
+            if stream.visual is None:
+                return False
+            return stream.visual.sample_pose(solution, index, rgb, callback)
+
+        analysis_tap = AnalysisTap(online_path.parent, video, angle=angle,
+                                   pose_every=analysis_pose_every,
+                                   topdown_every=analysis_topdown_every,
+                                   pose_sampler=pose_sampler)
+    last_track_seen = -1
+
+    def emit_track(points):
+        nonlocal last_track_seen
+        if tap is None and analysis_tap is None:
+            return
+        seen = last_track_seen
+        fresh = []
+        for frame_id, x, y, confidence in points:
+            if frame_id > seen:
+                seen = frame_id
+            if frame_id > last_track_seen and confidence >= 0.6:
+                fresh.append((frame_id, x, y, confidence))
+        last_track_seen = max(last_track_seen, seen)
+        for frame_id, x, y, confidence in sorted(fresh):
+            if tap is not None:
+                tap.track(frame_id, x, y, confidence)
+            if analysis_tap is not None:
+                analysis_tap.track(frame_id, x, y, confidence)
 
     def read(index):
         nonlocal transform, profile
@@ -417,6 +450,9 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                     else:
                         events.extend(solution.process_frame(rgb, metadata))
                     if online:
+                        emit_track(solution.trajectory)
+                        if analysis_tap is not None:
+                            analysis_tap.frame(index, rgb, solution)
                         if stream.visual:
                             stream.visual.remember(index, rgb)
                         decide(index - stream.delay, index)
@@ -438,6 +474,7 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                     if track is not None:
                         log_point(d)
                     solution.trajectory.append((d["frame_id"], d["x"], d["y"], d["conf"]))
+                emit_track(solution.trajectory)
                 for target in range(max(0, frame_count - stream.delay), frame_count - 2):
                     decide(target, frame_count - 1, tail=True)
                 if stream.visual:
@@ -448,6 +485,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         finished = perf_counter()
     finally:
         detector.detect = detect
+        if analysis_tap is not None:
+            analysis_tap.close()
         if tap is not None:
             tap.close()
         decoder.release()
@@ -485,6 +524,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                                                max_ms=float(max(values)), p99_ms=float(np.quantile(values, .99)))
     if tap is not None:
         stats["stream"] = tap.stats()
+    if analysis_tap is not None:
+        stats["analysis"] = analysis_tap.stats()
     if online:
         stats["online_events"] = online_count
         if stream.visual:
@@ -545,6 +586,12 @@ def main():
                         help="H.264 bitrate for the stream tap")
     parser.add_argument("--stream-size", choices=("1080p", "720p", "540p"), default="720p",
                         help="downscale the stream on the GPU; inference keeps its own frames")
+    parser.add_argument("--analysis", action="store_true",
+                        help="write trajectory, table, pose sidecars and a top-down table view")
+    parser.add_argument("--analysis-pose-every", type=int, default=15,
+                        help="sample one pose frame every N processed frames")
+    parser.add_argument("--analysis-topdown-every", type=int, default=4,
+                        help="refresh the rectified top-down frame every N processed frames")
     parser.add_argument("--pose-threads", type=int, choices=range(1, 9),
                         help="set the CPU pose pool size and disable worker spinning")
     parser.add_argument("--output", type=Path, required=True)
@@ -594,6 +641,10 @@ def main():
         parser.error("stream-rtmp does not support camera-raw")
     if args.queue_depth is not None and not args.variant.endswith("three-stage"):
         parser.error("queue-depth requires a three-stage variant")
+    if args.analysis and not args.online:
+        parser.error("analysis requires online mode")
+    if args.analysis_pose_every < 1 or args.analysis_topdown_every < 1:
+        parser.error("analysis intervals must be positive")
     if args.prepare_ahead and not args.variant.endswith("three-stage"):
         parser.error("prepare-ahead requires a three-stage variant")
     if args.input_transform == "auto" and not (args.prepare_ahead and args.ball_input == "512x288"):
@@ -666,7 +717,10 @@ def main():
                                  inject=args.inject_rally, repeats=args.rally_repeats,
                                  refresh_surface=args.refresh_surface,
                                  stream_url=args.stream_rtmp, stream_bitrate=args.stream_bitrate,
-                                 stream_height=int(args.stream_size.rstrip("p")))
+                                 stream_height=int(args.stream_size.rstrip("p")),
+                                 analysis=args.analysis,
+                                 analysis_pose_every=args.analysis_pose_every,
+                                 analysis_topdown_every=args.analysis_topdown_every)
 
         if args.manifest is None:
             runner.run_clip = replay_pipeline
@@ -699,6 +753,7 @@ def main():
         context.info["visual_review"] = args.visual_review
         context.info["refresh_surface"] = args.refresh_surface
         context.info["stream_rtmp"] = bool(args.stream_rtmp)
+        context.info["analysis"] = args.analysis
         context.info["read_depth"] = args.read_depth or args.queue_depth
         if args.camera_index is not None:
             context.info["camera_buffers"] = args.camera_buffers
