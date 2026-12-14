@@ -4,13 +4,13 @@ import sys
 import threading
 import time
 import unittest
-from urllib.request import urlopen, Request
+from urllib.request import build_opener, HTTPCookieProcessor, Request, ProxyHandler
 from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "eagle_eye/src"), str(ROOT / "eagle_eye/service")]
 
-from server import EventFeed, SessionManager, Service, load_config
+from server import EventFeed, SessionManager, Service, load_config, set_password
 
 
 class FakeProc:
@@ -24,10 +24,15 @@ class FakeProc:
     def terminate(self):
         self.done.set()
 
+    returncode = 1
+
+    def poll(self):
+        return self.returncode if self.done.is_set() else None
+
 
 def make_config(tmp):
     config = load_config(None)
-    config.update({"session_root": str(tmp), "privileged": False})
+    config.update({"session_root": str(Path(tmp) / "sessions"), "deadline_poll": 0.02})
     return config
 
 
@@ -41,6 +46,25 @@ def wait_until(predicate, timeout=3.0):
 
 
 class EventFeedTests(unittest.TestCase):
+    def test_split_line_followed_by_complete_record(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "feed"
+            feed = EventFeed()
+            feed.close()
+            feed.set_path(path)
+            rows = [json.dumps(dict(frame_id=i, x=34, y=15)).encode() for i in (10, 11)]
+            with feed.condition:
+                path.write_bytes(rows[0][:20])
+                feed._parse()
+                path.write_bytes(b"\n".join([rows[0], b"", b"?", b"null", rows[1], rows[1], b""]))
+                feed._parse()
+                feed._parse()
+                self.assertEqual([e["frame_id"] for e in feed.events], [10, 11])
+                self.assertEqual(feed.position, path.stat().st_size)
+                self.assertEqual(feed.errors, 2)
+                self.assertEqual(feed.since(1)[0]["total"], 2)
+
     def test_tail_tracks_partial_lines(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
@@ -84,6 +108,61 @@ class EventFeedTests(unittest.TestCase):
 
 
 class SessionTests(unittest.TestCase):
+    def test_extensions_crash_recovery_and_stale_controls(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            feed = EventFeed()
+            manager = SessionManager(make_config(tmp), feed, runner=lambda m: FakeProc())
+            try:
+                ok, first = manager.start(30)
+                self.assertTrue(ok)
+                proc, expiry, token = manager.proc, manager.ends_at, manager.token
+                for invalid in (True, 0, 1.5, -3, "20", 151):
+                    self.assertFalse(manager.extend(invalid, first)[0])
+                self.assertTrue(manager.extend(150, first)[0])
+                self.assertIs(proc, manager.proc)
+                self.assertEqual(expiry + 9000, manager.ends_at)
+                self.assertTrue(manager.allowed(token))
+                proc.terminate()
+                self.assertTrue(wait_until(lambda: manager.state == "idle"))
+                self.assertTrue(manager.error)
+                self.assertTrue(manager.start(15)[0])
+                self.assertFalse(manager.allowed(token))
+                self.assertNotEqual(manager.session_id, first)
+                self.assertFalse(manager.stop(first)[0])
+                self.assertFalse(manager.extend(10, first)[0])
+                self.assertFalse(manager.error)
+            finally:
+                manager.close()
+                feed.close()
+
+    def test_waits_for_live_media_and_times_out_on_stall(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp, patch("sessions.media_ready", return_value=False) as ready:
+            feed = EventFeed()
+            manager = SessionManager(make_config(tmp), feed, runner=lambda m: FakeProc())
+            manager.require_media = True
+            try:
+                manager.start(15)
+                self.assertIsNone(manager.ends_at)
+                self.assertIsNone(manager.status()["watch_path"])
+                (manager.session_dir / "health.json").write_text(
+                    json.dumps({"processed": 5, "stream": {"written": 2}}))
+                manager._check()
+                self.assertEqual(manager.state, "starting")
+                ready.return_value = True
+                manager._check()
+                self.assertEqual(manager.state, "running")
+                ready.return_value = False
+                manager.last_live -= 100
+                manager._check()
+                self.assertTrue(wait_until(lambda: manager.state == "idle"))
+                self.assertTrue(manager.error)
+            finally:
+                manager.close()
+                feed.close()
+
     def test_start_status_stop(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
@@ -101,8 +180,8 @@ class SessionTests(unittest.TestCase):
                 self.assertTrue(ok, message)
                 self.assertEqual(manager.state, "running")
                 self.assertEqual(manager.minutes, 1)
-                self.assertTrue((Path(tmp) / manager.session_id).exists())
-                self.assertEqual(feed.path, Path(tmp) / manager.session_id / "results" / "online.jsonl")
+                self.assertTrue(manager.session_dir.exists())
+                self.assertEqual(feed.path, manager.session_dir / "results" / "online.jsonl")
                 status = manager.status()
                 self.assertEqual(status["state"], "running")
                 self.assertTrue(0 < status["remaining_s"] <= 60)
@@ -137,7 +216,7 @@ class SessionTests(unittest.TestCase):
                 ok, _ = manager.start(1)
                 self.assertTrue(ok)
                 with manager.lock:
-                    manager.ends_at = time.time() - 1
+                    manager.ends_at = time.monotonic() - 1
                 self.assertTrue(wait_until(lambda: manager.state == "idle", timeout=5))
                 self.assertTrue(proc.done.is_set())
             finally:
@@ -152,9 +231,14 @@ class SessionTests(unittest.TestCase):
                 manager.session_dir = Path(tmp) / "s"
                 manager.session_dir.mkdir()
                 command, env = manager._worker_command(30)
-                self.assertEqual(env["SESSION_FRAMES"], str(30 * 60 * 30))
+                self.assertGreaterEqual(int(env["SESSION_FRAMES"]), 180 * 60 * 30)
+                self.assertEqual(env["EAGLE_OVERLAY_MS"], "700")
                 self.assertEqual(env["SESSION_DIR"], str(manager.session_dir))
                 self.assertEqual(command[0], "bash")
+                manager.config.update(worker_cpus="1,3-7", read_depth=12)
+                command, env = manager._worker_command(30)
+                self.assertEqual(command[:4], ["taskset", "-c", "1,3-7", "bash"])
+                self.assertEqual(env["EAGLE_READ_DEPTH"], "12")
             finally:
                 feed.close()
 
@@ -169,7 +253,24 @@ class HttpTests(unittest.TestCase):
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             base = f"http://127.0.0.1:{server.server_address[1]}"
+            urlopen = build_opener(ProxyHandler({}), HTTPCookieProcessor()).open
+            def post(path, **data):
+                with urlopen(Request(base + "/api/" + path, data=json.dumps(data).encode(),
+                                     headers={"Content-Type": "application/json"}), timeout=5) as res:
+                    return json.load(res)
+
             try:
+                password = "test-only-password"
+                set_password(service.auth.path, password)
+                for path in ["/api/status", "/api/events", "/api/events/sse"]:
+                    with self.assertRaises(HTTPError) as caught:
+                        urlopen(base + path, timeout=3)
+                    self.assertEqual(caught.exception.code, 401)
+                with self.assertRaises(HTTPError):
+                    post("session/start", minutes=15)
+                with self.assertRaises(HTTPError):
+                    post("login", password="bad")
+                self.assertTrue(post("login", password=password)["ok"])
                 with urlopen(base + "/api/status", timeout=5) as res:
                     self.assertEqual(res.status, 200)
                     payload = json.loads(res.read())
@@ -188,10 +289,36 @@ class HttpTests(unittest.TestCase):
                     self.assertEqual(json.loads(res.read())["ok"], True)
                 with urlopen(base + "/api/events?since=0", timeout=5) as res:
                     self.assertEqual(json.loads(res.read())["events"], [])
-                request = Request(base + "/api/session/stop",
-                                  data=b"{}", headers={"Content-Type": "application/json"})
-                with urlopen(request, timeout=5) as res:
-                    self.assertEqual(json.loads(res.read())["ok"], True)
+                info = service.manager.status()
+                sid = info["session_id"]
+                watch = base + info["watch_path"]
+                with urlopen(watch + "status") as res:
+                    self.assertNotIn("watch_path", json.load(res))
+                feed = service.feed
+                feed.path.parent.mkdir(parents=True)
+                feed.path.write_bytes(b'{"frame_id":1,"x":10,"y":20}\n')
+                self.assertTrue(wait_until(lambda: len(feed.events) == 1))
+                with urlopen(watch + "events", timeout=3) as stream:
+                    with feed.path.open("ab") as output:
+                        output.write(b'{"frame_id":2,"x":11,"y":22}\n')
+                    self.assertEqual(stream.readline(), b"id: 2\n")
+                    self.assertEqual(json.loads(stream.readline()[6:])["total"], 2)
+                reconnect = Request(watch + "events", headers={"Last-Event-ID": "1"})
+                with urlopen(reconnect, timeout=3) as stream:
+                    self.assertEqual(stream.readline(), b"id: 2\n")
+                self.assertTrue(post("session/extend", session_id=sid, minutes=15)["ok"])
+                self.assertEqual(service.manager.minutes, 16)
+                self.assertTrue(post("session/stop", session_id=sid)["ok"])
+                post("session/start", minutes=1)
+                with self.assertRaises(HTTPError):
+                    post("session/stop", session_id=sid)
+                for path in ["status", "events", "index.m3u8"]:
+                    with self.assertRaises(HTTPError) as caught:
+                        urlopen(watch + path, timeout=3)
+                    self.assertEqual(caught.exception.code, 410)
+                post("logout")
+                with self.assertRaises(HTTPError):
+                    post("session/stop", session_id=service.manager.session_id)
             finally:
                 service.manager.stop()
                 service.feed.close()

@@ -1,448 +1,299 @@
-"""Local service layer: sessions, event feed and viewer pages. Stdlib only."""
-
+"""LAN venue service. Public clients never contact MediaMTX control ports directly."""
 import argparse
+from collections import deque
+import getpass
+import hashlib
+from http.client import HTTPConnection, HTTPException
+from http.cookies import SimpleCookie, CookieError
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
-import shutil
+from pathlib import Path
+import re
+import secrets
 import signal
-import subprocess
 import threading
 import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
-DEFAULTS = {
-    "host": "0.0.0.0",
-    "port": 8080,
-    "session_root": "/var/lib/eagle-eye/sessions",
-    "default_minutes": 30,
-    "max_minutes": 180,
-    "video_delay_ms": 700,
-    "webrtc_port": 8889,
-    "hls_port": 8888,
-    "stream_path": "eagle",
-    "privileged": True,
-    "irq_cpu": 2,
-    "grace_seconds": 30,
-    "deadline_poll": 2.0,
-    "stream": {"size": "540p", "bitrate": 1500000},
-    "worker_env": {},
-}
+from sessions import EventFeed, SessionManager
+
+HERE = Path(__file__).resolve().parent
+DEFAULTS = dict(host="0.0.0.0", port=8080, session_root="~/.local/share/eagle-eye/sessions",
+                default_minutes=30, max_minutes=180, video_delay_ms=700, webrtc_port=8889,
+                hls_port=8888, media_api_port=9997, stream_path="eagle", deadline_poll=0.25,
+                startup_timeout=75, stall_timeout=15, stream=dict(size="540p", bitrate=1500000),
+                worker_env={})
 
 
 def load_config(path=None):
-    config = dict(DEFAULTS)
-    config["stream"] = dict(DEFAULTS["stream"])
-    config["worker_env"] = dict(DEFAULTS["worker_env"])
+    config = json.loads(json.dumps(DEFAULTS))
     if path:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-        config.update(data)
+        config.update(json.loads(Path(path).read_text(encoding="utf-8")))
+    config["session_root"] = str(Path(config["session_root"]).expanduser().resolve())
+    if not 100 <= config["video_delay_ms"] <= 1500 or not re.fullmatch("[a-zA-Z0-9_-]+", config["stream_path"]):
+        raise ValueError("Invalid overlay buffer or stream path")
+    if config.get("cpu_khz", 0) not in (0, 1497600, 1651200, 1804800):
+        raise ValueError("Invalid CPU preset")
+    depth = config.get("read_depth", 8)
+    if type(depth) is not int or not 1 <= depth <= 16:
+        raise ValueError("Invalid read_depth")
+    if config.get("worker_cpus") and not re.fullmatch(r"[0-7](?:[,-][0-7])*", config["worker_cpus"]):
+        raise ValueError("Invalid Jetson CPU list")
     return config
 
 
-class EventFeed:
-    """Incrementally parse a session's online.jsonl and fan out new events."""
-
-    def __init__(self, poll=0.15):
-        self.condition = threading.Condition()
-        self.path = None
-        self.position = 0
-        self.buffer = b""
-        self.events = []
-        self.next_seq = 1
-        self.poll = poll
-        self.stopping = threading.Event()
-        self.thread = threading.Thread(target=self._run, name="event-feed", daemon=True)
-        self.thread.start()
-
-    def set_path(self, path):
-        with self.condition:
-            self.path = Path(path) if path is not None else None
-            self.position = 0
-            self.buffer = b""
-            self.events = []
-            self.condition.notify_all()
-
-    def _parse(self):
-        if self.path is None:
-            return
-        try:
-            size = self.path.stat().st_size
-        except FileNotFoundError:
-            return
-        if size < self.position:
-            self.position = 0
-            self.buffer = b""
-        if size == self.position:
-            return
-        with self.path.open("rb") as handle:
-            handle.seek(self.position)
-            chunk = handle.read()
-        data = self.buffer + chunk
-        lines = data.split(b"\n")
-        self.buffer = lines.pop()
-        for line in lines:
-            if not line.strip():
-                continue
-            try:
-                event = json.loads(line.decode("utf-8"))
-            except ValueError:
-                continue
-            self.position += len(line) + 1
-            event["seq"] = self.next_seq
-            self.next_seq += 1
-            event["ts"] = time.time()
-            self.events.append(event)
-
-    def _run(self):
-        while not self.stopping.is_set():
-            with self.condition:
-                self._parse()
-                if self.events:
-                    self.condition.notify_all()
-            self.stopping.wait(self.poll)
-
-    def since(self, seq):
-        with self.condition:
-            return [event for event in self.events if event["seq"] > seq]
-
-    def wait(self, seq, timeout=10.0):
-        deadline = time.monotonic() + timeout
-        with self.condition:
-            while not self.stopping.is_set():
-                fresh = [event for event in self.events if event["seq"] > seq]
-                if fresh:
-                    return fresh
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    return []
-                self.condition.wait(remaining)
-        return []
-
-    def close(self):
-        self.stopping.set()
-        with self.condition:
-            self.condition.notify_all()
+def digest(password, salt):
+    return hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), 600000).hex()
 
 
-class SessionManager:
-    """Owns the worker process and the privileged tuning around it."""
+def set_password(path, password):
+    if len(password) < 12 or len(password) > 128:
+        raise ValueError("密码长度应为 12–128 位")
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    salt = secrets.token_hex(16)
+    temp = path.with_suffix("." + secrets.token_hex(6))
+    with os.fdopen(os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
+        json.dump(dict(salt=salt, key=digest(password, salt)), f)
+    temp.replace(path)
 
-    def __init__(self, config, feed, runner=None):
-        self.config = config
-        self.feed = feed
-        self.runner = runner or self._spawn
+
+class Auth:
+    def __init__(self, path):
+        self.path = path
         self.lock = threading.Lock()
-        self.state = "idle"
-        self.session_id = None
-        self.session_dir = None
-        self.started_at = None
-        self.ends_at = None
-        self.minutes = None
-        self.proc = None
-        self.monitor = None
-        self.deadline = None
-        self.saved_mode = None
-        self.irq_path = None
-        self.irq_before = None
-        self.clocks = None
+        self.tokens = {}
+        self.attempts = deque()
 
-    def _privileged(self):
-        return (self.config.get("privileged") and os.name == "posix"
-                and hasattr(os, "geteuid") and os.geteuid() == 0)
-
-    def _run(self, command):
-        return subprocess.run(command, capture_output=True, text=True, timeout=30)
-
-    def prepare_system(self):
-        if not self._privileged():
-            return
-        try:
-            mode = self._run(["nvpmodel", "-q"]).stdout.strip().splitlines()
-            self.saved_mode = int(mode[-1].strip()) if mode else None
-            self.clocks = str(Path(self.session_dir) / "clocks")
-            self._run(["jetson_clocks", "--store", self.clocks])
-            self._run(["jetson_clocks"])
-            self._run(["nvpmodel", "-m", "0"])
-
-            irq = None
-            for line in Path("/proc/interrupts").read_text().splitlines():
-                if line.rstrip().endswith("xhci-hcd:usb1"):
-                    irq = line.split(":")[0].strip()
-                    break
-            if irq:
-                self.irq_path = Path("/proc/irq") / irq / "smp_affinity_list"
-                self.irq_before = self.irq_path.read_text().strip()
-                self.irq_path.write_text(str(self.config["irq_cpu"]))
-        except Exception as exc:  # keep the session usable even if tuning fails
-            print(f"prepare_system: {exc}", flush=True)
-
-    def restore_system(self):
-        if not self._privileged():
-            return
-        if self.irq_path is not None and self.irq_before is not None:
-            try:
-                self.irq_path.write_text(self.irq_before)
-            except Exception as exc:
-                print(f"restore irq: {exc}", flush=True)
-        self.irq_path = None
-        self.irq_before = None
-        if self.clocks and Path(self.clocks).exists():
-            try:
-                self._run(["jetson_clocks", "--restore", self.clocks])
-            except Exception as exc:
-                print(f"restore clocks: {exc}", flush=True)
-        if self.saved_mode is not None:
-            try:
-                self._run(["nvpmodel", "-m", str(self.saved_mode)])
-            except Exception as exc:
-                print(f"restore mode: {exc}", flush=True)
-        self.saved_mode = None
-        self.clocks = None
-
-    def _worker_command(self, minutes):
-        script = Path(__file__).resolve().parent / "session.sh"
-        frames = int(minutes) * 60 * 30
-        env = dict(os.environ)
-        env.update(self.config.get("worker_env") or {})
-        env["SESSION_DIR"] = str(self.session_dir)
-        env["SESSION_MINUTES"] = str(minutes)
-        env["SESSION_FRAMES"] = str(frames)
-        for key in ("size", "bitrate"):
-            if key in self.config["stream"]:
-                env[f"STREAM_{key.upper()}"] = str(self.config["stream"][key])
-        return ["bash", str(script)], env
-
-    def _spawn(self, minutes):
-        command, env = self._worker_command(minutes)
-        log = Path(self.session_dir) / "worker.log"
-        return subprocess.Popen(command, env=env, stdout=log.open("ab"),
-                                stderr=subprocess.STDOUT, start_new_session=True)
-
-    def _finish(self):
+    def login(self, address, password):
         with self.lock:
-            self.proc = None
-        self.restore_system()
-        with self.lock:
-            self.state = "idle"
-            self.ends_at = None
+            now = time.monotonic()
+            while self.attempts and self.attempts[0][0] < now - 60:
+                self.attempts.popleft()
+            if len(self.attempts) >= 40 or sum(a == address for _, a in self.attempts) >= 6:
+                return 429, ""
+            self.attempts.append((now, address))
+            saved = json.loads(self.path.read_text())
+            if not isinstance(password, str) or len(password) > 128 or not secrets.compare_digest(
+                    digest(password, saved["salt"]), saved["key"]):
+                return 401, ""
+            self.attempts.pop()
+            self.tokens = {k: t for k, t in self.tokens.items() if t > now}
+            token = secrets.token_urlsafe(32)
+            self.tokens[token] = now + 8 * 3600
+            return 200, token
 
-    def _watch(self, proc):
-        proc.wait()
-        self._finish()
-
-    def _watch_deadline(self, session_id):
-        grace = float(self.config.get("grace_seconds", 30))
-        poll = float(self.config.get("deadline_poll", 2.0))
-        while True:
-            with self.lock:
-                if self.state != "running" or self.session_id != session_id:
-                    return
-                expired = self.ends_at is not None and time.time() > self.ends_at + grace
-            if expired:
-                self.stop()
-                return
-            time.sleep(poll)
-
-    def start(self, minutes):
-        try:
-            minutes = int(minutes)
-        except (TypeError, ValueError):
-            return False, "minutes must be an integer"
-        if not 1 <= minutes <= self.config["max_minutes"]:
-            return False, f"minutes must be 1..{self.config['max_minutes']}"
+    def valid(self, token):
         with self.lock:
-            if self.state != "idle":
-                return False, f"session is {self.state}"
-            self.state = "starting"
-            self.minutes = minutes
-            self.session_id = time.strftime("%Y%m%d-%H%M%S")
-            self.session_dir = Path(self.config["session_root"]) / self.session_id
-            self.session_dir.mkdir(parents=True, exist_ok=True)
-            self.started_at = time.time()
-            self.ends_at = self.started_at + minutes * 60
-        self.prepare_system()
-        self.feed.set_path(self.session_dir / "results" / "online.jsonl")
-        try:
-            proc = self.runner(minutes)
-        except Exception as exc:
-            self._finish()
-            return False, f"cannot start worker: {exc}"
-        with self.lock:
-            self.proc = proc
-            self.state = "running"
-            self.monitor = threading.Thread(target=self._watch, args=(proc,),
-                                            name="session-monitor", daemon=True)
-            self.monitor.start()
-            self.deadline = threading.Thread(target=self._watch_deadline, args=(self.session_id,),
-                                             name="session-deadline", daemon=True)
-            self.deadline.start()
-        return True, self.session_id
-
-    def stop(self):
-        with self.lock:
-            if self.state != "running" or self.proc is None:
-                return False, "no running session"
-            self.state = "stopping"
-            proc = self.proc
-        try:
-            proc.terminate()
-            proc.wait(timeout=8)
-        except Exception:
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except Exception:
-                pass
-        self._finish()
-        return True, "stopped"
-
-    def status(self):
-        with self.lock:
-            remaining = max(0, int(self.ends_at - time.time())) if self.ends_at else 0
-            return {
-                "state": self.state,
-                "session_id": self.session_id,
-                "minutes": self.minutes,
-                "remaining_s": remaining,
-                "events": len(self.feed.events),
-                "video_delay_ms": self.config["video_delay_ms"],
-                "webrtc_port": self.config["webrtc_port"],
-                "hls_port": self.config["hls_port"],
-                "stream_path": self.config["stream_path"],
-            }
+            return self.tokens.get(token, 0) > time.monotonic()
 
 
 class Service:
     def __init__(self, config, runner=None):
         self.config = config
+        self.auth = Auth(Path(config["session_root"]).parent / "admin.json")
         self.feed = EventFeed()
         self.manager = SessionManager(config, self.feed, runner=runner)
-        self.static = Path(__file__).resolve().parent / "static"
 
     def handler(self):
-        service = self
+        service, manager, config = self, self.manager, self.config
+        files = {"/admin": "admin.html", "/": "view.html", "/view": "view.html",
+                 "/app.css": "app.css", "/admin.js": "admin.js", "/view.js": "view.js",
+                 "/qr.js": "lib/qrcode.js", "/hls.js": "lib/hls.light.min.js"}
 
         class Handler(BaseHTTPRequestHandler):
-            def log_message(self, fmt, *args):
-                pass
+            timeout = 12
 
-            def _json(self, payload, status=200):
-                body = json.dumps(payload).encode("utf-8")
+            def log_message(self, *args):
+                pass  # no bearer URLs in access logs
+
+            def end_headers(self):
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Referrer-Policy", "no-referrer")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("X-Frame-Options", "DENY")
+                self.send_header("Content-Security-Policy", "default-src 'self'; media-src 'self' blob:; "
+                                 "worker-src 'self' blob:; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'")
+                super().end_headers()
+
+            def send(self, status, data, mime="application/json", cookie=None):
+                if not isinstance(data, bytes):
+                    data = json.dumps(data).encode()
                 self.send_response(status)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Content-Type", mime)
+                if cookie:
+                    self.send_header("Set-Cookie", cookie)
+                self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
-                self.wfile.write(body)
+                self.wfile.write(data)
 
-            def _page(self, name):
-                path = service.static / name
-                if not path.exists():
-                    self._json({"error": "not found"}, 404)
-                    return
-                body = path.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
+            def fail(self, status, message):
+                self.send(status, dict(ok=False, message=message))
 
-            def _body(self):
-                length = int(self.headers.get("Content-Length") or 0)
-                return json.loads(self.rfile.read(length) or b"{}")
+            def static(self, name):
+                mime = {"js": "application/javascript", "css": "text/css", "html": "text/html"}
+                self.send(200, (HERE / "static" / name).read_bytes(), mime[name.split(".")[-1]] + "; charset=utf-8")
+
+            def cookie(self):
+                try:
+                    jar = SimpleCookie(self.headers.get("Cookie", ""))
+                    return jar["eagle_admin"].value if "eagle_admin" in jar else ""
+                except CookieError:
+                    return ""
 
             def do_GET(self):
-                path = self.path.split("?", 1)[0]
-                if path in ("/", "/view"):
-                    self._page("view.html")
-                elif path == "/admin":
-                    self._page("admin.html")
-                elif path == "/api/status":
-                    self._json(service.manager.status())
-                elif path == "/api/events":
-                    query = self.path.split("?", 1)[1] if "?" in self.path else ""
-                    seq = 0
-                    for part in query.split("&"):
-                        if part.startswith("since="):
-                            try:
-                                seq = int(part.split("=", 1)[1])
-                            except ValueError:
-                                pass
-                    self._json({"events": service.feed.since(seq)})
-                elif path == "/api/events/sse":
-                    self._sse()
-                else:
-                    self._json({"error": "not found"}, 404)
-
-            def _sse(self):
-                self.send_response(200)
-                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
-                self.send_header("Cache-Control", "no-cache")
-                self.end_headers()
-                try:
-                    seq = int(self.headers.get("Last-Event-ID") or 0)
-                except ValueError:
-                    seq = 0
-                try:
-                    while True:
-                        events = service.feed.wait(seq, timeout=10)
-                        if not events:
-                            self.wfile.write(b": ping\n\n")
-                            self.wfile.flush()
-                            continue
-                        for event in events:
-                            self.wfile.write(f"id: {event['seq']}\ndata: {json.dumps(event)}\n\n"
-                                             .encode("utf-8"))
-                            seq = event["seq"]
-                        self.wfile.flush()
-                except (BrokenPipeError, ConnectionResetError, OSError):
-                    return
+                self.dispatch(False)
 
             def do_POST(self):
-                path = self.path.split("?", 1)[0]
+                self.dispatch(True)
+
+            def dispatch(self, post):
                 try:
-                    payload = self._body()
-                except ValueError:
-                    self._json({"error": "invalid json"}, 400)
-                    return
-                if path == "/api/session/start":
-                    ok, message = service.manager.start(payload.get("minutes",
-                                                                    service.config["default_minutes"]))
-                    self._json({"ok": ok, "message": message}, 200 if ok else 409)
-                elif path == "/api/session/stop":
-                    ok, message = service.manager.stop()
-                    self._json({"ok": ok, "message": message}, 200 if ok else 409)
-                else:
-                    self._json({"error": "not found"}, 404)
+                    self.route(post)
+                except (BrokenPipeError, ConnectionResetError, TimeoutError):
+                    pass
+                except (ValueError, OverflowError):
+                    self.fail(400, "请求格式错误")
+
+            def route(self, post):
+                url = urlsplit(self.path)
+                path, query = url.path, parse_qs(url.query)
+                if not post and path in files:
+                    return self.static(files[path])
+                body = b""
+                if post:
+                    origin = self.headers.get("Origin")
+                    if origin and origin != "http://" + self.headers.get("Host", ""):
+                        return self.fail(403, "不允许跨站操作")
+                    size = int(self.headers.get("Content-Length", "0"))
+                    if size < 0 or size > 65536 or "Transfer-Encoding" in self.headers:
+                        return self.fail(413, "请求过大")
+                    body = self.rfile.read(size)
+                viewer = re.fullmatch(r"/v/([A-Za-z0-9_-]{32})/(.*)", path)
+                if viewer:
+                    token, resource = viewer.groups()
+                    if not post and not resource:
+                        return self.static("view.html")
+                    with manager.lock:
+                        if not manager.allowed(token):
+                            return self.fail(410, "本场已结束或观看码已失效")
+                        media_path = manager.media_path
+                        if not post and resource == "status":
+                            vid = query.get("viewer", [""])[0]
+                            snapshot = manager.status(vid if re.fullmatch("[a-z0-9]{12,32}", vid) else "")
+                    if not post and resource == "status":
+                        return self.send(200, snapshot)
+                    if not post and resource == "events":
+                        return self.sse(lambda: manager.allowed(token))
+                    if post and resource == "whep" and self.headers.get_content_type() == "application/sdp":
+                        return self.proxy(media_path, "whep", body)
+                    if not post and re.fullmatch(r"[a-zA-Z0-9_-]+\.(?:m3u8|mp4|m4s|ts)", resource):
+                        session = query.get("session", [""])[0]
+                        if resource == "index.m3u8":
+                            resource += "?cookieCheck=1"
+                        elif re.fullmatch("[0-9a-f-]{36}", session):
+                            resource += "?session=" + session
+                        return self.proxy(media_path, resource)
+                    return self.fail(404, "资源不存在")
+                if post:
+                    if self.headers.get_content_type() != "application/json":
+                        return self.fail(415, "需要 JSON")
+                    data = json.loads(body)
+                    if not isinstance(data, dict):
+                        return self.fail(400, "需要 JSON 对象")
+                    if path == "/api/login":
+                        status, token = service.auth.login(self.client_address[0], data.get("password"))
+                        if status != 200:
+                            return self.fail(status, "请稍后重试" if status == 429 else "密码错误")
+                        return self.send(200, {"ok": True}, cookie="eagle_admin=" + token +
+                                         "; Max-Age=28800; HttpOnly; SameSite=Strict; Path=/api")
+                admin = self.cookie()
+                if not service.auth.valid(admin):
+                    return self.fail(401, "请登录管理台")
+                if not post:
+                    if path == "/api/status":
+                        return self.send(200, manager.status())
+                    if path == "/api/events":
+                        return self.send(200, {"events": service.feed.since(int(query.get("since", ["0"])[0]))})
+                    if path == "/api/events/sse":
+                        return self.sse(lambda: service.auth.valid(admin))
+                elif path == "/api/logout":
+                    with service.auth.lock:
+                        service.auth.tokens.pop(admin, None)
+                    return self.send(200, {"ok": True}, cookie="eagle_admin=; Max-Age=0; Path=/api; HttpOnly; SameSite=Strict")
+                elif path.startswith("/api/session/"):
+                    sid = data.get("session_id")
+                    if path == "/api/session/start":
+                        ok, msg = manager.start(data.get("minutes", config["default_minutes"]))
+                    elif path == "/api/session/extend":
+                        ok, msg = manager.extend(data.get("minutes"), sid)
+                    elif path == "/api/session/stop" and isinstance(sid, str):
+                        ok, msg = manager.stop(sid)
+                    else:
+                        return self.fail(400, "请提供场次编号")
+                    return self.send(200 if ok else 409, {"ok": ok, "message": msg})
+                self.fail(404, "资源不存在")
+
+            def sse(self, allowed):
+                feed = service.feed
+                with feed.condition:
+                    seq = int(self.headers.get("Last-Event-ID") or feed.next_seq - 1)
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                while allowed() and not feed.stopping.is_set():
+                    events = feed.wait(seq)
+                    if not allowed():
+                        break
+                    if not events:
+                        self.wfile.write(b": ping\n\n")
+                    for event in events:
+                        seq = event["seq"]
+                        self.wfile.write(("id: %d\ndata: %s\n\n" % (seq, json.dumps(event))).encode())
+                    self.wfile.flush()
+
+            def proxy(self, media_path, name, body=None):
+                port = config["webrtc_port" if body is not None else "hls_port"]
+                conn = HTTPConnection("127.0.0.1", port, timeout=9)
+                try:
+                    conn.request(self.command, "/" + media_path + "/" + name, body,
+                                 {"Content-Type": "application/sdp"} if body is not None else {})
+                    response = conn.getresponse()
+                    payload = response.read(8 * 1024 * 1024)
+                    self.send(response.status, payload, response.getheader("Content-Type", "application/octet-stream"))
+                except (OSError, HTTPException):
+                    self.fail(503, "视频服务未就绪")
+                finally:
+                    conn.close()
 
         return Handler
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path,
-                        default=Path(__file__).resolve().parent / "config.json")
+    parser.add_argument("--config", type=Path, default=HERE / "config.json")
     parser.add_argument("--port", type=int)
+    parser.add_argument("--set-password", action="store_true")
     args = parser.parse_args()
-    config = load_config(args.config if args.config.exists() else None)
-    if args.port:
-        config["port"] = args.port
+    config = load_config(args.config)
+    path = Path(config["session_root"]).parent / "admin.json"
+    if args.set_password:
+        set_password(path, getpass.getpass("管理员新密码 (12–128 位) "))
+        return
+    if not path.is_file():
+        parser.error("请先运行 server.py --set-password")
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        parser.error("请使用普通板端账户启动服务")
     service = Service(config)
-    server = ThreadingHTTPServer((config["host"], config["port"]), service.handler())
-    print(f"eagle-eye service on http://{config['host']}:{config['port']}", flush=True)
-
-    def shutdown(_signum, _frame):
-        threading.Thread(target=server.shutdown, daemon=True).start()
-
-    if hasattr(signal, "SIGTERM"):
-        signal.signal(signal.SIGTERM, shutdown)
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
-    finally:
-        service.manager.stop()
-        service.feed.close()
-        server.server_close()
+    with ThreadingHTTPServer((config["host"], args.port or config["port"]), service.handler()) as server:
+        signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=server.shutdown, daemon=True).start())
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            service.manager.close()
+            service.feed.close()
 
 
 if __name__ == "__main__":

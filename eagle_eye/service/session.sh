@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One paid session: run the frozen pipeline and write events into the session dir.
+# One local session. Only the offline acceptance command supplies --inject-rally.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
@@ -19,6 +19,10 @@ if [[ -n ${STREAM_RTMP:-} && -z ${LD_PRELOAD:-} && -e /lib/aarch64-linux-gnu/lib
 fi
 
 pose_args=()
+test_args=()
+if [[ ${1:-} == --inject-rally ]]; then
+    test_args=(--inject-rally --rally-repeats "${EAGLE_REPEATS:-1}")
+fi
 if [[ -n ${POSE_DIR:-} ]]; then
     pose_args=(--pose-dir "$POSE_DIR")
 fi
@@ -28,10 +32,10 @@ exec python3 "$repo/eagle_eye/src/replay.py" three-stage \
     --pose-threads 6 --queue-depth 4 --cuda-graph --prepare-ahead \
     --ball-input 512x288 --input-transform "$INPUT_TRANSFORM" \
     --views cached --early-retry --online only --adaptive-delay \
-    --read-depth 8 --visual-review --refresh-surface \
+    --read-depth "${EAGLE_READ_DEPTH:-8}" --visual-review --refresh-surface \
     --camera-index "${CAMERA_INDEX:-4}" --size 1080p --angles "${ANGLE:-0}" \
     --camera-buffers 6 --frames "$SESSION_FRAMES" \
     --stream-rtmp "${STREAM_RTMP:-}" --stream-size "${STREAM_SIZE:-540p}" \
     --stream-bitrate "${STREAM_BITRATE:-1500000}" \
-    "${pose_args[@]}" \
+    "${pose_args[@]}" "${test_args[@]}" \
     --output "$SESSION_DIR/results" >> "$SESSION_DIR/worker.log" 2>&1
