@@ -40,6 +40,39 @@ def wait_until(predicate, timeout=2.0):
 
 
 class StreamTapTests(unittest.TestCase):
+    def test_sync_only_marks_target_and_later_encoder_frames(self):
+        seen = []
+        class Writer:
+            def isOpened(self):
+                return True
+
+            def write(self, frame):
+                seen.append(int(frame[45, 45, 2]))
+
+            def release(self):
+                pass
+
+        tap = StreamTap("rtmp://test/eagle", overlay_ms=200, fps=10,
+                        writer_factory=lambda *args: Writer())
+        try:
+            frame = np.zeros((100, 100, 3), np.uint8)
+            tap.offer(frame)
+            tap.offer(frame)
+            tap.mark(1, 45, 45)
+            tap.offer(frame)
+            tap.offer(frame)
+            self.assertTrue(wait_until(lambda: len(seen) == 2))
+            self.assertEqual(seen, [0, 255])
+            self.assertEqual(tap.stats()["late"], 0)
+            tap.mark(0, 50, 50)
+            tap.offer(frame)
+            self.assertTrue(wait_until(lambda: len(seen) == 3))
+            self.assertEqual(tap.stats()["late"], 1)
+            self.assertEqual(tap.stats()["max_late_frames"], 2)
+            self.assertFalse(frame.any())
+        finally:
+            tap.close()
+
     def test_bounded_queue_drops_instead_of_blocking(self):
         release, started = Event(), Event()
         tap = StreamTap("rtmp://test/eagle", queue_size=1,

@@ -5,6 +5,7 @@ from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing, contextmanager
 import json
+import os
 from pathlib import Path
 from queue import Empty, Full, Queue
 import sys
@@ -18,6 +19,7 @@ import numpy as np
 import onnxruntime as ort
 
 from input_transform import MODES, build_transform, select_profile
+from live_metrics import LiveMetrics
 from jetson_ball_runtime import trt_ball
 from participant import ball_detector, ball_vote_detector, exposure_recovery
 from participant.exposure_recovery import ExposureRetry
@@ -286,7 +288,10 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
     profile = None
     arrivals = deque(maxlen=64)
     online_count = 0
-    tap = StreamTap(stream_url, stream_bitrate, target_height=stream_height) if stream_url else None
+    tap = StreamTap(stream_url, stream_bitrate, target_height=stream_height,
+                    overlay_ms=int(os.environ.get("EAGLE_OVERLAY_MS", "0"))) if stream_url else None
+    heartbeat = os.environ.get("EAGLE_HEARTBEAT")
+    metrics = LiveMetrics() if live and heartbeat else None
     if online:
         from online_landings import OnlineLandings, process_online_frame
         stream = OnlineLandings(video, adaptive_delay)
@@ -301,6 +306,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
             arrivals.append((index, perf_counter()))
         if live:
             timestamps.append(decoder.get(cv2.CAP_PROP_POS_MSEC))
+            if metrics:
+                metrics.capture(timestamps[-1])
             age = perf_counter() - timestamps[-1] / 1000
             if 0 <= age < 30:
                 stages.record("capture_to_read", age)
@@ -360,6 +367,8 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
         if online == "only":
             events.append(event)
         online_count += 1
+        if tap is not None:
+            tap.mark(event.frame_id, event.x, event.y)
         elapsed_ms = (perf_counter() - read_at) * 1000
         row = {**event.to_dict(), "video_id": video_id, "kind": kind, "tail": tail,
                "frame_id": start_frame + event.frame_id, "emit_frame": start_frame + index,
@@ -412,6 +421,12 @@ def pipeline_clip(solution, video_id, angle, relative, start_frame, frame_count,
                             stream.visual.remember(index, rgb)
                         decide(index - stream.delay, index)
                 if live:
+                    now = perf_counter()
+                    payload = metrics.complete(now, index + 1) if metrics else None
+                    if payload:
+                        payload["stream"] = tap.stats() if tap else {}
+                        Path(heartbeat + ".tmp").write_text(json.dumps(payload))
+                        os.replace(heartbeat + ".tmp", heartbeat)
                     age = perf_counter() - timestamps[index] / 1000
                     if 0 <= age < 30:
                         stages.record("capture_to_processed", age)
@@ -518,7 +533,7 @@ def main():
                         help="write online.jsonl immediately, with or without offline review")
     parser.add_argument("--adaptive-delay", action="store_true", help="choose 4, 6 or 9 frames of lookahead")
     parser.add_argument("--visual-review", action="store_true", help="check ambiguous contacts using recent images")
-    parser.add_argument("--read-depth", type=int, choices=range(1, 9), help="override the decode queue depth")
+    parser.add_argument("--read-depth", type=int, choices=range(1, 17), help="override the decode queue depth")
     parser.add_argument("--queue-depth", type=int, choices=range(1, 9),
                         help="decouple the three stages with bounded queues of this depth")
     parser.add_argument("--cuda-graph", action="store_true", help="replay inference and transfers as a CUDA Graph")

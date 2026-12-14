@@ -1,6 +1,8 @@
 """Optional H.264 tap for LAN playback; drops frames instead of backpressuring."""
 
 import os
+from collections import deque
+from math import ceil
 from queue import Empty, Full, Queue
 from threading import Event, Thread
 
@@ -12,7 +14,7 @@ DEFAULT_PIPELINE = (
     "queue max-size-buffers=2 leaky=downstream ! "
     "videoconvert ! video/x-raw,format=BGRx ! "
     "nvvidconv ! video/x-raw(memory:NVMM),width={out_width},height={out_height},format=NV12 ! "
-    "nvv4l2h264enc bitrate={bitrate} iframeinterval={fps} insert-sps-pps=true "
+    "nvv4l2h264enc bitrate={bitrate} iframeinterval={fps} idrinterval={fps} insert-sps-pps=true "
     "preset-level=1 control-rate=1 ! "
     "h264parse config-interval=1 ! flvmux streamable=true ! "
     "rtmpsink location={url} sync=false"
@@ -23,15 +25,21 @@ class StreamTap:
     """Encode offered RGB frames on a bounded queue; inference never waits."""
 
     def __init__(self, url, bitrate=2_500_000, fps=30, target_height=None, queue_size=3,
-                 pipeline=None, writer_factory=None):
+                 pipeline=None, writer_factory=None, overlay_ms=0):
         self.url = url
         self.bitrate = bitrate
         self.fps = fps
         self.target_height = target_height
         self.template = pipeline or os.environ.get("STREAM_PIPELINE", DEFAULT_PIPELINE)
-        self.frames = Queue(maxsize=queue_size)
+        # Keep the delay on the encoder thread only. A missing frame never
+        # changes another frame's index, even when the queue overflows.
+        self.delay = ceil(overlay_ms * fps / 1000)
+        self.frames = Queue(maxsize=queue_size + self.delay)
+        self.landings = deque()
         self.stopping = Event()
         self.counts = {"offered": 0, "written": 0, "dropped": 0}
+        if self.delay:
+            self.counts.update(markers=0, late=0, max_late_frames=0)
         self.error = None
         self.writer_factory = writer_factory or self._open_writer
         self.thread = Thread(target=self._run, name="stream-encoder", daemon=True)
@@ -58,9 +66,41 @@ class StreamTap:
         if self.error is not None:
             return
         try:
-            self.frames.put_nowait(frame)
+            self.frames.put_nowait((self.counts["offered"] - 1, frame))
         except Full:
             self.counts["dropped"] += 1
+
+    def mark(self, index, x, y):
+        if self.delay:
+            self.landings.append((index, round(x), round(y)))
+
+    def _overlay(self, index, frame, active):
+        for _ in range(len(self.landings)):
+            target, x, y = self.landings.popleft()
+            if target > index:
+                self.landings.append((target, x, y))
+                continue
+            age = index - target
+            self.counts["markers"] += 1
+            self.counts["late"] += int(age > 0)
+            self.counts["max_late_frames"] = max(age, self.counts["max_late_frames"])
+            active.append((target, x, y))
+        painted = False
+        remaining = []
+        for target, x, y in active:
+            age = index - target
+            if age >= self.fps:
+                continue
+            remaining.append((target, x, y))
+            if not painted:
+                frame = frame.copy()  # never draw on the detector's input
+                painted = True
+            radius = 14 + min(20, age * 2)
+            cv2.circle(frame, (x, y), radius, (22, 30, 36), 7, cv2.LINE_AA)
+            cv2.circle(frame, (x, y), radius, (28, 230, 255), 4, cv2.LINE_AA)
+            cv2.circle(frame, (x, y), 6, (30, 60, 255), -1, cv2.LINE_AA)
+        active[:] = remaining
+        return frame
 
     def _pin(self):
         spec = os.environ.get("STREAM_THREAD_CPUS")
@@ -78,12 +118,25 @@ class StreamTap:
     def _run(self):
         self._pin()
         writer = None
+        delayed, active = deque(), []
         try:
-            while not self.stopping.is_set():
-                try:
-                    frame = self.frames.get(timeout=0.2)
-                except Empty:
-                    continue
+            while True:
+                if self.stopping.is_set() and self.frames.empty():
+                    if not delayed:
+                        break
+                    index, frame = delayed.popleft()
+                else:
+                    try:
+                        index, frame = self.frames.get(timeout=0.2)
+                    except Empty:
+                        continue
+                    if self.delay:
+                        delayed.append((index, frame))
+                        if index - delayed[0][0] < self.delay:
+                            continue
+                        index, frame = delayed.popleft()
+                if self.delay:
+                    frame = self._overlay(index, frame, active)
                 if writer is None:
                     height, width = frame.shape[:2]
                     try:
