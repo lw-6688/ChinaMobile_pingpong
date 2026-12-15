@@ -1,0 +1,69 @@
+悟空战队《火眼金睛》决赛镜像交接
+乒乓球 V3 + 篮球第十一轮　2026-12-15
+
+队长请先选一条路线。使用咪咕仝学双卡开发实例选 A，在自有 Linux 机器运行 Docker 选 B。
+本 ZIP 是构建材料。平台若要求 Docker 镜像 tar，请按 B 导出，不能把 ZIP 改名上传。
+
+一、准备材料
+
+1. 一台有两张可用 RTX 4090 的 Linux 机器，使用 Bash 和 Python 3。将本包完整解压，保留隐藏文件。
+2. 从官方 participant.zip 另行解压公开验证集。不要与本包合并。以下示例假设官方工程在
+   /mnt/storage/official/participant，其中有 pingpang/public_data 和 basketball/public_data。
+   也可以传入已按 input/pingpang 和 input/basketball 整理的 input 目录。两个子目录都应有 manifest.json 和 videos/。
+3. 在解压后的 Wukong-V3-R11 目录打开终端，先运行
+
+   bash captain.sh verify
+
+   应显示 80 files、6 ONNX models、两次完整性通过和 PACKAGE OK。该步骤不需要 GPU。
+
+二、A 路线　咪咕仝学开发实例
+
+使用队长账号，在平台选择指定的 pytorch 2.1.2-ubuntu22.04-p3.10-cuda11.8 双 4090 环境。
+建议将 ZIP、解压目录和官方验证集都放在实例的 /mnt/storage 挂载盘，避免随实例快照提交。
+先按赛题详情的“平台开发提交”部分配好基础依赖。若实例已有可用环境，不要重复安装或升级。
+从解压后的目录运行
+
+   bash captain.sh platform /mnt/storage/official/participant
+
+脚本将工程放到 /participant，校验环境、双卡和框架，执行官方联合入口并检查两项结果。
+若 /participant 已有不同工程，脚本不会覆盖。使用新实例，或先备份旧工程并腾出该路径。
+看到 READY 后由队长在平台保存该实例镜像、选择本次版本并提交，保留镜像编号和提交回执。
+入口应为 /participant/run_all.sh。这个流程无需在云实例里安装 Docker。
+
+三、B 路线　Linux Docker 构建与导出
+
+另外准备组委会提供的 sport-base_v1.tar、支持 NVIDIA GPU 的 Docker 环境和足够存放镜像及导出 tar 的空间。
+在解压后的目录执行，按实际位置替换两个绝对路径
+
+   bash captain.sh docker /mnt/storage/official/participant /mnt/storage/official/sport-base_v1.tar
+
+若已经导入官方 sport-base:v1，可省略最后一个参数。脚本使用本地官方镜像构建，禁止构建步骤联网。
+自测容器只使用 GPU 0 和 1，关闭网络，公开集只读挂载。通过后导出 sport-vision-submit.tar 和 SHA-256。
+上传终端最后一行 READY 指向的 tar。不要上传基础 tar、工程 ZIP、check-run 目录或旧版本。
+
+四、核对结果
+
+首次冷启动要构建 TensorRT 引擎，中途几分钟没有新日志属于正常现象。保持终端运行。
+正常应显示乒乓球 2,109 帧、篮球 1,500 帧。任一任务报错时不要提交，查看本次 check-run 目录的 env.log、
+run.log 和 output 下两份 run_status.json。自测输出、报告和校验工具均放在 participant 之外。
+公开集原验收为乒乓球 F1 1.0000、篮球严格 IDF1 0.8993 / MOTA 0.8228。更换机器后数值可能略有变化。
+本包的 80 个运行文件与双卡三次联合验收版本完全一致。队长新建的镜像应单独完成本次自测。
+脚本检查运行完整性和输出合法性，不计算官方隐藏集分数，不会自动上传或提交。
+
+五、材料位置
+
+participant/   官方联合入口、两套框架、算法、配置和六份模型
+checks/        文件校验清单、校验程序及本队公开集实测记录
+docs/          方案与技术报告（PDF 和 Word），可另交给评审
+orin-nx/       Orin NX 场馆应用系统（源码、服务、前端、模型、测试与实验证据），与评测镜像分离
+Dockerfile、.dockerignore、captain.sh   构建和自测工具
+
+orin-nx/ 是参赛的 Orin NX 应用系统代码，仅供完整交付和板端部署，不参与评测镜像构建。
+请勿将它复制到 /participant，也不要合并进 participant/。Dockerfile、.dockerignore 和
+captain.sh 只处理 participant/，不会把它带入镜像；A、B 两条路线都不需要改动它。
+板端部署说明见 orin-nx/README.md；TensorRT 引擎需在 Orin NX 上按说明构建。
+
+本包不含官方基础镜像、验证视频、标注、预建引擎、凭据、PPT 或独立演示视频。答辩材料另行准备。
+按赛制通知，作品提交截止 12 月 20 日 23:59。队长还应核对平台最新通知。
+赛制 https://www.kdocs.cn/l/cbdTHpUxVOVH
+评分 https://www.kdocs.cn/l/cgLmfGGh45Tb
