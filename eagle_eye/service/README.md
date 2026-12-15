@@ -9,8 +9,9 @@
 3. 顾客连同一 Wi-Fi，扫描本场二维码。二维码优先使用板端 wlan0 地址，未找到时使用管理页地址。若路由器开启客户端隔离，手机可能无法连接。
 4. 需要续时就选择分钟数并点击续时，本场累计上限 180 分钟。手动结束或倒计时归零时收回观看权限。旧码无法进入下一场。
 5. 视频优先 WebRTC，连接失败重试后切换 HLS。前台播放且浏览器提供解码统计时，连续两个约 5 秒窗口低于 12 FPS 也会切换 HLS。手动切回 WebRTC 后，本页不再因低帧率自动切换，亦可手动切换。iOS 如未自动播放，请点画面上的播放按钮。在线页面数按 12 秒内访问过状态接口的页面实例估计。
+6. 本场进行中可按需点击“开始录像”/“停止录像”，不会在开机或开场时自动录像；结束本场时若仍在录像会自动停止。停止录像后，或收场后，可点击“上传云端”把最近一段本地录像及侧车文件上传到 config.json 配置的云端服务。上传按钮需先配置 `cloud.url`，未配置时保持禁用。
 
-观看地址每场变化，直接打开 `/view` 只会提示扫码。二维码与播放依赖都在本机。无支付、录像、会员或云端服务。
+观看地址每场变化，直接打开 `/view` 只会提示扫码。二维码与播放依赖都在本机。默认不保存相机视频，只有前台点击开始录像后才写入本场目录；无支付、会员功能。
 
 ## 板端部署
 
@@ -63,13 +64,21 @@ config.json 中 cpu_khz 仅允许 0、1804800、1651200 或 1497600。0 表示�
 - 回合按相邻落点间隔不超过 4 秒划分；落点分成左右半台 × 近网/中台/底线 × 左/中/右路共 18 区。球速、移动和击球点由台面投影估算，姿态来自低帧率采样，仅供训练参考。
 - 收场时 `summary.json` 写入 `analysis` 摘要。想降负载可在 config.json 增大 `analysis.pose_every` / `analysis.topdown_every`，或把 `analysis.enabled` 设为 false 关闭整个分析旁路。
 
+### 本地录像与云端上传
+
+- 前台管理页“开始录像”通过 MediaMTX 本地 API（127.0.0.1:9997）为当前场次路径临时开启录制，复用现有 NVENC 540p/1.5 Mbps 流写盘，不新增编码。录像写入 `sessions/<场次号>/recording/<时间戳-%z>.mp4`，单段最长 4 小时，MediaMTX 保留 72 小时后按配置清理。停止录像或收场时自动关闭录制并移除临时路径配置。
+- “上传云端”把该场次最新一段录像和 `results/analysis.jsonl`、`results/online.jsonl`（存在时）以 multipart 上传到 `POST <cloud.url>/api/jobs`，字段为 `video`、`analysis`、`online`、`stride`、`render_overlay`；有 `cloud.token` 时附带 `X-API-Key`。录像进行中禁止上传，请先停止录像；上传进度和结果在管理页状态中显示。
+- config.json 的 `cloud` 默认值为 `{"url":"","token":"","stride":2,"render_overlay":false,"timeout":600}`。填入云端 `cloud_review` 服务地址（例如 `http://<云端IP>:8090`）和可选令牌后重启 eagle-eye 生效；令牌不要写入仓库。上传接口与 `cloud_review/README.md` 的 `POST /api/jobs` 一致。
+
 ### 网络和接口
 
 | 入口 | 作用 |
 | --- | --- |
 | POST /api/login、/api/logout | JSON 密码登录，HttpOnly、SameSite=Strict 会话 Cookie |
-| GET /api/status | 管理员状态，包含观看路径和设备指标 |
+| GET /api/status | 管理员状态，包含观看路径、设备指标、录像和上传状态 |
 | GET /api/analysis | 管理员获取当前场次分析快照 |
+| POST /api/recording/start、/api/recording/stop | session_id，开始或停止本场本地录像 |
+| POST /api/upload | session_id，将本场最新录像和侧车文件上传云端 |
 | POST /api/session/start | JSON 字段 minutes，整数分钟 |
 | POST /api/session/extend | session_id 和 minutes，原场次续时 |
 | POST /api/session/stop | session_id，防止旧页面结束新场次 |
@@ -83,7 +92,7 @@ config.json 中 cpu_khz 仅允许 0、1804800、1651200 或 1497600。0 表示�
 - 使用单调时钟计时。视频与落点在编码前按同一帧号合成，不改推理输入。video_delay_ms 在 30 FPS 下换算为帧数，700 对应 21 帧。实际秒数随帧率变化。晚到的标记会记录偏差。SSE 用于事件和计数，重新连接时以 Last-Event-ID 续传。
 - 采集缺口指相机相邻时间戳大于 50ms。编码丢帧指送往编码队列时因队列已满而丢弃的帧。两者都不能单独表示手机端画质。
 - 启动超过 75 秒仍未就绪或运行中直播失效超过 15 秒会停止本场并显示原因。进程异常退出会立即释放场次。排障后重新开场。服务重启后不自动重开旧场。
-- 场次目录在 `~/.local/share/eagle-eye/sessions/<场次号>/`。worker.log 保存进程输出，results/online.jsonl 保存原始落点，results/analysis.jsonl 保存轨迹/球台/姿态旁路记录，results/topdown.jpg 保存最新俯视图，health.json 保存最近一次心跳，summary.json 保存收场摘要（含 analysis 分析摘要）。不保存相机视频。需定期检查磁盘空间。
+- 场次目录在 `~/.local/share/eagle-eye/sessions/<场次号>/`。worker.log 保存进程输出，results/online.jsonl 保存原始落点，results/analysis.jsonl 保存轨迹/球台/姿态旁路记录，results/topdown.jpg 保存最新俯视图，recording/ 保存前台手动开启的本地录像，health.json 保存最近一次心跳，summary.json 保存收场摘要（含 analysis 分析摘要）。默认不保存相机视频。需定期检查磁盘空间。
 - 日志命令为 `journalctl --user -u eagle-eye -u eagle-media -n 80`。回退前先结束场次，再运行 `systemctl --user disable --now eagle-eye eagle-media`。旧版目录保留。
 
 ## 验收
