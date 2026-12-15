@@ -5,7 +5,7 @@ const viewer = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toSt
 let ended = false, pc, hls, attempt = 0, failures = 0, compat = false, feed;
 let retry, watchdog, pollTimer, script, lastTime = -1, lastProgress = 0, playing = false;
 let decodeSample, slowWindows = 0, autoCompat = false, preferRtc = false;
-let analysisTimer, analysisState = null, courtBitmap = null, courtTs = 0, courtLoading = false;
+let analysisTimer, analysisState = null;
 let lastStatsHtml = '', lastPlayersHtml = '';
 
 function message(text) {
@@ -192,29 +192,6 @@ const SIDE_COLORS = {left:'#7dd3fc', right:'#fca5a5'};
 function courtPoint(u, v) {
   return [COURT_PAD + u * TABLE_W, TABLE_Y + v * TABLE_H];
 }
-function loadBlobImage(blob) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(blob), img = new Image();
-    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(Error()); };
-    img.src = url;
-  });
-}
-async function refreshTopdown(state) {
-  const top = state.topdown;
-  if (!top || !top.available || top.ts === courtTs || courtLoading) return;
-  const ts = top.ts;
-  courtLoading = true;
-  try {
-    const res = await fetch('topdown.jpg?ts=' + ts, {cache:'no-store'});
-    if (!res.ok) return;
-    const blob = await res.blob();
-    const image = window.createImageBitmap ? await createImageBitmap(blob) : await loadBlobImage(blob);
-    courtBitmap = image; courtTs = ts;
-    if (analysisState) drawCourt(analysisState);
-  } catch { /* keep the schematic table while the image is unavailable */ }
-  finally { courtLoading = false; }
-}
 function drawCourt(state) {
   const canvas = $('court');
   if (!canvas) return;
@@ -226,12 +203,9 @@ function drawCourt(state) {
   ctx.beginPath();
   ctx.rect(COURT_PAD, TABLE_Y, TABLE_W, TABLE_H);
   ctx.clip();
-  if (courtBitmap) ctx.drawImage(courtBitmap, COURT_PAD, TABLE_Y, TABLE_W, TABLE_H);
-  else {
-    const fill = ctx.createLinearGradient(0, TABLE_Y, 0, TABLE_Y + TABLE_H);
-    fill.addColorStop(0, '#1d4a3f'); fill.addColorStop(1, '#16382f');
-    ctx.fillStyle = fill; ctx.fillRect(COURT_PAD, TABLE_Y, TABLE_W, TABLE_H);
-  }
+  const fill = ctx.createLinearGradient(0, TABLE_Y, 0, TABLE_Y + TABLE_H);
+  fill.addColorStop(0, '#1d4a3f'); fill.addColorStop(1, '#16382f');
+  ctx.fillStyle = fill; ctx.fillRect(COURT_PAD, TABLE_Y, TABLE_W, TABLE_H);
   const zones = state.stats && state.stats.zones || [];
   const maxZone = Math.max(1, ...zones.map(zone => zone.count));
   for (const zone of zones) {
@@ -257,28 +231,17 @@ function drawCourt(state) {
   ctx.beginPath();
   ctx.moveTo(...courtPoint(0.5, 0)); ctx.lineTo(...courtPoint(0.5, 1)); ctx.stroke();
 
-  const trail = (state.track || []).filter(point => point[4] != null && point[5] != null);
-  for (let i = 1; i < trail.length; i++) {
-    const a = trail[i - 1], b = trail[i];
-    if (b[0] - a[0] > 8) continue;
-    const fade = i / trail.length;
-    ctx.strokeStyle = 'rgba(' + Math.round(120 + 80 * fade) + ',246,' + Math.round(150 + 60 * fade) + ',' + (0.25 + 0.7 * fade).toFixed(2) + ')';
-    ctx.lineWidth = 1.5 + 2 * fade;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(...courtPoint(a[4], a[5]));
-    ctx.lineTo(...courtPoint(b[4], b[5]));
-    ctx.stroke();
-  }
-  if (trail.length) {
-    const last = trail[trail.length - 1];
-    const [bx, by] = courtPoint(last[4], last[5]);
-    ctx.fillStyle = '#0c1a14'; ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#9df5c7'; ctx.beginPath(); ctx.arc(bx, by, 5.5, 0, Math.PI * 2); ctx.fill();
-  }
   const landings = (state.landings || []).filter(item => item.u != null && item.v != null);
+  const placed = [];
   landings.forEach((item, index) => {
-    const [x, y] = courtPoint(item.u, item.v);
+    let [x, y] = courtPoint(item.u, item.v);
+    const overlaps = placed.filter(([px, py]) => Math.hypot(px - x, py - y) < 11);
+    if (overlaps.length) {
+      const angle = overlaps.length * 2.399963;
+      const radius = 9 + (overlaps.length - 1) * 3;
+      x += Math.cos(angle) * radius; y += Math.sin(angle) * radius;
+    }
+    placed.push([x, y]);
     const recent = index >= landings.length - 10;
     ctx.globalAlpha = recent ? 1 : 0.62;
     ctx.fillStyle = SIDE_COLORS[item.side] || '#f5d565';
@@ -325,7 +288,7 @@ function renderAnalysis(state) {
   const players = state.players || {};
   const table = state.table || {};
   $('analysis-state').textContent = !table.ready ? '等待识别球台' :
-    (stats.pose_samples ? '实时俯视 · 轨迹 / 落点 / 姿态' : '实时俯视 · 轨迹 / 落点');
+    (stats.pose_samples ? '模拟台面 · 落点 / 站位 / 姿态' : '模拟台面 · 落点');
   const number = (value, unit = '', digits = 1) =>
     value == null ? '—' : (Number.isInteger(value) ? value : (+value).toFixed(digits)) + unit;
   const statsHtml = [
@@ -380,7 +343,6 @@ async function pollAnalysis() {
     const state = await res.json();
     analysisState = state;
     renderAnalysis(state);
-    refreshTopdown(state);
   } catch { /* keep the last frame; the status poll handles connectivity */ }
   finally {
     clearTimeout(timeout);
