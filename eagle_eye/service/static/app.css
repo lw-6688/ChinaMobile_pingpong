@@ -44,6 +44,10 @@ article,aside{padding:30px}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 0 18px}
 .slots button{padding:9px 0}
 .actions button{flex:1}
+.tools{margin-top:8px}
+.tools button{flex:1}
+#record.active{border-color:#ffa68c;color:#ffa68c;background:#311f1b}
+.tool-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
 aside{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #qr{display:block;background:white;border-radius:10px;width:min(100%,236px);height:auto;image-rendering:pixelated;margin:0 auto 12px}
 a{display:inline-block;color:var(--green);text-underline-offset:5px;padding:10px}

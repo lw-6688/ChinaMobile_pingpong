@@ -46,9 +46,40 @@ function displayCode(url) {
   for(let i = 0; i < size; i++) for(let j = 0; j < size; j++)
     if(qr.isDark(i,j)) ctx.fillRect((j+4)*8,(i+4)*8,8,8);
 }
+function formatBytes(bytes) {
+  const value = Number(bytes) || 0;
+  if (value >= 1024 * 1024 * 1024) return (value / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+  if (value >= 1024 * 1024) return (value / 1024 / 1024).toFixed(1) + ' MB';
+  if (value >= 1024) return (value / 1024).toFixed(1) + ' KB';
+  return value + ' B';
+}
 function buttons() {
   if (!snapshot) return;
   const s = snapshot, running = s.state === 'running';
+  const rec = s.recording || {files: [], bytes: 0};
+  const up = s.upload || {};
+  const files = rec.files || [];
+  const uploading = up.status === 'uploading';
+  const cloudConfigured = !!(s.cloud && s.cloud.configured);
+  const recordingActive = !!rec.active;
+  $('record').hidden = !['starting', 'running'].includes(s.state);
+  $('record').textContent = recordingActive ? '停止录像' : '开始录像';
+  $('record').disabled = busy || !online || s.state !== 'running';
+  $('record').classList.toggle('active', recordingActive);
+  $('upload').hidden = !s.session_id;
+  $('upload').textContent = uploading ? '上传中 ' + (up.percent || 0) + '%' : '上传云端';
+  $('upload').disabled = busy || !online || uploading || recordingActive ||
+    !files.length || !cloudConfigured;
+  const notes = [];
+  if (recordingActive) notes.push('录像中：' + files.length + ' 个文件 · ' + formatBytes(rec.bytes));
+  else if (files.length) notes.push('本地录像：' + files.length + ' 个文件 · ' + formatBytes(rec.bytes));
+  if (!cloudConfigured) notes.push('云端上传未配置');
+  if (uploading) notes.push(up.message || ('正在上传 ' + (up.percent || 0) + '%'));
+  else if (up.status === 'done') notes.push(up.message || '已上传');
+  else if (up.status === 'error') notes.push('上传失败：' + (up.error || '未知错误'));
+  if (rec.error) notes.push('录像错误：' + rec.error);
+  $('tool-note').hidden = !notes.length;
+  $('tool-note').textContent = notes.join(' · ');
   const limit = s.max_minutes - (running ? s.minutes : 0);
   $('stop').hidden = !['running','starting'].includes(s.state);
   $('stop').disabled = busy || !online;
@@ -150,5 +181,14 @@ $('go').onclick = () => action('session/' + (snapshot.state === 'running' ? 'ext
 $('stop').onclick = () => {
   const session_id = snapshot.session_id;
   if (confirm('确认结束本场并停用观看码？')) action('session/stop',{session_id});
+};
+$('record').onclick = () => {
+  if (!snapshot) return;
+  const active = !!(snapshot.recording && snapshot.recording.active);
+  action(active ? 'recording/stop' : 'recording/start', {session_id: snapshot.session_id});
+};
+$('upload').onclick = () => {
+  if (!snapshot) return;
+  action('upload', {session_id: snapshot.session_id});
 };
 poll();
