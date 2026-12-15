@@ -9,6 +9,7 @@
 | 核对双任务提交 | [乒乓球 V3 与篮球第十一轮](submission/joint/README.md) · [清单](submission/joint/SHA256SUMS) · [实测](submission/joint/results.json) · [材料核对](docs/competition/决赛交付核对.md) |
 | 开发 Orin NX 实时落点系统 | [推理代码](eagle_eye/src/) · [启动脚本](eagle_eye/scripts/run_adaptive.sh) · [测试](eagle_eye/tests/) |
 | 准备答辩 | [赛题](docs/competition/赛题详情.md) · [决赛赛制](docs/competition/决赛赛制通知.md) · [决赛评分规则](docs/competition/决赛评分规则.md) · [评分口径](docs/competition/评分口径说明.md) · [技术说明](docs/technical/README.md) · [逐轮实验与证据](eagle_eye/benchmarks/README.md) |
+| 云端赛后复盘 | [Python 服务](cloud_review/README.md) |
 | 复跑算法实验 | [实验索引](experiments/README.md) · [公共评分器](tools/pp_eval.py) |
 | 查找覆盖包 | [本地目录与下载方式](releases/README.md) |
 | 查阅历史 | [初赛完整工程](archive/preliminary/README.md) · [决赛历轮结果与补丁](archive/final_stage/README.md) |

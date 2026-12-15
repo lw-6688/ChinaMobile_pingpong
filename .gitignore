@@ -22,3 +22,6 @@ detector_data/
 table_data/
 table_detector_data/
 out_check_solution/
+cloud_review/data/
+cloud_review_output/
+cloud_review_models/
