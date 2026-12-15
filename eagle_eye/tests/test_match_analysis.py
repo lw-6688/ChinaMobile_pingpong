@@ -87,7 +87,7 @@ class MatchAnalysisTests(unittest.TestCase):
         snapshot = analysis.snapshot(landings, None)
         stats = snapshot["stats"]
         self.assertEqual(stats["landings"], 3)
-        self.assertEqual(stats["landings_left"], 2)
+        self.assertEqual(stats["landings_left"], 1)
         self.assertEqual(stats["landings_right"], 1)
         self.assertEqual(stats["rallies"], 2)
         self.assertEqual(stats["avg_landings"], 1.5)
@@ -99,9 +99,11 @@ class MatchAnalysisTests(unittest.TestCase):
                  for zone in stats["zones"]}
         self.assertEqual(zones[("left", "mid", "left")], 1)
         self.assertEqual(zones[("right", "mid", "center")], 1)
-        self.assertEqual(zones[("left", "short", "center")], 1)
+        self.assertEqual(zones[("left", "short", "center")], 0)
         self.assertEqual(snapshot["landings"][0]["side"], "left")
         self.assertEqual(snapshot["landings"][0]["depth"], "mid")
+        self.assertIsNone(snapshot["landings"][2]["side"])
+        self.assertIsNotNone(snapshot["landings"][2]["u"])
         right = snapshot["players"]["right"]
         self.assertTrue(right["present"])
         self.assertAlmostEqual(right["movement"]["distance_m"], 0.14, places=2)
@@ -132,15 +134,115 @@ class MatchAnalysisTests(unittest.TestCase):
             self.assertTrue(snapshot["topdown"]["available"])
             self.assertIsNotNone(snapshot["topdown"]["ts"])
 
+    def test_player_position_uses_hip_anchor_and_rejects_distant_people(self):
+        analysis = configured()
+        analysis.ingest({"t": "pose", "f": 12, "p": [
+            person(60, foot_y=620),
+            person(2600, foot_y=620),
+        ]})
+        snapshot = analysis.snapshot([], None)
+        left = snapshot["players"]["left"]
+        self.assertTrue(left["present"])
+        self.assertAlmostEqual(left["pos"][0], -0.05, places=2)
+        self.assertAlmostEqual(left["pos"][1], 0.4, places=2)
+        self.assertFalse(snapshot["players"]["right"]["present"])
+
+    def test_near_net_landings_stay_neutral(self):
+        analysis = configured()
+        # table u = (x - 100) / 800; u=0.55 and 0.45 are within 0.06 of the net.
+        landings = [
+            {"frame_id": 10, "x": 540, "y": 300},  # u=0.55
+            {"frame_id": 40, "x": 460, "y": 300},  # u=0.45
+            {"frame_id": 70, "x": 600, "y": 300},  # u=0.625
+        ]
+        snapshot = analysis.snapshot(landings, None)
+        sides = [item["side"] for item in snapshot["landings"]]
+        self.assertEqual(sides, [None, None, "right"])
+        stats = snapshot["stats"]
+        self.assertEqual(stats["landings"], 3)
+        self.assertEqual(stats["landings_left"], 0)
+        self.assertEqual(stats["landings_right"], 1)
+        self.assertEqual(sum(zone["count"] for zone in stats["zones"]), 1)
+
+    def test_player_display_snaps_to_table_ends(self):
+        analysis = configured()
+        left_person = person(60)
+        left_person[11] = [30, 560, 0.9]
+        left_person[12] = [90, 560, 0.9]
+        right_person = person(940)
+        right_person[11] = [910, 560, 0.9]
+        right_person[12] = [970, 560, 0.9]
+        analysis.ingest({"t": "pose", "f": 12, "p": [left_person, right_person]})
+        snapshot = analysis.snapshot([], None)
+        self.assertEqual(snapshot["players"]["left"]["pos"], [-0.05, 0.5])
+        self.assertEqual(snapshot["players"]["right"]["pos"], [1.05, 0.5])
+
+    def test_table_axis_reorients_to_players(self):
+        analysis = MatchAnalysis()
+        analysis.ingest({"t": "meta", "w": 1000, "h": 600, "fps": 30, "angle": "0"})
+        analysis.ingest({"t": "table", "f": 0, "w": 1000, "h": 600,
+                         "q": [[100, 100], [100, 500], [900, 500], [900, 100]]})
+        analysis.ingest({"t": "pose", "f": 12, "p": [person(60), person(940)]})
+        quad = analysis.snapshot([], None)["table"]["quad"]
+        dx = quad[1][0] - quad[0][0]
+        dy = quad[1][1] - quad[0][1]
+        self.assertGreater(abs(dx), abs(dy))
+        self.assertGreater(abs(dx), 500)
+
+    def test_invalid_table_records_are_ignored(self):
+        analysis = MatchAnalysis()
+        analysis.ingest({"t": "meta", "w": 1000, "h": 600, "fps": 30, "angle": "45"})
+        bad_quads = [
+            [[100, 100], [900, 100], [900, 500]],  # wrong point count
+            [[100, 100], [900, 100], [500, 300], [100, 500]],  # concave
+            [[100, 100], [100, 100], [900, 100], [900, 500]],  # degenerate
+            [[-5000, -5000], [9000, -5000], [9000, 6000], [-5000, 6000]],  # far outside frame
+        ]
+        for quad in bad_quads:
+            analysis.ingest({"t": "table", "f": 0, "w": 1000, "h": 600, "q": quad})
+        snapshot = analysis.snapshot([], None)
+        self.assertFalse(snapshot["table"]["ready"])
+        good = configured()
+        self.assertTrue(good.snapshot([], None)["table"]["ready"])
+
+    def test_offscreen_landings_not_classified(self):
+        analysis = configured()
+        landings = [
+            {"frame_id": 10, "x": 300, "y": 200},
+            {"frame_id": 40, "x": 700, "y": 300},
+            {"frame_id": 70, "x": -400, "y": -300},
+        ]
+        snapshot = analysis.snapshot(landings, None)
+        stats = snapshot["stats"]
+        self.assertEqual(stats["landings"], 3)
+        self.assertEqual(stats["landings_unplaced"], 0)
+        self.assertEqual(stats["landings_left"], 2)
+        self.assertEqual(stats["landings_right"], 1)
+        self.assertEqual(sum(zone["count"] for zone in stats["zones"]), 3)
+        self.assertEqual(len(snapshot["landings"]), 3)
+        outside = snapshot["landings"][-1]
+        self.assertEqual(outside["u"], 0.0)
+        self.assertEqual(outside["v"], 0.0)
+        self.assertEqual(outside["side"], "left")
+
+    def test_marginal_edge_landings_are_clamped_onto_table(self):
+        analysis = configured()
+        snapshot = analysis.snapshot([{"frame_id": 10, "x": 95, "y": 300}], None)
+        landing = snapshot["landings"][0]
+        self.assertEqual(landing["u"], 0.0)
+        self.assertEqual(landing["side"], "left")
+        self.assertEqual(snapshot["stats"]["landings"], 1)
+
     def test_landings_without_table_and_reset(self):
         analysis = MatchAnalysis()
         analysis.ingest({"t": "meta", "w": 1000, "h": 600, "fps": 30})
         snapshot = analysis.snapshot([{"frame_id": 10, "x": 100, "y": 100},
                                       {"frame_id": 20, "x": 200, "y": 100}], None)
         self.assertFalse(snapshot["table"]["ready"])
-        self.assertEqual(snapshot["stats"]["landings"], 2)
-        self.assertEqual(snapshot["stats"]["rallies"], 1)
-        self.assertIsNone(snapshot["landings"][0]["side"])
+        self.assertEqual(snapshot["stats"]["landings"], 0)
+        self.assertEqual(snapshot["stats"]["landings_unplaced"], 2)
+        self.assertEqual(snapshot["stats"]["rallies"], 0)
+        self.assertEqual(snapshot["landings"], [])
         analysis.reset()
         self.assertEqual(analysis.track_count, 0)
         self.assertEqual(analysis.summary([])["landings"], 0)

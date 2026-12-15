@@ -316,7 +316,7 @@ class HttpTests(unittest.TestCase):
                     self.assertNotIn("watch_path", json.load(res))
                 feed = service.feed
                 feed.path.parent.mkdir(parents=True)
-                feed.path.write_bytes(b'{"frame_id":1,"x":10,"y":20}\n')
+                feed.path.write_bytes(b'{"frame_id":1,"x":300,"y":200}\n')
                 self.assertTrue(wait_until(lambda: len(feed.events) == 1))
                 analysis_path = feed.path.parent / "analysis.jsonl"
                 rows = [
