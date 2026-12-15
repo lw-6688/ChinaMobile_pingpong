@@ -1,5 +1,5 @@
 """One camera, one owner. Only the monitor reaps the worker and releases the table."""
-from http.client import HTTPConnection
+from http.client import HTTPConnection, HTTPException, HTTPSConnection
 import json
 import math
 import os
@@ -10,10 +10,14 @@ import select
 import subprocess
 import threading
 import time
+from urllib.parse import urlsplit
 
 from analysis import AnalysisFeed, MatchAnalysis
 
 POWER_SOCKET = Path("/run/eagle-power/lease")
+RECORD_PATH_FORMAT = "%Y-%m-%d_%H-%M-%S-%f-%z"
+RECORD_SEGMENT_DURATION = "4h"
+RECORD_DELETE_AFTER = "72h"
 
 
 class PowerUnavailable(RuntimeError):
@@ -121,19 +125,30 @@ class EventFeed:
         self.thread.join(timeout=1)
 
 
-def media_ready(config, path):
-    conn = HTTPConnection("127.0.0.1", config["media_api_port"], timeout=0.7)
+def media_request(config, method, resource, payload=None, timeout=2.0):
+    conn = HTTPConnection("127.0.0.1", config["media_api_port"], timeout=timeout)
     try:
-        conn.request("GET", "/v3/paths/get/" + path)
+        body = None if payload is None else json.dumps(payload).encode("utf-8")
+        headers = {"Content-Type": "application/json"} if body is not None else {}
+        conn.request(method, resource, body=body, headers=headers)
         response = conn.getresponse()
-        if response.status != 200:
-            return False
-        data = json.loads(response.read())
-        return bool(data.get("online", data.get("ready", False)))
-    except (OSError, ValueError, ConnectionError):
-        return False
+        raw = response.read(1024 * 1024)
+        try:
+            data = json.loads(raw.decode("utf-8")) if raw else None
+        except (ValueError, UnicodeDecodeError):
+            data = {"raw": raw.decode("utf-8", "replace")}
+        return response.status, data
+    except (OSError, ValueError, HTTPException):
+        return 0, {"error": "media service unavailable"}
     finally:
         conn.close()
+
+
+def media_ready(config, path):
+    status, data = media_request(config, "GET", "/v3/paths/get/" + path, timeout=0.7)
+    if status != 200 or not isinstance(data, dict):
+        return False
+    return bool(data.get("online", data.get("ready", False)))
 
 
 def wifi_ip():
@@ -201,6 +216,243 @@ class SessionManager:
         self.closing = False
         self.power = None
         self.initial_oc = {}
+        self.recording = {"active": False, "started_at": None, "error": None}
+        self.upload = self._empty_upload()
+        self.upload_serial = 0
+
+    @staticmethod
+    def _empty_upload():
+        return {"id": None, "status": "idle", "percent": 0, "session_id": None,
+                "file": None, "bytes": 0, "job_id": None, "message": "", "error": None}
+
+    def _recording_dir(self):
+        return self.session_dir / "recording" if self.session_dir else None
+
+    def _recording_files_locked(self):
+        directory = self._recording_dir()
+        files = []
+        if directory and directory.is_dir():
+            try:
+                entries = list(directory.iterdir())
+            except OSError:
+                entries = []
+            for path in entries:
+                if not path.is_file() or path.suffix.lower() != ".mp4":
+                    continue
+                try:
+                    stat = path.stat()
+                except OSError:
+                    continue
+                files.append({"name": path.name, "bytes": stat.st_size, "mtime": stat.st_mtime})
+        files.sort(key=lambda item: (item["mtime"], item["name"]))
+        return files
+
+    @staticmethod
+    def _recording_config(directory):
+        return {
+            "record": True,
+            "recordPath": str(directory / ("%path-" + RECORD_PATH_FORMAT)),
+            "recordFormat": "fmp4",
+            "recordSegmentDuration": RECORD_SEGMENT_DURATION,
+            "recordDeleteAfter": RECORD_DELETE_AFTER,
+        }
+
+    def _disable_recording_locked(self, path):
+        if path:
+            media_request(self.config, "PATCH", "/v3/config/paths/patch/" + path,
+                          {"record": False}, timeout=2.0)
+            media_request(self.config, "DELETE", "/v3/config/paths/delete/" + path,
+                          timeout=1.5)
+
+    def start_recording(self, session_id=None):
+        with self.lock:
+            if self.state != "running":
+                return False, "本场就绪后才能开始录像"
+            if session_id is not None and session_id != self.session_id:
+                return False, "场次已变更，请刷新管理页"
+            if self.recording.get("active"):
+                return True, "正在录像"
+            if not self.session_dir:
+                return False, "暂无可用场次"
+            directory = self._recording_dir()
+            try:
+                directory.mkdir(parents=True, mode=0o700, exist_ok=True)
+            except OSError:
+                return False, "无法创建录像目录，请检查存储空间"
+            path = self.media_path
+            payload = self._recording_config(directory)
+            status, data = media_request(self.config, "POST", "/v3/config/paths/add/" + path,
+                                         payload, timeout=2.0)
+            add_error = (data or {}).get("error") if isinstance(data, dict) else None
+            if status != 200:
+                status, data = media_request(self.config, "PATCH",
+                                             "/v3/config/paths/patch/" + path, payload, timeout=2.0)
+                patch_error = (data or {}).get("error") if isinstance(data, dict) else None
+                if status != 200:
+                    add_error = patch_error or add_error
+            if status != 200:
+                self.recording["error"] = add_error or "media service unavailable"
+                return False, "录像服务未就绪，请稍后重试"
+            self.recording = {"active": True, "started_at": time.time(), "error": None}
+            return True, "已开始录像"
+
+    def stop_recording(self, session_id=None):
+        with self.lock:
+            if session_id is not None and session_id != self.session_id:
+                return False, "场次已变更，请刷新管理页"
+            if not self.recording.get("active"):
+                return False, "当前没有正在进行的录像"
+            self._disable_recording_locked(self.media_path if self.session_id else None)
+            self.recording.update(active=False, error=None)
+            return True, "录像已停止"
+
+    def _recording_status_locked(self):
+        files = self._recording_files_locked()
+        active = bool(self.recording.get("active") and self.state in ("starting", "running"))
+        return {
+            "active": active,
+            "started_at": self.recording.get("started_at"),
+            "bytes": sum(item["bytes"] for item in files),
+            "files": files,
+            "error": self.recording.get("error"),
+        }
+
+    def _update_upload(self, upload_id, **fields):
+        with self.lock:
+            if self.upload.get("id") == upload_id:
+                self.upload.update(fields)
+
+    def start_upload(self, session_id=None):
+        with self.lock:
+            if self.upload.get("status") == "uploading":
+                return False, "正在上传，请稍候"
+            if session_id is not None and session_id != self.session_id:
+                return False, "场次已变更，请刷新管理页"
+            if self.recording.get("active"):
+                return False, "请先停止录像再上传"
+            if not self.session_dir or not self.session_dir.is_dir():
+                return False, "暂无可上传的场次"
+            files = self._recording_files_locked()
+            if not files:
+                return False, "本场还没有录像文件"
+            latest = max(files, key=lambda item: (item["mtime"], item["name"]))
+            video_path = self._recording_dir() / latest["name"]
+            cloud = self.config.get("cloud") or {}
+            url = str(cloud.get("url") or "").strip()
+            if not url:
+                return False, "云端上传未配置"
+            results = self.session_dir / "results"
+            analysis_path = results / "analysis.jsonl"
+            online_path = results / "online.jsonl"
+            self.upload_serial += 1
+            upload_id = self.upload_serial
+            self.upload = {
+                "id": upload_id, "status": "uploading", "percent": 0,
+                "session_id": self.session_id, "file": latest["name"],
+                "bytes": latest["bytes"], "job_id": None,
+                "message": "正在上传", "error": None,
+            }
+            thread = threading.Thread(
+                target=self._upload_worker,
+                args=(upload_id, url, str(cloud.get("token") or ""), video_path,
+                      str(analysis_path) if analysis_path.is_file() else None,
+                      str(online_path) if online_path.is_file() else None,
+                      int(cloud.get("stride", 2)), bool(cloud.get("render_overlay", False)),
+                      float(cloud.get("timeout", 600))),
+                daemon=True)
+            thread.start()
+            return True, "已开始上传"
+
+    def _upload_worker(self, upload_id, url, token, video_path, analysis_path,
+                       online_path, stride, render_overlay, timeout):
+        connection = None
+        try:
+            parsed = urlsplit(url)
+            scheme = parsed.scheme.lower()
+            if scheme not in ("http", "https") or not parsed.hostname:
+                raise ValueError("云端地址需为 http 或 https")
+            port = parsed.port or (443 if scheme == "https" else 80)
+            base = parsed.path.rstrip("/")
+            target = base if base.endswith("/api/jobs") else base + "/api/jobs"
+            if parsed.query:
+                target += "?" + parsed.query
+            boundary = "----eagle" + secrets.token_hex(16)
+            parts = []
+            for name, value in (("stride", str(stride)),
+                                ("render_overlay", "1" if render_overlay else "0")):
+                header = ("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n"
+                          % (boundary, name)).encode("utf-8")
+                parts.append((header, value.encode("utf-8"), b"\r\n", None))
+            uploads = [("video", Path(video_path), "video/mp4")]
+            if analysis_path:
+                uploads.append(("analysis", Path(analysis_path), "application/json"))
+            if online_path:
+                uploads.append(("online", Path(online_path), "application/json"))
+            for name, path, content_type in uploads:
+                header = ("--%s\r\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\r\n"
+                          "Content-Type: %s\r\n\r\n" % (boundary, name, path.name, content_type)
+                          ).encode("utf-8")
+                parts.append((header, path, b"\r\n", path.stat().st_size))
+            closing = ("--%s--\r\n" % boundary).encode("utf-8")
+            total = sum(len(header) + (size if size is not None else len(body)) + len(tail)
+                        for header, body, tail, size in parts) + len(closing)
+            connection_class = HTTPSConnection if scheme == "https" else HTTPConnection
+            connection = connection_class(parsed.hostname, port, timeout=timeout)
+            connection.putrequest("POST", target)
+            connection.putheader("Content-Type", "multipart/form-data; boundary=" + boundary)
+            connection.putheader("Content-Length", str(total))
+            connection.putheader("Accept", "application/json")
+            if token:
+                connection.putheader("X-API-Key", token)
+            connection.endheaders()
+            sent = 0
+            last_percent = -1
+
+            def report_progress():
+                nonlocal last_percent
+                percent = min(99, int(sent * 100 / total)) if total else 0
+                if percent != last_percent:
+                    last_percent = percent
+                    self._update_upload(upload_id, percent=percent,
+                                        message="正在上传 %d%%" % percent)
+
+            for header, body, tail, size in parts:
+                connection.send(header)
+                sent += len(header)
+                if size is None:
+                    connection.send(body)
+                    sent += len(body)
+                else:
+                    with body.open("rb") as handle:
+                        while True:
+                            chunk = handle.read(256 * 1024)
+                            if not chunk:
+                                break
+                            connection.send(chunk)
+                            sent += len(chunk)
+                            report_progress()
+                connection.send(tail)
+                sent += len(tail)
+                report_progress()
+            connection.send(closing)
+            response = connection.getresponse()
+            raw = response.read(1024 * 1024)
+            try:
+                payload = json.loads(raw.decode("utf-8")) if raw else {}
+            except (ValueError, UnicodeDecodeError):
+                payload = {}
+            if response.status < 200 or response.status >= 300 or not payload.get("ok"):
+                message = payload.get("error") or ("云端返回 HTTP %s" % response.status)
+                raise RuntimeError(str(message))
+            job = payload.get("job") or {}
+            job_id = job.get("id")
+            self._update_upload(upload_id, status="done", percent=100, job_id=job_id,
+                                message="已上传，云端任务 " + str(job_id or ""), error=None)
+        except Exception as exc:
+            self._update_upload(upload_id, status="error", message="上传失败", error=str(exc))
+        finally:
+            if connection is not None:
+                connection.close()
 
     def _worker_command(self, minutes):
         env = dict(os.environ)
@@ -249,6 +501,8 @@ class SessionManager:
             self.session_dir = Path(self.config["session_root"]) / self.session_id
             self.token = secrets.token_urlsafe(24)
             self.health, self.viewers = {}, {}
+            self.recording = {"active": False, "started_at": None, "error": None}
+            self.upload = self._empty_upload()
             self.error = self.reason = ""
             self.started = time.monotonic()
             self.ends_at = None
@@ -372,6 +626,10 @@ class SessionManager:
                     proc.wait()
                 except ProcessLookupError:
                     pass
+            if self.recording.get("active"):
+                self._disable_recording_locked(self.media_path if self.session_id else None)
+                with self.lock:
+                    self.recording["active"] = False
             with self.lock:
                 self._release()
                 try:
@@ -437,6 +695,7 @@ class SessionManager:
                         events=len(self.feed.events), video_delay_ms=self.config["video_delay_ms"])
             if viewer is not None:
                 return info
+            cloud = self.config.get("cloud") or {}
             return dict(info, health=self.health if self.proc else {}, sensors=sensors(),
                         maxn=bool(self.power), power_available=POWER_SOCKET.is_socket(), wifi_ip=wifi_ip(),
                         cpu_khz=self.config.get("cpu_khz", 0), read_depth=self.config.get("read_depth", 8),
@@ -444,4 +703,9 @@ class SessionManager:
                         max_minutes=self.config["max_minutes"], event_errors=getattr(self.feed, "errors", 0),
                         watch_path="/v/" + self.token + "/" if self.state == "running" else None,
                         webrtc_port=self.config["webrtc_port"], hls_port=self.config["hls_port"],
-                        stream_path=self.config["stream_path"])
+                        stream_path=self.config["stream_path"],
+                        recording=self._recording_status_locked(),
+                        upload=dict(self.upload),
+                        cloud={"configured": bool(str(cloud.get("url") or "").strip()),
+                               "stride": cloud.get("stride", 2),
+                               "render_overlay": bool(cloud.get("render_overlay", False))})

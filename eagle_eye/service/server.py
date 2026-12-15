@@ -23,7 +23,9 @@ DEFAULTS = dict(host="0.0.0.0", port=8080, session_root="~/.local/share/eagle-ey
                 default_minutes=30, max_minutes=180, video_delay_ms=700, webrtc_port=8889,
                 hls_port=8888, media_api_port=9997, stream_path="eagle", deadline_poll=0.25,
                 startup_timeout=75, stall_timeout=15, stream=dict(size="540p", bitrate=1500000),
-                analysis=dict(enabled=True, pose_every=15, topdown_every=4), worker_env={})
+                analysis=dict(enabled=True, pose_every=15, topdown_every=4),
+                cloud=dict(url="", token="", stride=2, render_overlay=False, timeout=600),
+                worker_env={})
 
 
 def load_config(path=None):
@@ -32,6 +34,8 @@ def load_config(path=None):
         loaded = json.loads(Path(path).read_text(encoding="utf-8"))
         if isinstance(loaded.get("analysis"), dict):
             loaded["analysis"] = {**config["analysis"], **loaded["analysis"]}
+        if isinstance(loaded.get("cloud"), dict):
+            loaded["cloud"] = {**config["cloud"], **loaded["cloud"]}
         config.update(loaded)
     config["session_root"] = str(Path(config["session_root"]).expanduser().resolve())
     analysis = config.get("analysis")
@@ -41,6 +45,22 @@ def load_config(path=None):
         value = analysis.get(key, DEFAULTS["analysis"][key])
         if type(value) is not int or not 1 <= value <= limit:
             raise ValueError("Invalid analysis config")
+    cloud = config.get("cloud")
+    if not isinstance(cloud, dict):
+        raise ValueError("Invalid cloud config")
+    cloud = {**DEFAULTS["cloud"], **cloud}
+    if not isinstance(cloud.get("url"), str) or not isinstance(cloud.get("token"), str):
+        raise ValueError("Invalid cloud config")
+    if cloud["url"] and urlsplit(cloud["url"]).scheme not in ("http", "https"):
+        raise ValueError("Invalid cloud config")
+    if type(cloud.get("stride")) is not int or not 1 <= cloud["stride"] <= 300:
+        raise ValueError("Invalid cloud config")
+    if type(cloud.get("render_overlay")) is not bool:
+        raise ValueError("Invalid cloud config")
+    if not isinstance(cloud.get("timeout"), (int, float)) or isinstance(cloud.get("timeout"), bool) \
+            or not 1 <= cloud["timeout"] <= 3600:
+        raise ValueError("Invalid cloud config")
+    config["cloud"] = cloud
     if not 100 <= config["video_delay_ms"] <= 1500 or not re.fullmatch("[a-zA-Z0-9_-]+", config["stream_path"]):
         raise ValueError("Invalid overlay buffer or stream path")
     if config.get("cpu_khz", 0) not in (0, 1497600, 1651200, 1804800):
@@ -257,6 +277,17 @@ class Service:
                         ok, msg = manager.stop(sid)
                     else:
                         return self.fail(400, "请提供场次编号")
+                    return self.send(200 if ok else 409, {"ok": ok, "message": msg})
+                elif path in ("/api/recording/start", "/api/recording/stop", "/api/upload"):
+                    sid = data.get("session_id")
+                    if not isinstance(sid, str) or not sid:
+                        return self.fail(400, "请提供场次编号")
+                    if path == "/api/recording/start":
+                        ok, msg = manager.start_recording(sid)
+                    elif path == "/api/recording/stop":
+                        ok, msg = manager.stop_recording(sid)
+                    else:
+                        ok, msg = manager.start_upload(sid)
                     return self.send(200 if ok else 409, {"ok": ok, "message": msg})
                 self.fail(404, "资源不存在")
 

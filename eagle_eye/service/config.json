@@ -20,6 +20,13 @@
     "pose_every": 15,
     "topdown_every": 4
   },
+  "cloud": {
+    "url": "",
+    "token": "",
+    "stride": 2,
+    "render_overlay": false,
+    "timeout": 600
+  },
   "worker_env": {
     "EAGLE_BOARD_DIR": "/home/nvidia/board-tests/net-review-84dca69",
     "EAGLE_DEPS": "/home/nvidia/china-mobile-pingpong/python_deps",
