@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹰眼 · 设备配网</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f1;color:#101514;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:#101514;color:#fff}
+.brand{display:flex;align-items:baseline;gap:8px;font-weight:700;letter-spacing:.05em}
+.brand span{font-size:11px;color:#7fd7b5;font-weight:500}
+.admin{color:#101514;background:#8ff0c8;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 20px rgba(16,21,20,.06)}
+h1{margin:0 0 6px;font-size:22px}
+h2{margin:0 0 12px;font-size:17px}
+p{margin:8px 0}
+small,.muted{color:#64706d}
+.notice{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+.notice.error{background:#ffe8e3;color:#8d2d1b;border:1px solid #f5b8aa}
+.notice.info{background:#e4f5ee;color:#145c45;border:1px solid #b4e4d0}
+.notice.busy{background:#fff5d9;color:#73510c;border:1px solid #f1d48c}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 14px;border:1px solid #dfe7e3;border-radius:12px;margin:8px 0;background:#fbfdfc}
+.row .name{font-weight:600;word-break:break-all}
+.row .meta{font-size:12px;color:#64706d;white-space:nowrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+button.primary{background:#101514;color:#fff;width:100%;margin-top:10px}
+button.small{padding:7px 12px;font-size:13px;background:#e4f5ee;color:#145c45}
+button:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=password]{width:100%;padding:11px 12px;border:1px solid #cfd9d5;border-radius:10px;font:inherit;margin:4px 0 10px;background:#fff}
+label.field{display:block;font-size:13px;color:#46514e;margin-top:8px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0}
+.pick{background:#f0fbf6;border-color:#8cd5b9}
+.steps{font-size:14px}
+.steps code{background:#f0f3f2;padding:2px 6px;border-radius:6px;word-break:break-all}
+@media(max-width:480px){.card{padding:16px}.row{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">鹰眼 <span>EAGLE EYE · SETUP</span></div><a class="admin" href="http://10.42.0.1:8080/admin">管理台 →</a></header>
+<main>
+<div class="card">
+<h1>连接场馆 Wi-Fi</h1>
+<p class="muted">手机或电脑连接设备热点后会自动进入本页。请选择场馆 Wi-Fi，设备将切换联网；配网成功后热点会关闭。</p>
+<div id="status"></div>
+<div id="saved"></div>
+<div id="scan"></div>
+</div>
+<div class="card" id="manualCard">
+<h2>其他网络或隐藏 Wi-Fi</h2>
+<label class="field" for="ssid">Wi-Fi 名称</label>
+<input type="text" id="ssid" maxlength="32" autocomplete="off" placeholder="输入 Wi-Fi 名称">
+<label class="field" for="password">Wi-Fi 密码</label>
+<input type="password" id="password" maxlength="64" autocomplete="off" placeholder="8–63 位密码">
+<label class="check"><input type="checkbox" id="open"> 开放网络（无密码）</label>
+<button class="primary" id="manualGo">连接此 Wi-Fi</button>
+</div>
+<div class="card" id="switching" hidden>
+<h2>正在切换到 <span id="targetName"></span></h2>
+<div class="notice busy">设备正在连接场馆 Wi-Fi，约需 10–30 秒。成功后设备热点会关闭。</div>
+<div class="steps">
+<p>1. 连接成功后，请把手机切回场馆 Wi-Fi。</p>
+<p>2. 在浏览器打开管理台：<code>http://eagle-eye.local:8080/admin</code>，或由管理员在路由器查看设备新 IP 后访问 <code>http://新IP:8080/admin</code>。</p>
+<p>3. 顾客扫码观看地址以管理台二维码为准。若连接失败，设备会自动恢复热点，重新连接热点后可看到原因。</p>
+</div>
+</div>
+<div class="card">
+<h2>当前状态</h2>
+<p class="muted">热点名称：<b id="hotspotName">OrinNX</b> · 配网地址：<code>http://10.42.0.1/</code></p>
+<p class="muted">管理员入口：<a href="http://10.42.0.1:8080/admin">http://10.42.0.1:8080/admin</a>（设备热点模式下可直接使用；连接场馆 Wi-Fi 后使用 <code>http://eagle-eye.local:8080/admin</code>）</p>
+</div>
+</main>
+<script>
+'use strict';
+let busy = false;
+const $ = id => document.getElementById(id);
+function note(text, kind) {
+  const box = $('status');
+  box.replaceChildren();
+  if (!text) return;
+  const div = document.createElement('div');
+  div.className = 'notice ' + (kind || 'info');
+  div.textContent = text;
+  box.append(div);
+}
+async function api(path, options) {
+  const response = await fetch(path, options);
+  let data;
+  try { data = await response.json(); } catch { throw Error('服务响应异常'); }
+  if (!response.ok || !data.ok) throw Error(data.message || '操作失败');
+  return data;
+}
+function connect(ssid, payload) {
+  if (busy) return;
+  busy = true;
+  note('正在发送连接请求…', 'busy');
+  api('/api/connect', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(Object.assign({ssid: ssid}, payload || {}))
+  }).then(() => {
+    $('targetName').textContent = ssid;
+    $('switching').hidden = false;
+    $('status').replaceChildren();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }).catch(error => {
+    busy = false;
+    note(error.message || '操作失败', 'error');
+  });
+}
+function row(ssid, meta, buttonText, onClick) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  const left = document.createElement('div');
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = ssid;
+  left.append(name);
+  const right = document.createElement('div');
+  const info = document.createElement('div');
+  info.className = 'meta';
+  info.textContent = meta || '';
+  const btn = document.createElement('button');
+  btn.className = 'small';
+  btn.textContent = buttonText;
+  btn.onclick = onClick;
+  right.append(info, btn);
+  wrap.append(left, right);
+  return wrap;
+}
+function render(data) {
+  $('hotspotName').textContent = data.hotspot_ssid || 'OrinNX';
+  const state = data.state || {};
+  if (state.error) note(state.error, 'error');
+  else if (state.mode === 'switching') note('设备正在切换网络，请稍候…', 'busy');
+  else if (state.mode !== 'hotspot') note('设备当前不在配网热点模式', 'busy');
+  const saved = $('saved');
+  saved.replaceChildren();
+  if (data.saved && data.saved.length) {
+    const h = document.createElement('h2');
+    h.textContent = '已保存网络';
+    saved.append(h);
+    const box = document.createElement('div');
+    data.saved.forEach(item => {
+      box.append(row(item.ssid, '免密码', '直接连接', () => connect(item.ssid, {saved: true})));
+    });
+    saved.append(box);
+  }
+  const scan = $('scan');
+  scan.replaceChildren();
+  const h = document.createElement('h2');
+  h.textContent = '附近 Wi-Fi';
+  scan.append(h);
+  if (!data.networks || !data.networks.length) {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = '未获取到附近 Wi-Fi 列表，可使用已保存网络或下方手动输入。';
+    scan.append(p);
+    return;
+  }
+  data.networks.forEach(item => {
+    const isOpen = !item.security;
+    const meta = (isOpen ? '开放' : item.security) + ' · 信号 ' + item.signal;
+    scan.append(row(item.ssid, meta, isOpen ? '连接' : '选择', () => {
+      if (isOpen) {
+        connect(item.ssid, {open: true});
+        return;
+      }
+      $('ssid').value = item.ssid;
+      $('password').focus();
+      $('manualCard').classList.add('pick');
+      note('已选择 ' + item.ssid + '，请输入密码后点击“连接此 Wi-Fi”。', 'info');
+    }));
+  });
+}
+async function load() {
+  try {
+    const data = await api('/api/networks');
+    render(data);
+  } catch (error) {
+    note('无法读取配网信息：' + (error.message || '请确认已连接设备热点'), 'error');
+  }
+}
+$('manualGo').onclick = () => {
+  const ssid = $('ssid').value.trim();
+  if (!ssid) { note('请输入 Wi-Fi 名称', 'error'); return; }
+  const open = $('open').checked;
+  const password = $('password').value.trim();
+  if (!open && !password) { note('请输入 Wi-Fi 密码，开放网络请勾选“开放网络”', 'error'); return; }
+  connect(ssid, {password: open ? '' : password, open: open});
+};
+load();
+setInterval(() => { if (!busy && $('switching').hidden) load(); }, 15000);
+</script>
+</body>
+</html>
