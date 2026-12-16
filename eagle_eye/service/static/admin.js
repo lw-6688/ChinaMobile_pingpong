@@ -97,6 +97,7 @@ function buttons() {
     $('go').textContent = '等待高性能服务';
     $('go').disabled = true;
   }
+  $('hotspot').disabled = busy || !online || ['starting', 'running'].includes(s.state);
 }
 function render(s) {
   snapshot = s;
@@ -190,5 +191,8 @@ $('record').onclick = () => {
 $('upload').onclick = () => {
   if (!snapshot) return;
   action('upload', {session_id: snapshot.session_id});
+};
+$('hotspot').onclick = () => {
+  if (confirm('确认切换到配网热点？当前直播与观看会中断，之后请连接 OrinNX 热点并打开 http://10.42.0.1/ 。')) action('network/hotspot');
 };
 poll();

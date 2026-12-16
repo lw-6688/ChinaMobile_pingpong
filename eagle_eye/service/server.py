@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import secrets
 import signal
+import socket
 import threading
 import time
 from urllib.parse import parse_qs, urlsplit
@@ -75,6 +76,27 @@ def load_config(path=None):
 
 def digest(password, salt):
     return hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), 600000).hex()
+
+
+def switch_to_hotspot():
+    try:
+        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        sock.settimeout(5)
+        try:
+            sock.connect("/run/eagle-eye-net/control.sock")
+            sock.sendall(b'{"action":"hotspot"}\n')
+            data = b""
+            while b"\n" not in data and len(data) < 4096:
+                chunk = sock.recv(1024)
+                if not chunk:
+                    break
+                data += chunk
+            payload = json.loads(data.decode("utf-8").strip() or "{}")
+            return bool(payload.get("ok")), payload.get("message") or "操作失败"
+        finally:
+            sock.close()
+    except (OSError, ValueError, UnicodeDecodeError):
+        return False, "配网服务未就绪"
 
 
 def set_password(path, password):
@@ -278,6 +300,13 @@ class Service:
                     else:
                         return self.fail(400, "请提供场次编号")
                     return self.send(200 if ok else 409, {"ok": ok, "message": msg})
+                elif path == "/api/network/hotspot":
+                    with manager.lock:
+                        active = manager.state in ("starting", "running")
+                    if active:
+                        return self.fail(409, "请先结束本场")
+                    ok, msg = switch_to_hotspot()
+                    return self.send(200 if ok else 503, {"ok": ok, "message": msg})
                 elif path in ("/api/recording/start", "/api/recording/stop", "/api/upload"):
                     sid = data.get("session_id")
                     if not isinstance(sid, str) or not sid:

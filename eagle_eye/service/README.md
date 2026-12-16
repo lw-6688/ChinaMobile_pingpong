@@ -13,6 +13,13 @@
 
 观看地址每场变化，直接打开 `/view` 只会提示扫码。二维码与播放依赖都在本机。默认不保存相机视频，只有前台点击开始录像后才写入本场目录；无支付、会员功能。
 
+## 开机配网与热点模式
+
+- 开机后不自动连接任何已保存 Wi-Fi，由系统服务 `eagle-netd` 自动开启设备热点 `OrinNX` 并启动强制门户 `http://10.42.0.1/`。热点仍使用 `OrinHotspot` 配置。
+- 手机或电脑连接 `OrinNX` 后会自动打开配网页；如未弹出，手动打开 `http://10.42.0.1/`。页面列出附近 Wi-Fi 和已保存网络，选择并输入密码后设备切换到该局域网；切换期间热点关闭，约需 10–30 秒。连接失败会自动恢复热点并显示原因。
+- 热点模式下管理台：`http://10.42.0.1:8080/admin`；配网成功后管理台：`http://eagle-eye.local:8080/admin` 或 `http://<新IP>:8080/admin`。管理台新增“切换配网热点”按钮，请先结束当前场次后使用。
+- 已保存网络均设为不自动连接；需要更换局域网时重启设备即可回到配网热点，或通过管理台切换回配网热点。相关单元：`/etc/systemd/system/eagle-netd.service`、`/usr/local/lib/eagle-eye/netd.py`、`/etc/NetworkManager/dnsmasq-shared.d/eagle-captive.conf`。
+
 ## 板端部署
 
 已配套 Python 3.8、JetPack 运行时、D435i、MediaMTX 1.22.1 和第 30 轮 cached 模型环境。将仓库中的 `eagle_eye/src` 和 `eagle_eye/service` 放在 `~/eagle-eye-v1/eagle_eye/` 下，保留目录结构。核对 config.json 中运行时、姿态模型路径、CAMERA_INDEX 和编码线程可用性。MediaMTX 可执行文件位于 `~/mediamtx-bin/mediamtx`。
