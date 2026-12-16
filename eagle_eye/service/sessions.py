@@ -217,6 +217,7 @@ class SessionManager:
         self.power = None
         self.initial_oc = {}
         self.recording = {"active": False, "started_at": None, "error": None}
+        self.auto_record_tried = False
         self.upload = self._empty_upload()
         self.upload_serial = 0
 
@@ -502,6 +503,7 @@ class SessionManager:
             self.token = secrets.token_urlsafe(24)
             self.health, self.viewers = {}, {}
             self.recording = {"active": False, "started_at": None, "error": None}
+            self.auto_record_tried = False
             self.upload = self._empty_upload()
             self.error = self.reason = ""
             self.started = time.monotonic()
@@ -575,16 +577,25 @@ class SessionManager:
                     log.write(json.dumps(dict(ts=time.time(), sensors=board, health=data, media=live)) + "\n")
             except OSError as exc:
                 print("telemetry:", exc, flush=True)
+        start_record = False
         with self.lock:
             self.health = {**data, "camera": fresh, "media": live}
             if self.state == "starting" and live:
                 self._ready()
+            if (self.state == "running" and not self.auto_record_tried
+                    and self.config.get("auto_record", False)):
+                self.auto_record_tried = True
+                start_record = True
             if live:
                 self.last_live = now
             if self.state == "starting" and now - self.started > self.config["startup_timeout"]:
                 self._request_stop("启动超时，请检查摄像头、引擎和媒体服务", True)
             if self.state == "running" and now - self.last_live > self.config["stall_timeout"]:
                 self._request_stop("视频流中断" if fresh else "相机或推理停止更新", True)
+        if start_record:
+            ok, message = self.start_recording(self.session_id)
+            if not ok:
+                print("auto-record:", message, flush=True)
 
     def _request_stop(self, reason, error=False):
         self.state, self.token, self.reason = "stopping", None, reason

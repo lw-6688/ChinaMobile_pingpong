@@ -8,6 +8,7 @@
   "read_depth": 12,
   "worker_cpus": "1,3-7",
   "video_delay_ms": 700,
+  "auto_record": true,
   "webrtc_port": 8889,
   "hls_port": 8888,
   "stream_path": "eagle",
