@@ -57,7 +57,7 @@ systemctl is-active eagle-power
 
 板端已启用 NVIDIA 自带的 cool 闭环风扇曲线，在待机和开场时都生效。原配置和原状态备份在板端 /var/lib/eagle-cooling。换板重装时，在服务目录内用 sudo bash install-cooling.sh 安装功耗服务并切换曲线。sudo bash install-cooling.sh --restore 可恢复本次首次备份的风扇配置。脚本仅适配本板，需在空闲时执行。仍使用 nvfancontrol 自动控温。参考 [NVIDIA 风扇及功耗说明](https://docs.nvidia.com/jetson/archives/r35.6.0/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html)。
 
-config.json 中 cpu_khz 仅允许 0、1804800、1651200 或 1497600。0 表示完整 MAXN 时钟。其他档位在 MAXN 校验后设置并读回两簇 CPU 频率，GPU 保持 MAXN。read_depth 为采集预读队列长度，上限 16。worker_cpus 默认 1,3-7，避开 CPU 0 和 USB 中断核 2。analysis 中 pose_every 为姿态采样间隔帧数，topdown_every 为俯视图刷新间隔帧数，均须为正整数。恢复之前的调度设置可用 cpu_khz 0、read_depth 8、worker_cpus 空字符串。配置变动后在球桌空闲时重启 eagle-eye 用户服务。
+config.json 中 cpu_khz 仅允许 0、1804800、1651200 或 1497600。0 表示完整 MAXN 时钟。其他档位在 MAXN 校验后设置并读回两簇 CPU 频率，GPU 保持 MAXN。read_depth 为采集预读队列长度，上限 16。worker_cpus 默认 1,3-7，避开 CPU 0 和 USB 中断核 2。worker_env 中 ANGLE 为机位角度（0/45/90，默认 0）；侧视机位长轴在画面中水平时设为 90，确保球台四角及中线的投影方向正确。analysis 中 pose_every 为姿态采样间隔帧数，topdown_every 为俯视图刷新间隔帧数，均须为正整数。恢复之前的调度设置可用 cpu_khz 0、read_depth 8、worker_cpus 空字符串。配置变动后在球桌空闲时重启 eagle-eye 用户服务。
 
 管理页分别显示相机时间戳计算的采集 FPS、推理完成 FPS 及最近约 5 秒的均值。积压帧数包含在处理中的帧，峰值在每次推理完成时更新。OC3 取自板端瞬时过流事件计数器，显示相对开场的累计增量。telemetry.jsonl 记录场次心跳、传感器和媒体状态，health 中为本场 OC 增量，sensors 中为开机累计值。WebRTC 在接收端丢帧与相机采集缺口分开统计。详见[实测对照](../benchmarks/service-v1/README.md)。
 

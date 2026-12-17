@@ -33,6 +33,7 @@
     "EAGLE_DEPS": "/home/nvidia/china-mobile-pingpong/python_deps",
     "POSE_DIR": "/home/nvidia/board-tests/net-review-84dca69/eagle-pose.oqiJzw8z",
     "CAMERA_INDEX": "4",
-    "STREAM_THREAD_CPUS": "5,6,7"
+    "STREAM_THREAD_CPUS": "5,6,7",
+    "ANGLE": "90"
   }
 }
