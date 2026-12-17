@@ -321,7 +321,7 @@ class MatchAnalysis:
                 values.append(abs((ex * vx + ey * vy) / (length * norm)))
             return sum(values) / len(values) if values else 0.0
 
-        if score((1, 3)) > score((0, 2)) + 0.15:
+        if score((1, 3)) > score((0, 2)) + 0.05:
             rotated = [quad[1], quad[2], quad[3], quad[0]]
             self.table["quad"] = [[round(x, 1), round(y, 1)] for x, y in rotated]
             self.matrix = table_homography(rotated)

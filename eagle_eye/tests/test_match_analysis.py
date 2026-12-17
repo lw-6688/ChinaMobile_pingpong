@@ -189,6 +189,21 @@ class MatchAnalysisTests(unittest.TestCase):
         self.assertGreater(abs(dx), abs(dy))
         self.assertGreater(abs(dx), 500)
 
+    def test_table_axis_reorients_for_side_view_perspective(self):
+        analysis = MatchAnalysis()
+        analysis.ingest({"t": "meta", "w": 960, "h": 540, "fps": 30, "angle": "0"})
+        analysis.ingest({"t": "table", "f": 0, "w": 960, "h": 540,
+                         "q": [[132.5, 391.9], [260.3, 309.9], [733.9, 302.1], [895.5, 391.5]]})
+        analysis.ingest({"t": "pose", "f": 12, "p": [person(180), person(880)]})
+        snapshot = analysis.snapshot([{"frame_id": 60, "x": 407, "y": 322}], None)
+        quad = snapshot["table"]["quad"]
+        dx = quad[1][0] - quad[0][0]
+        dy = quad[1][1] - quad[0][1]
+        self.assertGreater(abs(dx), 400)
+        self.assertLess(abs(dy), 40)
+        self.assertAlmostEqual(snapshot["landings"][0]["u"], 0.344, places=2)
+        self.assertEqual(snapshot["landings"][0]["side"], "left")
+
     def test_invalid_table_records_are_ignored(self):
         analysis = MatchAnalysis()
         analysis.ingest({"t": "meta", "w": 1000, "h": 600, "fps": 30, "angle": "45"})
