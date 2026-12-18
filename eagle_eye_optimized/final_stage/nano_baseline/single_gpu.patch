@@ -1,0 +1,28 @@
+--- a/participant/solution.py
++++ b/participant/solution.py
+@@ -31,11 +31,11 @@
+             shape=(1, 9, IN_H, IN_W), log=print)
+         self._infer = BufferedTrtInfer(model)
+         import torch
+-        assert torch.cuda.device_count() == 2
+-        with torch.cuda.device(1):
++        assert torch.cuda.device_count() >= 1
++        with torch.cuda.device(0):
+             reflected_model, _ = load_or_build(onnx, Path(context.output_dir) / "trt_cache", input_name="input", shape=(1, 9, IN_H, IN_W), log=print)
+             self._reflected_infer = BufferedTrtInfer(reflected_model)
+-        context.info["gpu_execution"] = "original_gpu0_reflection_gpu1_parallel"
++        context.info["gpu_execution"] = "original_gpu0_reflection_gpu0"
+         self.detector = VotingBallDetector(self._infer, onnx, input_buffer=self._infer.input_array, mode="gap_fill", reflected_infer=self._reflected_infer)
+         self.detector.detect(np.zeros((IN_H, IN_W, 3), np.uint8), IN_W, IN_H)
+         self.trajectory = []
+--- a/participant/dual_ball_vote_detector.py
++++ b/participant/dual_ball_vote_detector.py
+@@ -12,7 +12,7 @@
+ 
+     def _reflected(self,array):
+         import torch
+-        with torch.cuda.device(1):return self.reflected_infer(array)[0][...,::-1].copy()
++        with torch.cuda.device(0):return self.reflected_infer(array)[0][...,::-1].copy()
+ 
+     def detect(self,frame_rgb,orig_w,orig_h):
+         self.frame+=1;self.width=orig_w;self.height=orig_h

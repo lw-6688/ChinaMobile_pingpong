@@ -1,0 +1,2 @@
+{"frame_id": 7, "x": 597.1468132543399, "y": 499.2314460909681, "video_id": "bounce", "kind": "motion", "tail": false, "emit_frame": 13, "read_to_decision_ms": 6087.927}
+{"frame_id": 6, "x": 563.7223309159839, "y": 476.6346356796551, "video_id": "occluded", "kind": "motion", "tail": false, "emit_frame": 12, "read_to_decision_ms": 8056.262}

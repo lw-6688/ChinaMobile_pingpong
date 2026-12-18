@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鹰眼 · 落点复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b151c;color:#e6eff3;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:4vw 3vw}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:26px}small,p{color:#aac0ce}section{display:grid;grid-template-columns:3fr 1fr;gap:24px}article,aside{min-width:0}figure{margin:0;position:relative;background:black}img{width:100%;display:block}i{position:absolute;transform:translate(-50%,-50%);width:5%;aspect-ratio:1;border-radius:50%;border:3px solid #ffbf48;box-shadow:0 0 0 1px #191e23}button{background:#1e3542;color:white;padding:11px 15px;border-radius:6px;border:1px solid transparent;cursor:pointer;font:inherit}button:hover,button.on{border-color:#58e1c0}button.on,b{color:#58e1c0}aside{max-height:65vh;overflow:auto}aside button{display:block;width:100%;margin-bottom:8px;text-align:left;overflow-wrap:anywhere}input{width:100%;margin:20px 0;accent-color:#58e1c0}#play{background:#58e1c0;color:#082023}#tag{position:absolute;left:10px;top:10px;background:#0c1724dd;padding:6px 12px}p{line-height:1.6} @media(max-width:730px){section{grid-template-columns:1fr}main{padding:16px}button{font-size:14px}}
+</style><main><header><h1>鹰眼　落点复核</h1><small id="summary"></small></header><section id="panel"><article><figure><img id="frame" alt="视频帧"><i id="mark"></i><span id="tag"></span></figure>
+<input id="slider" type="range" aria-label="帧号"><div class="bar"><button id="prev">上一帧</button><button id="play">¼ 倍速</button><button id="next">下一帧</button><button id="jump">回到落点</button></div><p id="info"></p></article><aside id="events"></aside></section><p id="note">橙圈仅标记算法预测帧。请结合前后画面人工判断，左右方向键可逐帧查看。</p></main>
+<script>
+const data=/*PAYLOAD*/, $=id=>document.getElementById(id),s=$('slider');let c,timer;
+$('summary').textContent=data.videos+' 段视频　'+data.count+' 个预测落点　展示 '+data.clips.length+' 个';
+function show(f){s.value=f;f=+s.value;$('frame').src='data:image/jpeg;base64,'+c.frames[f-c.start];$('tag').textContent='帧 '+f+(f===c.frame_id?'　预测落点':'');$('mark').hidden=f!==c.frame_id}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='¼ 倍速'}
+function choose(i){stop();c=data.clips[i];s.min=c.start;s.max=c.start+c.frames.length-1;
+$('mark').style.left=c.x/c.w*100+'%';$('mark').style.top=c.y/c.h*100+'%';
+$('info').textContent='原图 '+c.w+' × '+c.h+'　坐标 ('+c.x.toFixed(1)+', '+c.y.toFixed(1)+')　时间 '+(c.frame_id/c.fps).toFixed(3)+' 秒（按标称帧率）';
+[...$('events').children].forEach((b,k)=>b.classList.toggle('on',i===k));show(c.frame_id)}
+data.clips.forEach((e,i)=>{let b=document.createElement('button');b.textContent=e.video_id+'　帧 '+e.frame_id;b.onclick=()=>choose(i);$('events').appendChild(b)});
+if(data.clips.length){choose(0);s.oninput=()=>{stop();show(+s.value)};for(let [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{stop();show(+s.value+d)};
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();$(e.key==='ArrowLeft'?'prev':'next').click()}};
+$('jump').onclick=()=>{stop();show(c.frame_id)};$('play').onclick=()=>{if(timer)return stop();show(c.start);$('play').textContent='暂停';timer=setInterval(()=>+s.value>=+s.max?stop():show(+s.value+1),4000/c.fps)}
+}else{$('panel').style.display='none';$('note').textContent='本批次没有预测落点，请核对运行状态与原视频。'}
+</script></html>

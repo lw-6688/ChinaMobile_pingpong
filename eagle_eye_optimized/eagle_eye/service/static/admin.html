@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹰眼 · 球桌管理</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/qr.js"></script><script defer src="/admin.js"></script>
+</head>
+<body>
+<header><div class="brand"><i></i>鹰眼 <span>EAGLE EYE</span></div>
+<button id="logout" hidden>退出登录</button></header>
+<main>
+<form id="login" hidden>
+<div class="pitch"><b></b><i></i></div>
+<small>TABLE TENNIS &nbsp; / &nbsp; CONTROL</small>
+<h1>球桌管理</h1>
+<label for="password">管理员密码</label>
+<input type="password" id="password" placeholder="输入管理密码" required autocomplete="current-password" maxlength="128">
+<button class="primary">登录管理台　→</button>
+</form>
+<p role="alert" id="notice" hidden></p>
+<section id="desk" hidden>
+<div class="row title"><h1>球桌管理</h1><strong id="state">正在连接</strong></div>
+<div class="columns">
+<article>
+<div class="row"><small>本场剩余时间</small><span id="sid"></span></div>
+<div id="clock">00:00</div>
+<div class="row counts"><div>本场落点 <b id="events">0</b></div><div>在线页面 <b id="viewers">0</b></div></div>
+<div id="duration">
+<label id="pick">选择使用时长</label>
+<div class="slots"><button data-min="15">15 分</button><button data-min="30" class="selected">30 分</button><button data-min="45">45 分</button><button data-min="60">60 分</button></div>
+</div>
+<div class="row actions"><button class="primary" id="go">开场</button><button class="danger" id="stop" hidden>结束本场</button></div>
+<div class="row tools"><button id="record" hidden>开始录像</button><button id="upload" hidden>上传云端</button></div>
+<select id="clip" aria-label="选择待上传片段" style="width:100%;padding:8px" hidden></select>
+<p id="tool-note" class="tool-note" hidden></p>
+<div class="row tools"><button id="hotspot">切换配网热点</button></div>
+</article>
+<aside><h2>本场观看码</h2>
+<div id="waiting"><div class="pitch"><b></b><i></i></div><p>直播就绪后自动生成</p></div>
+<div id="scan" hidden><canvas id="qr" aria-label="本场观看二维码"></canvas><p>连接球馆 Wi-Fi 后扫码观看</p><a id="watch" target="_blank" rel="noopener noreferrer">打开观看页 ↗</a></div>
+</aside></div>
+<div class="row sub"><h2>设备监控</h2><span id="mode"></span></div>
+<div class="metrics" id="metrics"></div>
+<p id="note"></p>
+</section>
+</main>
+</body></html>

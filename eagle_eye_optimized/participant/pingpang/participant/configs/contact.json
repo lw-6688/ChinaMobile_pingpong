@@ -1,0 +1,10 @@
+{
+  "minimum_side_speed": 2.4450000000000145,
+  "max_motion_ratio": 0.48149980057058467,
+  "motion_noise": 4.890000000000029,
+  "calibration_source": "source-disjoint official training validation ball geometry",
+  "flight_points": 4,
+  "flight_residual": 6.012259262698507,
+  "require_long_flight": false,
+  "vertical_impulse_gate": false
+}

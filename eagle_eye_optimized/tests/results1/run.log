@@ -1,0 +1,8 @@
+2026-12-19T01:33:43 [INFO] manifest=tests/cases/manifest.json videos=4 decoder=cpu solution=participant.solution:Solution
+2026-12-19T01:33:44 [INFO] prepare 完成（1.3s）
+2026-12-19T01:33:54 [INFO] bounce [0] ok: 15 帧 / 1 落点 / 10.0s
+2026-12-19T01:33:58 [INFO] empty [0] ok: 6 帧 / 0 落点 / 4.1s
+2026-12-19T01:34:05 [INFO] straight [0] ok: 10 帧 / 0 落点 / 6.5s
+2026-12-19T01:34:15 [INFO] occluded [0] ok: 15 帧 / 1 落点 / 10.2s
+2026-12-19T01:34:15 [INFO] validate: 2 行, 0 非法, 0 近邻重复警告
+2026-12-19T01:34:15 [INFO] 完成 status=ok -> tests/results1

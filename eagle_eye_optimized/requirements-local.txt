@@ -1,0 +1,4 @@
+numpy>=1.26,<3
+av>=12,<20
+onnxruntime>=1.18,<2
+opencv-python-headless>=4.9,<6

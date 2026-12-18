@@ -1,0 +1,307 @@
+{
+  "info": {
+    "gpu_execution": "ORT-cpu",
+    "backend": "ort_cpu",
+    "landing_method": "source_calibrated_quadratic_flight_rescue",
+    "runtime": "persistent_buffers",
+    "table_filter": true,
+    "ball_fusion": "reliable_middle_with_original_and_reflected_gap_votes",
+    "wrist_review": {
+      "eligible_events": 0,
+      "pose_frames": 0,
+      "rejected_events": 0
+    },
+    "occlusion_review": {
+      "proposals": 0,
+      "verified": 0,
+      "pose_frames": 4
+    },
+    "net_review": {
+      "turn_windows": 0,
+      "tapes_located": 0,
+      "rejected": 0
+    }
+  },
+  "videos": [
+    {
+      "video_id": "bounce",
+      "angle": "0",
+      "source": "tests/cases/bounce.mp4",
+      "first_frame": 0,
+      "last_frame": 14,
+      "frames": 15,
+      "events": 1,
+      "seconds": 8.147362294999994,
+      "frame_loop_seconds": 7.726988826000024,
+      "finish_seconds": 0.40190814200013847,
+      "wait_seconds": 7.545538949000274,
+      "fps": 1.8410866556413534,
+      "size": [
+        1280,
+        720
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 15,
+          "mean_ms": 2.8033802666413976,
+          "p95_ms": 6.14391439992232
+        },
+        "ball_step": {
+          "calls": 15,
+          "mean_ms": 512.3341825333833,
+          "p95_ms": 562.2053940000569
+        },
+        "color_conversion": {
+          "calls": 15,
+          "mean_ms": 1.9833973333334143,
+          "p95_ms": 5.085212699918884
+        },
+        "cpu_frame_processing": {
+          "calls": 15,
+          "mean_ms": 11.821109466670046,
+          "p95_ms": 42.64333590008381
+        },
+        "file_decode": {
+          "calls": 15,
+          "mean_ms": 4.276586133361586,
+          "p95_ms": 13.820534099909292
+        },
+        "online_motion": {
+          "calls": 19,
+          "mean_ms": 0.5589491579006503,
+          "p95_ms": 1.2256588000127515
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 15,
+          "mean_ms": 2575.990500000019,
+          "p95_ms": 3160.7131424000727
+        }
+      },
+      "analysis": {
+        "track": 15,
+        "table": 0,
+        "pose": 0,
+        "pose_errors": 0,
+        "jobbusy_dropped": 0,
+        "last_track_frame": 14,
+        "table_ready": false,
+        "table_votes": 0,
+        "table_locked": false
+      },
+      "online_events": 1,
+      "visual_review": {},
+      "review_timings": [],
+      "mirror_windows": 1
+    },
+    {
+      "video_id": "empty",
+      "angle": "0",
+      "source": "tests/cases/empty.mp4",
+      "first_frame": 0,
+      "last_frame": 5,
+      "frames": 6,
+      "events": 0,
+      "seconds": 3.1080594330001077,
+      "frame_loop_seconds": 3.103846800999918,
+      "finish_seconds": 0.0015237000000070111,
+      "wait_seconds": 2.9746056890003274,
+      "fps": 1.9304650150169094,
+      "size": [
+        1280,
+        720
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 6,
+          "mean_ms": 5.916653333353376,
+          "p95_ms": 9.626841999875069
+        },
+        "ball_step": {
+          "calls": 6,
+          "mean_ms": 514.2604784999397,
+          "p95_ms": 562.0131677499103
+        },
+        "color_conversion": {
+          "calls": 6,
+          "mean_ms": 1.3962064999001693,
+          "p95_ms": 2.2514702499734085
+        },
+        "cpu_frame_processing": {
+          "calls": 6,
+          "mean_ms": 21.510430666694447,
+          "p95_ms": 78.23689874999218
+        },
+        "file_decode": {
+          "calls": 6,
+          "mean_ms": 3.0461541666682024,
+          "p95_ms": 6.336518749947118
+        },
+        "online_motion": {
+          "calls": 10,
+          "mean_ms": 0.025551400017320702,
+          "p95_ms": 0.0900798999964536
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 6,
+          "mean_ms": 1798.2395501666513,
+          "p95_ms": 2910.7046634999847
+        }
+      },
+      "analysis": {
+        "track": 0,
+        "table": 0,
+        "pose": 0,
+        "pose_errors": 0,
+        "jobbusy_dropped": 0,
+        "last_track_frame": -1,
+        "table_ready": false,
+        "table_votes": 0,
+        "table_locked": false
+      },
+      "online_events": 0,
+      "visual_review": {},
+      "review_timings": [],
+      "mirror_windows": 0
+    },
+    {
+      "video_id": "straight",
+      "angle": "0",
+      "source": "tests/cases/straight.mp4",
+      "first_frame": 0,
+      "last_frame": 9,
+      "frames": 10,
+      "events": 0,
+      "seconds": 5.764607337999905,
+      "frame_loop_seconds": 5.205630983999981,
+      "finish_seconds": 0.5569867700000941,
+      "wait_seconds": 5.078817821999564,
+      "fps": 1.734723531658552,
+      "size": [
+        1280,
+        720
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 10,
+          "mean_ms": 5.701905799992346,
+          "p95_ms": 8.218982100004267
+        },
+        "ball_step": {
+          "calls": 10,
+          "mean_ms": 518.6333322999872,
+          "p95_ms": 540.8332176000499
+        },
+        "color_conversion": {
+          "calls": 10,
+          "mean_ms": 4.681824700037396,
+          "p95_ms": 11.454387549997591
+        },
+        "cpu_frame_processing": {
+          "calls": 10,
+          "mean_ms": 12.561579099951814,
+          "p95_ms": 50.95229799991321
+        },
+        "file_decode": {
+          "calls": 10,
+          "mean_ms": 3.068877399982739,
+          "p95_ms": 9.318911500065493
+        },
+        "online_motion": {
+          "calls": 14,
+          "mean_ms": 0.3030427857311224,
+          "p95_ms": 0.5848157499258377
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 10,
+          "mean_ms": 2319.4388886000074,
+          "p95_ms": 3107.193029900054
+        }
+      },
+      "analysis": {
+        "track": 10,
+        "table": 0,
+        "pose": 0,
+        "pose_errors": 0,
+        "jobbusy_dropped": 0,
+        "last_track_frame": 9,
+        "table_ready": false,
+        "table_votes": 0,
+        "table_locked": false
+      },
+      "online_events": 0,
+      "visual_review": {},
+      "review_timings": [],
+      "mirror_windows": 1
+    },
+    {
+      "video_id": "occluded",
+      "angle": "0",
+      "source": "tests/cases/occluded.mp4",
+      "first_frame": 0,
+      "last_frame": 14,
+      "frames": 15,
+      "events": 1,
+      "seconds": 10.350013924999985,
+      "frame_loop_seconds": 9.767936052999858,
+      "finish_seconds": 0.5792149890000928,
+      "wait_seconds": 9.585122867999871,
+      "fps": 1.4492734124509907,
+      "size": [
+        1280,
+        720
+      ],
+      "stages": {
+        "ball_normalize": {
+          "calls": 15,
+          "mean_ms": 3.4040632666650104,
+          "p95_ms": 6.165987200029122
+        },
+        "ball_step": {
+          "calls": 15,
+          "mean_ms": 649.6681536000475,
+          "p95_ms": 1158.7494458000474
+        },
+        "color_conversion": {
+          "calls": 15,
+          "mean_ms": 3.022819400014972,
+          "p95_ms": 8.589093699947624
+        },
+        "cpu_frame_processing": {
+          "calls": 15,
+          "mean_ms": 12.121747600031085,
+          "p95_ms": 38.211123200062396
+        },
+        "file_decode": {
+          "calls": 15,
+          "mean_ms": 2.459680533305194,
+          "p95_ms": 6.858405199977817
+        },
+        "online_motion": {
+          "calls": 19,
+          "mean_ms": 0.4907069473670402,
+          "p95_ms": 0.9578609000072899
+        },
+        "read_complete_to_cpu_start": {
+          "calls": 15,
+          "mean_ms": 3346.1896833333417,
+          "p95_ms": 5079.407853499947
+        }
+      },
+      "analysis": {
+        "track": 14,
+        "table": 0,
+        "pose": 0,
+        "pose_errors": 0,
+        "jobbusy_dropped": 0,
+        "last_track_frame": 14,
+        "table_ready": false,
+        "table_votes": 0,
+        "table_locked": false
+      },
+      "online_events": 1,
+      "visual_review": {},
+      "review_timings": [],
+      "mirror_windows": 4
+    }
+  ]
+}

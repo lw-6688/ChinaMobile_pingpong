@@ -1,0 +1,271 @@
+diff -ruN a/participant/pingpang/participant/exposure_recovery.py b/participant/pingpang/participant/exposure_recovery.py
+--- a/participant/pingpang/participant/exposure_recovery.py	1970-01-01 08:00:00.000000000 +0800
++++ b/participant/pingpang/participant/exposure_recovery.py	2026-12-04 09:44:38.000000000 +0800
+@@ -0,0 +1,80 @@
++"""Rerun two enhanced views only for detector gaps, retaining ordinary detections."""
++import math
++
++import numpy as np
++
++from .ball_detector import IN_W, _MEAN, _STD
++from .ball_vote_detector import centroid, fuse
++from .dual_ball_vote_detector import DualBallDetector
++
++
++class ExposureRetry(DualBallDetector):
++    """Confirm an unresolved ball point from two exposure-corrected views."""
++
++    def __init__(self, *args, **kwargs):
++        self.mean = np.tile(_MEAN, 3).reshape(1, 9, 1, 1)
++        self.std = np.tile(_STD, 3).reshape(1, 9, 1, 1)
++        self.luma_weights = np.array([.2126, .7152, .0722], np.float32)
++        self.retry_input = np.empty_like(kwargs['input_buffer'])
++        super().__init__(*args, **kwargs)
++
++    def reset(self):
++        super().reset()
++        self.last_retry = -99
++        self.previous = None
++
++    def detect(self, frame, width, height):
++        history = self._buf[-3:]
++        point = super().detect(frame, width, height)
++        target = self.frame - 2
++        if (point is None and target >= 1 and len(history) == 3
++                and target - self.last_retry >= 5):
++            point = self.recover(history, target, width, height)
++        if point is not None and point['conf'] >= .75:
++            self.previous = point
++        return point
++
++    def enhance(self, history):
++        sampled = history[1][:, 5::12, 7::16] * _STD[:, None, None] + _MEAN[:, None, None]
++        luma = self.luma_weights @ sampled.reshape(3, -1)
++        bright = float(np.quantile(luma, .90))
++        if bright >= .65:
++            return False
++        gain = np.float32(min(1.45, .74 / max(bright, .35)))
++        np.concatenate(history, axis=0, out=self.retry_input[0])
++        self.retry_input *= gain
++        self.retry_input += (gain - 1) * (self.mean / self.std)
++        np.minimum(self.retry_input, (1 - self.mean) / self.std, out=self.retry_input)
++        return True
++
++    def recover(self, history, frame, width, height):
++        last = self.previous if self.previous is not None and self.previous['frame_id'] == frame - 1 else None
++        pending = self.pending.get(frame + 1)
++        next_point = fuse(pending, width, height, 'gap_fill') if pending else None
++        if next_point is not None and next_point['conf'] < .75:
++            next_point = None
++        if (last is None and next_point is None) or not self.enhance(history):
++            return None
++        self.last_retry = frame
++        reflected = self.pool.submit(self._reflected, self.retry_input[..., ::-1].copy())
++        original_point = centroid(self._infer(self.retry_input)[0, 1], width, height)
++        reflected_point = centroid(reflected.result()[1], width, height)
++        if original_point is None or reflected_point is None:
++            return None
++        if min(original_point['conf'], reflected_point['conf']) < .75:
++            return None
++        a, b = ((p['x'], p['y']) for p in (original_point, reflected_point))
++        scale = width / IN_W
++        if math.dist(a, b) > 4 * scale:
++            return None
++        center = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
++        if last is not None and next_point is not None:
++            anchor = ((last['x'] + next_point['x']) / 2, (last['y'] + next_point['y']) / 2)
++            limit = 12 * scale
++        else:
++            neighbor = last if last is not None else next_point
++            anchor = (neighbor['x'], neighbor['y'])
++            limit = 29 * scale
++        if math.dist(center, anchor) > limit:
++            return None
++        return {'frame_id': frame, 'x': center[0], 'y': center[1], 'conf': max(original_point['conf'], reflected_point['conf'])}
+diff -ruN a/participant/pingpang/participant/motion_evidence.py b/participant/pingpang/participant/motion_evidence.py
+--- a/participant/pingpang/participant/motion_evidence.py	1970-01-01 08:00:00.000000000 +0800
++++ b/participant/pingpang/participant/motion_evidence.py	2026-12-04 09:44:38.000000000 +0800
+@@ -0,0 +1,37 @@
++"""Restrict partial-track contact recovery to local departures from the background."""
++import cv2
++import numpy as np
++
++
++MAP_WIDTH, MAP_HEIGHT = 96, 54
++
++
++class MotionEvidence:
++    def __init__(self):
++        self.previous = None
++        self.transitions = {}
++
++    def observe(self, frame, frame_id):
++        small_rgb = cv2.resize(frame, (MAP_WIDTH,MAP_HEIGHT), interpolation=cv2.INTER_AREA)
++        gray = cv2.cvtColor(small_rgb, cv2.COLOR_RGB2GRAY)
++        if self.previous is not None:
++            delta = cv2.absdiff(gray,self.previous)
++            changed = delta > 27
++            self.transitions[frame_id] = np.packbits(changed), float(changed.mean())
++        self.previous = gray
++
++    def local_change(self, frame, x, y, width, height):
++        cx = round(x * MAP_WIDTH / width)
++        cy = round(y * MAP_HEIGHT / height)
++        for i in range(frame-3, frame+5):
++            change = self.transitions.get(i)
++            if change is None:
++                continue
++            compressed, global_fraction = change
++            if global_fraction > .29:
++                continue
++            points = np.unpackbits(compressed).reshape(MAP_HEIGHT,MAP_WIDTH)
++            area = points[max(0,cy-4):cy+5, max(0,cx-5):cx+6]
++            if area.size and area.mean() >= max(.34, global_fraction + .24):
++                return True
++        return False
+diff -ruN a/participant/pingpang/participant/paddle_rejection.py b/participant/pingpang/participant/paddle_rejection.py
+--- a/participant/pingpang/participant/paddle_rejection.py	1970-01-01 08:00:00.000000000 +0800
++++ b/participant/pingpang/participant/paddle_rejection.py	2026-12-04 09:44:38.000000000 +0800
+@@ -0,0 +1,37 @@
++"""Reject a strong horizontal acceleration beyond a corroborated tabletop edge."""
++from .landing_events import PARAMS
++
++
++def outside_sides(event, box):
++    x0,y0,x1,y1 = box
++    return {i for i, outside in enumerate((event.x < x0, event.y < y0, event.x > x1, event.y > y1)) if outside}
++
++
++def consistency(a, b):
++    overlap = max(0,min(a[2],b[2])-max(a[0],b[0])) * max(0,min(a[3],b[3])-max(a[1],b[1]))
++    union = (a[2]-a[0])*(a[3]-a[1]) + (b[2]-b[0])*(b[3]-b[1]) - overlap
++    return overlap/union if union > 0 else 0
++
++
++def suppress_paddle_hits(events, trajectory, boxes, width, noise):
++    by_frame = {int(f):(x,y) for f,x,y,c in trajectory if c >= PARAMS['min_confidence']}
++    scale = width/1920
++    result = []
++    for event in events:
++        frame = event.frame_id
++        reject = False
++        if all(f in by_frame for f in range(frame-1,frame+2)):
++            a,b,c = (by_frame[f] for f in range(frame-1,frame+2))
++            incoming_x, outgoing_x = b[0]-a[0], c[0]-b[0]
++            impulse_x = abs(outgoing_x-incoming_x)
++            if (abs(outgoing_x) > 2*abs(incoming_x) + noise*scale
++                    and abs(outgoing_x) > abs(c[1]-b[1])
++                    and impulse_x >= PARAMS['min_velocity_drop']*scale):
++                near = sorted((item for item in boxes if item[1] is not None and abs(item[0]-frame)<=23),
++                              key=lambda item: abs(item[0]-frame))
++                if len(near)>=2 and abs(near[0][0]-frame)<=10:
++                    main, secondary = near[0][1], near[1][1]
++                    reject = consistency(main,secondary) >= .85 and bool(outside_sides(event,main) & outside_sides(event,secondary))
++        if not reject:
++            result.append(event)
++    return result
+diff -ruN a/participant/pingpang/participant/partial_track.py b/participant/pingpang/participant/partial_track.py
+--- a/participant/pingpang/participant/partial_track.py	1970-01-01 08:00:00.000000000 +0800
++++ b/participant/pingpang/participant/partial_track.py	2026-12-04 09:44:38.000000000 +0800
+@@ -0,0 +1,57 @@
++"""Recover contacts observed near a short tracking gap using valid local motion."""
++import cv2
++import numpy as np
++
++from core.types import Landing
++from .landing_events import PARAMS
++
++
++def supported_inside(frame, center, surfaces, margin):
++    checks = (hull for at, hull in surfaces if abs(at-frame) <= 22)
++    return sum(cv2.pointPolygonTest(hull, center, True) >= -margin for hull in checks) >= 2
++
++
++def recover_partial_tracks(existing, trajectory, surfaces, width, params, occluded):
++    data = {int(f): np.array([x,y]) for f,x,y,c in trajectory if c >= .75}
++    frames = sorted(data)
++    scale = width / 1920
++    noise = params['motion_noise'] * scale
++    impulse_min = PARAMS['min_velocity_drop'] * scale
++    candidates = []
++    for i, frame in enumerate(frames[1:-1], start=1):
++        before = [f for f in frames[max(0,i-3):i] if frame-f <= 5]
++        after = [f for f in frames[i+1:i+4] if f-frame <= 5]
++        if not before or not after:
++            continue
++        # The standard event detector already evaluates uninterrupted ±3-frame evidence.
++        if all(f in data for f in range(frame-3,frame+4)):
++            continue
++        if any(abs(e.frame_id-frame) < PARAMS['min_gap_frames'] for e in existing):
++            continue
++        center = data[frame]
++        incoming = (center-data[before[-1]])/(frame-before[-1])
++        outgoing = (data[after[0]]-center)/(after[0]-frame)
++        impulse = incoming - outgoing
++        if incoming[1] < noise or outgoing[1] > -noise or impulse[1] < impulse_min:
++            continue
++        if abs(impulse[0]) > .5*impulse[1] + noise:
++            continue
++        if len(before)==len(after)==1:
++            continue
++        if len(before)>1:
++            left = (data[before[-1]]-data[before[-2]])/(before[-1]-before[-2])
++            if left[1] <= 0 or np.linalg.norm(left-incoming) > np.linalg.norm(left)+noise:
++                continue
++        if len(after)>1:
++            right = (data[after[1]]-data[after[0]])/(after[1]-after[0])
++            if right[1] >= 0 or np.linalg.norm(right-outgoing) > np.linalg.norm(right)+noise:
++                continue
++        x,y = map(float,center)
++        if occluded(frame, x, y) and supported_inside(frame, (x, y), surfaces, noise):
++            candidates.append((impulse[1],Landing(frame,x,y)))
++    kept = list(existing)
++    for _, candidate in sorted(candidates,key=lambda row: -row[0]):
++        if all(abs(e.frame_id-candidate.frame_id) >= PARAMS['min_gap_frames'] for e in kept):
++            kept.append(candidate)
++    return sorted(kept,key=lambda event: event.frame_id)
++
+diff -ruN a/participant/pingpang/participant/solution.py b/participant/pingpang/participant/solution.py
+--- a/participant/pingpang/participant/solution.py	2026-12-04 09:09:02.000000000 +0800
++++ b/participant/pingpang/participant/solution.py	2026-12-04 09:44:38.000000000 +0800
+@@ -7,9 +7,12 @@
+ from core.types import Landing
+ from .base_solution import BaseSolution
+ from .ball_detector import IN_H, IN_W
+-from .dual_ball_vote_detector import DualBallDetector as VotingBallDetector
++from .exposure_recovery import ExposureRetry as VotingBallDetector
+ from .ballistic_contact_events import detect_events
+ from .confirmed_peak import restore_supported_peaks
++from .motion_evidence import MotionEvidence
++from .partial_track import recover_partial_tracks
++from .paddle_rejection import suppress_paddle_hits
+ from .observed_turn import refine_observed_turns
+ from .runtime import BufferedTrtInfer
+ from .surface_filter import find_surface, on_visible_surface
+@@ -50,8 +53,10 @@
+         self.trajectory = []
+         self.table_boxes = []
+         self.surfaces = []
++        self.motion_evidence = MotionEvidence()
+ 
+     def process_frame(self, frame_rgb, frame_meta):
++        self.motion_evidence.observe(frame_rgb, frame_meta["frame_id"])
+         if frame_meta["frame_id"] % 15 == 0:
+             box = self.table.locate(frame_rgb)
+             self.table_boxes.append((frame_meta["frame_id"], box, frame_meta["width"], frame_meta["height"]))
+@@ -88,4 +93,14 @@
+         result = restore_supported_peaks(
+             result, self.trajectory, self.surfaces, video_meta.width, self.motion_params['motion_noise'],
+         )
+-        return [event for event in result if on_stable_surface(event, self.surfaces, video_meta.width)]
++        result = [event for event in result if on_stable_surface(event, self.surfaces, video_meta.width)]
++
++        def occlusion_evidence(frame, x, y):
++            return self.motion_evidence.local_change(frame, x, y, video_meta.width, video_meta.height)
++
++        result = recover_partial_tracks(
++            result, self.trajectory, self.surfaces, video_meta.width, self.motion_params, occlusion_evidence,
++        )
++        return suppress_paddle_hits(
++            result, self.trajectory, self.table_boxes, video_meta.width, self.motion_params['motion_noise'],
++        )

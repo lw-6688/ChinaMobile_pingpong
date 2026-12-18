@@ -1,0 +1,14 @@
+[Unit]
+Description=Eagle Eye boot hotspot and Wi-Fi provisioning portal
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /usr/local/lib/eagle-eye/netd.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
