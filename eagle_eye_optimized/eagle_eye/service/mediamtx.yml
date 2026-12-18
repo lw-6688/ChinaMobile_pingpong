@@ -1,0 +1,14 @@
+# v1.22.1. Only the service and the local encoder can reach the HTTP/RTMP endpoints.
+rtsp: false
+srt: false
+rtmpAddress: 127.0.0.1:1935
+webrtcAddress: 127.0.0.1:8889
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+hlsAddress: 127.0.0.1:8888
+hlsVariant: fmp4
+api: true
+apiAddress: 127.0.0.1:9997
+paths:
+  all_others:
+moq: false

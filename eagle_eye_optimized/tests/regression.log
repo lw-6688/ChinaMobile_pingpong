@@ -1,0 +1,4 @@
+PASS: scaled turns, off-table with box
+PASS: separated heat peaks
+PASS: pending/growing/stalled, stop failure, segment selection
+PASS: rejected incomplete evaluation

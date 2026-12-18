@@ -1,0 +1,11 @@
+[Unit]
+Description=Eagle Eye private MediaMTX
+[Service]
+WorkingDirectory=%h/eagle-eye-v1
+ExecStart=%h/mediamtx-bin/mediamtx eagle_eye/service/mediamtx.yml
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+[Install]
+WantedBy=default.target

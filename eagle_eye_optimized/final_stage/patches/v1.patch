@@ -1,0 +1,132 @@
+--- a/participant/pingpang/participant/solution.py
++++ b/participant/pingpang/participant/solution.py
+@@ -9,7 +9,9 @@
+ from .ball_detector import IN_H, IN_W
+ from .dual_ball_vote_detector import DualBallDetector as VotingBallDetector
+ from .ballistic_contact_events import detect_events
++from .observed_turn import refine_observed_turns
+ from .runtime import BufferedTrtInfer
++from .surface_filter import find_surface, on_visible_surface
+ from .table_locator import TableLocator
+ import json
+ 
+@@ -45,11 +47,16 @@
+         self.detector.reset()
+         self.trajectory = []
+         self.table_boxes = []
++        self.surfaces = []
+ 
+     def process_frame(self, frame_rgb, frame_meta):
+         if frame_meta["frame_id"] % 15 == 0:
+             box = self.table.locate(frame_rgb)
+             self.table_boxes.append((frame_meta["frame_id"], box, frame_meta["width"], frame_meta["height"]))
++            if box is not None:
++                hull = find_surface(frame_rgb, box)
++                if hull is not None:
++                    self.surfaces.append((frame_meta["frame_id"], hull))
+         d = self.detector.detect(frame_rgb, frame_meta["width"], frame_meta["height"])
+         if d is not None:
+             # Official ch1 predicts the middle of the three-frame buffer.
+@@ -74,4 +81,5 @@
+                 if not (box[0]-margin_x <= x <= box[2]+margin_x and box[1]-margin_y <= y <= box[3]+margin_y):
+                     continue
+             result.append(Landing(frame_id=f, x=x, y=y))
+-        return result
++        result = refine_observed_turns(result, self.trajectory, video_meta.width)
++        return [event for event in result if on_visible_surface(event, self.surfaces, video_meta.width)]
+--- /dev/null
++++ b/participant/pingpang/participant/observed_turn.py
+@@ -0,0 +1,36 @@
++"""Refine the frame of an accepted event along its observed ball trajectory."""
++from bisect import bisect_left, bisect_right
++
++from .landing_events import PARAMS
++
++
++def refine_observed_turns(events, trajectory, width):
++    track = {int(f): (float(x), float(y)) for f, x, y, conf in trajectory if conf >= PARAMS['min_confidence']}
++    order = sorted(track)
++    max_gap = PARAMS['max_missing_gap']
++    impulse_floor = PARAMS['min_velocity_drop'] * width / 1920
++    horizontal_limit = 50 * width / 1920
++    for event in events:
++        anchor = event.frame_id
++        i0 = max(1, bisect_left(order, anchor - max_gap))
++        i1 = min(len(order)-1, bisect_right(order, anchor + max_gap))
++        candidates = []
++        for i in range(i0, i1):
++            prev, frame, after = order[i-1:i+2]
++            if frame - prev > max_gap or after - frame > max_gap:
++                continue
++            x, y = track[frame]
++            if abs(x - event.x) > horizontal_limit:
++                continue
++            incoming = (y - track[prev][1]) / (frame - prev)
++            outgoing = (track[after][1] - y) / (after - frame)
++            if incoming <= 0 or outgoing >= 0 or incoming - outgoing < impulse_floor:
++                continue
++            step = 1 if frame >= anchor else -1
++            path = [track[f][1] for f in range(anchor, frame + step, step) if f in track]
++            if any(a > b for a, b in zip(path, path[1:])):
++                continue
++            candidates.append((abs(frame-anchor), -(incoming-outgoing), frame, x, y))
++        if candidates:
++            _, _, event.frame_id, event.x, event.y = min(candidates)
++    return events
+--- /dev/null
++++ b/participant/pingpang/participant/surface_filter.py
+@@ -0,0 +1,54 @@
++"""Conservatively reject bounce candidates well outside a visible table surface."""
++import cv2
++import numpy as np
++
++
++
++def find_surface(frame_rgb, box):
++    frame_h, frame_w = frame_rgb.shape[:2]
++    x0, y0, x1, y1 = map(int, box)
++    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(frame_w, x1), min(frame_h, y1)
++    crop_w, crop_h = x1 - x0, y1 - y0
++    if crop_w < 100 or crop_h < 45:
++        return None
++    small_w = min(384, crop_w)
++    small_h = max(20, round(crop_h * small_w / crop_w))
++    reduced = cv2.resize(frame_rgb[y0:y1, x0:x1], (small_w, small_h), interpolation=cv2.INTER_AREA)
++    hsv = cv2.cvtColor(reduced, cv2.COLOR_RGB2HSV)
++    hue, sat, value = (hsv[:, :, i] for i in range(3))
++    saturated = (sat >= 55) & (value >= 40)
++    central = (slice(small_h // 4, small_h - small_h // 4), slice(small_w // 4, small_w - small_w // 4))
++    dominant = np.bincount(hue[central][saturated[central]], minlength=180)
++    # A narrow hue band is common for the blue, green, and purple playing surfaces.
++    neighborhood = sum(np.roll(dominant, shift) for shift in range(-10, 11))
++    peak = int(np.argmax(neighborhood[25:161])) + 25
++    if neighborhood[peak] < .42 * hue[central].size:
++        return None
++    hue_delta = np.abs(hue.astype(np.int16) - peak)
++    mask = ((hue_delta <= 12) & saturated).astype(np.uint8)
++    closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 9), np.uint8))
++    contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
++    if not contours:
++        return None
++    largest = max(contours, key=cv2.contourArea)
++    hull = cv2.convexHull(largest)
++    area = cv2.contourArea(hull)
++    _, _, contour_w, contour_h = cv2.boundingRect(hull)
++    if (area < .48 * small_w * small_h or cv2.contourArea(largest) < .75 * area or
++            contour_w < .82 * small_w or contour_h < .70 * small_h):
++        return None
++    hull = cv2.approxPolyDP(hull, .009 * cv2.arcLength(hull, True), True).astype(np.float32)
++    if len(hull) < 3:
++        return None
++    hull[:, :, 0] = hull[:, :, 0] * crop_w / small_w + x0
++    hull[:, :, 1] = hull[:, :, 1] * crop_h / small_h + y0
++    return hull
++
++
++def on_visible_surface(event, surfaces, width):
++    nearby = [(frame, hull) for frame, hull in surfaces if abs(event.frame_id - frame) <= 18]
++    # Require corroboration across observed frames. A missing or uncertain mask leaves the baseline decision intact.
++    if len(nearby) < 2:
++        return True
++    margin = 50 * width / 1920
++    return any(cv2.pointPolygonTest(hull, (event.x, event.y), True) >= -margin for _, hull in nearby)
